@@ -358,11 +358,11 @@ async function sendViaSmtp({ mailFrom, mailTo, replyTo, subject, textBody, htmlB
   });
 }
 
-async function sendViaEmailit({ mailFrom, mailTo, replyTo, subject, textBody, htmlBody }) {
+async function sendViaEmailit({ apiKey, mailFrom, mailTo, replyTo, subject, textBody, htmlBody }) {
   const res = await fetch('https://api.emailit.com/v2/emails', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${process.env.EMAILIT_API_KEY}`,
+      Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
       Accept: 'application/json'
     },
@@ -449,8 +449,13 @@ async function handleContact(req, res) {
 
   const mailFrom = process.env.MAIL_FROM || process.env.SMTP_USER || '';
   const mailTo = process.env.MAIL_TO || '';
+  const emailitApiKey =
+    process.env.EMAILIT_API_KEY ||
+    (process.env.SMTP_HOST === 'smtp.emailit.com' && (process.env.SMTP_PASS || '').startsWith('secret_')
+      ? process.env.SMTP_PASS
+      : '');
   const hasSmtp = Boolean(process.env.SMTP_HOST && mailFrom && mailTo);
-  const hasEmailit = Boolean(process.env.EMAILIT_API_KEY && mailFrom && mailTo);
+  const hasEmailit = Boolean(emailitApiKey && mailFrom && mailTo);
 
   if (!hasSmtp && !hasEmailit) {
     return sendJson(res, 503, {
@@ -470,10 +475,10 @@ async function handleContact(req, res) {
   const replyTo = `"${fullName.replace(/"/g, '')}" <${email}>`;
 
   try {
-    if (hasSmtp) {
-      await sendViaSmtp({ mailFrom, mailTo, replyTo, subject, textBody, htmlBody });
+    if (hasEmailit) {
+      await sendViaEmailit({ apiKey: emailitApiKey, mailFrom, mailTo, replyTo, subject, textBody, htmlBody });
     } else {
-      await sendViaEmailit({ mailFrom, mailTo, replyTo, subject, textBody, htmlBody });
+      await sendViaSmtp({ mailFrom, mailTo, replyTo, subject, textBody, htmlBody });
     }
     return sendJson(res, 200, { ok: true });
   } catch (err) {
