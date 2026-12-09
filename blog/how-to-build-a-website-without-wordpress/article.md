@@ -1,6 +1,6 @@
 # How to Build a Website Without WordPress
 
-For over two decades, WordPress has been the default recommendation for anyone wanting to build a website. It currently powers roughly 40% of the top 10 million websites.
+For over two decades, [WordPress](https://wordpress.org/) has been the default recommendation for anyone wanting to build a website. It currently powers roughly 40% of the top 10 million websites.
 
 However, modern web development has evolved dramatically. For small businesses, agencies, portfolios, and blogs, WordPress often introduces far more headaches than it solves:
 
@@ -83,7 +83,7 @@ One of the main reasons clients ask for WordPress is the visual admin panel. For
 4. Your hosting provider detects the commit, rebuilds the site, and deploys it live in seconds.
 
 ### Top Free Git CMSs
-* **[Decap CMS](/tools/content-management/decap-cms)**: Formerly Netlify CMS, Decap is 100% open-source and supports custom editorial workflows, image widgets, and draft states.
+* **[Decap CMS](/tools/content-management/decap-cms)**: Formerly Netlify CMS, [Decap CMS](https://decapcms.org/) is 100% open-source and supports custom editorial workflows, image widgets, and draft states.
 * **[Pages CMS](/tools/content-management/pages-cms)**: A beautiful, user-friendly CMS designed specifically for GitHub repositories with zero configuration files required.
 
 ---

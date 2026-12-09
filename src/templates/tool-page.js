@@ -532,10 +532,10 @@ function renderToolPage({
                 </div>
                 <p style="font-size:0.875rem; color:var(--text-muted); margin:0.35rem 0 0 0;">Ask questions, share integration tips, or leave feedback.</p>
               </div>
-              <div id="tool-comments-app" data-tool-slug="${escapeHtml(tool.slug)}">
+              <div id="tool-comments-app" data-tool-slug="${escapeHtml(tool.slug)}" data-tool-name="${escapeHtml(tool.name)}">
                 <p style="color:var(--text-muted); font-size:0.9rem; margin:0;">Loading discussion…</p>
               </div>
-              <script defer src="/asset/js/tool-comments.js?v=1"></script>
+              <script defer src="/asset/js/tool-comments.js?v=5"></script>
             </section>
 
             <!-- Tool View Counter: Only counts new unique visitors -->

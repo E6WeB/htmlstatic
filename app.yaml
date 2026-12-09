@@ -17,7 +17,7 @@ annotations:
     edgejs_enable: true
     edgejs_precompile: true
     name: out
-    node_build_command: 'npm run build && npm install --prefix .server pg geoip-lite --no-save'
+    node_build_command: 'npm run build && npm install --prefix .server pg geoip-lite nodemailer --no-save'
     node_framework: astro
     node_install_inputs:
     - package.json
@@ -28,7 +28,7 @@ annotations:
     npm_version: '11'
     static_dir: dist
     commands:
-      build: 'npm run build && npm install --prefix .server pg geoip-lite --no-save'
+      build: 'npm run build && npm install --prefix .server pg geoip-lite nodemailer --no-save'
       start: node serve.js
     services:
     - engine: postgres

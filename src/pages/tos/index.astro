@@ -1,0 +1,10 @@
+---
+import { createRequire } from 'node:module';
+import path from 'node:path';
+const require = createRequire(path.join(process.cwd(), 'package.json'));
+const { getSiteContext } = require('./src/lib/site-context.js');
+const { getTosHtml } = require('./src/lib/pages-content.js');
+const html = getTosHtml(getSiteContext());
+---
+<Fragment set:html={html} />
+

@@ -32,7 +32,7 @@ Traditional search engines send a request to a server for every keystroke. Stati
 
 <h2 id="pagefind-tutorial">Step-by-Step Tutorial: Implementing Pagefind</h2>
 
-**[Pagefind](/tools/search/pagefind)** is the modern standard for static search. Built in Rust by CloudCannon, it requires zero server configuration and works with any static site generator ([Astro](/tools/static-site-generators/astro), [11ty](/tools/static-site-generators/eleventy), [Hugo](/tools/static-site-generators/hugo), or plain HTML).
+**[Pagefind](/tools/search/pagefind)** is the modern standard for static search. Built in [Rust](https://www.rust-lang.org/) by [CloudCannon](https://cloudcannon.com/), the [Pagefind project](https://pagefind.app/) requires zero server configuration and works with any static site generator ([Astro](/tools/static-site-generators/astro), [11ty](/tools/static-site-generators/eleventy), [Hugo](/tools/static-site-generators/hugo), or plain HTML).
 
 ### Step 1: Add the Search UI Element to Your HTML
 In the page where you want the search bar to appear (for example, `/search/index.html`), add a container element:

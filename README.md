@@ -241,10 +241,28 @@ Understand website traffic, visitor behavior, and page performance.
 </thead>
 <tbody>
   <tr>
+    <td><a href="tools/analytics-privacy/cloudflare-web-analytics.md">Cloudflare Web Analytics</a></td>
+    <td>Free, cookie-free web analytics and Core Web Vitals monitoring</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">cloudflare.com/web-analytics</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/analytics-privacy/countapi.md">CountAPI</a></td>
     <td>Free, key-based hit counter and view tracking API with no signup or keys required</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
     <td><a href="https://countapi.mileshilliard.com/" target="_blank" rel="noopener noreferrer">countapi.mileshilliard.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/analytics-privacy/counter-dev.md">Counter.dev</a></td>
+    <td>Ultra-minimalist, open-source, privacy-first web analytics and hit counter</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://counter.dev/" target="_blank" rel="noopener noreferrer">counter.dev</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/analytics-privacy/fathom-analytics.md">Fathom Analytics</a></td>
+    <td>Simple, privacy-focused, cookie-free website analytics built for speed</td>
+    <td><img src="https://img.shields.io/badge/Paid-d97706?style=flat-square" alt="Paid"></td>
+    <td><a href="https://usefathom.com/" target="_blank" rel="noopener noreferrer">usefathom.com</a></td>
   </tr>
   <tr>
     <td><a href="tools/analytics-privacy/plausible.md">Plausible</a></td>
@@ -253,10 +271,22 @@ Understand website traffic, visitor behavior, and page performance.
     <td><a href="https://plausible.io/" target="_blank" rel="noopener noreferrer">plausible.io</a></td>
   </tr>
   <tr>
+    <td><a href="tools/analytics-privacy/simple-analytics.md">Simple Analytics</a></td>
+    <td>Privacy-first, cookieless analytics with zero PII and HTML event tracking</td>
+    <td><img src="https://img.shields.io/badge/Paid-d97706?style=flat-square" alt="Paid"></td>
+    <td><a href="https://www.simpleanalytics.com/" target="_blank" rel="noopener noreferrer">simpleanalytics.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/analytics-privacy/statcounter.md">Statcounter</a></td>
     <td>Real-time web analytics, visitor paths, and page counters</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://statcounter.com/" target="_blank" rel="noopener noreferrer">statcounter.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/analytics-privacy/swetrix.md">Swetrix</a></td>
+    <td>Open-source, cookieless analytics with error tracking and speed monitoring</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://swetrix.com/" target="_blank" rel="noopener noreferrer">swetrix.com</a></td>
   </tr>
 </tbody>
 </table>
@@ -276,10 +306,22 @@ Add user login, member areas, and gated content to static sites without backend 
 </thead>
 <tbody>
   <tr>
+    <td><a href="tools/authentication-users/auth0.md">Auth0</a></td>
+    <td>Drop-in authentication with social OAuth, MFA, and JWTs for static apps</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://auth0.com/" target="_blank" rel="noopener noreferrer">auth0.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/authentication-users/clerk.md">Clerk</a></td>
     <td>User management and auth with drop-in UI and vanilla JS SDK</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://clerk.com/" target="_blank" rel="noopener noreferrer">clerk.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/authentication-users/firebase-auth.md">Firebase Authentication</a></td>
+    <td>Client-side authentication supporting email, Google, GitHub, and social logins</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://firebase.google.com/products/auth" target="_blank" rel="noopener noreferrer">firebase.google.com/products/auth</a></td>
   </tr>
   <tr>
     <td><a href="tools/authentication-users/outseta.md">Outseta</a></td>
@@ -487,6 +529,12 @@ Manage content on static websites without adopting a traditional, full-featured 
     <td><a href="https://pagescms.org/" target="_blank" rel="noopener noreferrer">pagescms.org</a></td>
   </tr>
   <tr>
+    <td><a href="tools/content-management/phantomedit.md">PhantomEdit</a></td>
+    <td>Local-first, browser-only WordPress-style CMS for Markdown &amp; MDX repos in Astro and Next.js</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://phantomedit.com/" target="_blank" rel="noopener noreferrer">phantomedit.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/content-management/processwire.md">ProcessWire</a></td>
     <td>Open-source CMS and CMF with a powerful jQuery-inspired API and headless capabilities</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
@@ -557,6 +605,18 @@ Store, query, and synchronize data from static frontends without maintaining ser
 </thead>
 <tbody>
   <tr>
+    <td><a href="tools/database-storage/appwrite.md">Appwrite</a></td>
+    <td>Open-source BaaS with databases, auth, file storage, and cloud functions</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://appwrite.io/" target="_blank" rel="noopener noreferrer">appwrite.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/database-storage/convex.md">Convex</a></td>
+    <td>Reactive, real-time backend and database for static frontends</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.convex.dev/" target="_blank" rel="noopener noreferrer">convex.dev</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/database-storage/firebase-firestore.md">Firebase Firestore</a></td>
     <td>Real-time cloud NoSQL database that static frontends can query directly</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
@@ -569,10 +629,22 @@ Store, query, and synchronize data from static frontends without maintaining ser
     <td><a href="https://jsonbin.io/" target="_blank" rel="noopener noreferrer">jsonbin.io</a></td>
   </tr>
   <tr>
+    <td><a href="tools/database-storage/pocketbase.md">PocketBase</a></td>
+    <td>Open-source single-binary Go + SQLite backend with real-time REST API</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://pocketbase.io/" target="_blank" rel="noopener noreferrer">pocketbase.io</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/database-storage/supabase.md">Supabase</a></td>
     <td>Open-source Firebase alternative with real-time Postgres and REST APIs</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://supabase.com/" target="_blank" rel="noopener noreferrer">supabase.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/database-storage/turso.md">Turso</a></td>
+    <td>Edge-hosted distributed SQLite (libSQL) database for low-latency apps</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://turso.tech/" target="_blank" rel="noopener noreferrer">turso.tech</a></td>
   </tr>
 </tbody>
 </table>
@@ -656,6 +728,12 @@ Tools that make building, testing, and maintaining static websites easier.
     <td>Audit performance, accessibility, SEO, and best practices</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://developer.chrome.com/docs/lighthouse/" target="_blank" rel="noopener noreferrer">developer.chrome.com/docs/lighthouse</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/modern-web-guidance.md">Modern Web Guidance</a></td>
+    <td>Open-source AI agent skill &amp; CLI from Chrome, Edge, Firefox, and MDN for modern web platform APIs</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener noreferrer">github.com/GoogleChrome/modern-web-guidance</a></td>
   </tr>
   <tr>
     <td><a href="tools/development-tools/opencode.md">OpenCode</a></td>
@@ -818,6 +896,12 @@ Ready-to-use, responsive HTML5, CSS, and Bootstrap website templates to jumpstar
 </thead>
 <tbody>
   <tr>
+    <td><a href="tools/html-templates/astroblocks.md">Astroblocks</a></td>
+    <td>311+ free copy-ready Astro blocks and landing page sections for fast static websites</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://astroblocks.co/" target="_blank" rel="noopener noreferrer">astroblocks.co</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/html-templates/colorlib-templates.md">Colorlib Templates</a></td>
     <td>Extensive catalog of 1,500+ free responsive HTML5, CSS, and Bootstrap templates for portfolios, agencies, and businesses</td>
     <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
@@ -959,6 +1043,18 @@ Add mobile-friendly, interactive vector and raster maps without API billing hurd
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://www.mapbox.com/mapbox-gl-js" target="_blank" rel="noopener noreferrer">mapbox.com/mapbox-gl-js</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/maps-geolocation/maplibre-gl-js.md">MapLibre GL JS</a></td>
+    <td>Open-source WebGL2 vector map rendering library for fast interactive maps</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://maplibre.org/" target="_blank" rel="noopener noreferrer">maplibre.org</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/maps-geolocation/openlayers.md">OpenLayers</a></td>
+    <td>High-performance, open-source JavaScript library for rich geospatial maps</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://openlayers.org/" target="_blank" rel="noopener noreferrer">openlayers.org</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -1072,10 +1168,22 @@ Engage visitors and answer questions in real time with lightweight chat widgets.
 </thead>
 <tbody>
   <tr>
+    <td><a href="tools/live-chat/chatwoot.md">Chatwoot</a></td>
+    <td>Open-source customer engagement suite and embeddable live chat widget</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.chatwoot.com/" target="_blank" rel="noopener noreferrer">chatwoot.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/live-chat/crisp.md">Crisp</a></td>
     <td>Multichannel customer messaging and live chat widget</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://crisp.chat/" target="_blank" rel="noopener noreferrer">crisp.chat</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/live-chat/jivochat.md">JivoChat</a></td>
+    <td>Embeddable business messenger and multi-channel live chat widget</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.jivochat.com/" target="_blank" rel="noopener noreferrer">jivochat.com</a></td>
   </tr>
   <tr>
     <td><a href="tools/live-chat/tawk-to.md">Tawk.to</a></td>
@@ -1113,6 +1221,12 @@ Embed audio, video, and streaming media without intrusive third-party ads or tra
     <td><a href="https://plyr.io/" target="_blank" rel="noopener noreferrer">plyr.io</a></td>
   </tr>
   <tr>
+    <td><a href="tools/media-players/vidstack.md">Vidstack</a></td>
+    <td>Accessible Web Components media player for video, audio, HLS, and YouTube</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://vidstack.io/" target="_blank" rel="noopener noreferrer">vidstack.io</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/media-players/wavesurfer.md">Wavesurfer.js</a></td>
     <td>Customizable interactive audio waveform visualizer and player in vanilla JS</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
@@ -1135,6 +1249,12 @@ Detect client-side JavaScript crashes and monitor performance in production.
   </tr>
 </thead>
 <tbody>
+  <tr>
+    <td><a href="tools/monitoring-errors/glitchtip.md">GlitchTip</a></td>
+    <td>Open-source, Sentry-SDK-compatible error tracking and uptime monitoring</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://glitchtip.com/" target="_blank" rel="noopener noreferrer">glitchtip.com</a></td>
+  </tr>
   <tr>
     <td><a href="tools/monitoring-errors/logrocket.md">LogRocket</a></td>
     <td>Session replay and frontend telemetry to reproduce user-facing issues</td>
@@ -1205,6 +1325,12 @@ Sell digital downloads, services, memberships, and other products from static we
   </tr>
 </thead>
 <tbody>
+  <tr>
+    <td><a href="tools/payments-ecommerce/e6kart.md">e6kart</a></td>
+    <td>Self-hosted multi-item Stripe Embedded Checkout blueprint mixing monthly and one-time plans</td>
+    <td><img src="https://img.shields.io/badge/Free-2ea44f?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.e6web.com/" target="_blank" rel="noopener noreferrer">e6web.com</a></td>
+  </tr>
   <tr>
     <td><a href="tools/payments-ecommerce/fluentcart.md">FluentCart</a></td>
     <td>WordPress e-commerce plugin with REST API and Buy Links for static frontends</td>
@@ -1307,10 +1433,34 @@ Add search functionality to static websites, documentation, and blogs.
     <td><a href="https://www.algolia.com/" target="_blank" rel="noopener noreferrer">algolia.com</a></td>
   </tr>
   <tr>
+    <td><a href="tools/search/flexsearch.md">FlexSearch</a></td>
+    <td>High-performance, zero-dependency JavaScript full-text search library</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://github.com/nextapps-de/flexsearch" target="_blank" rel="noopener noreferrer">github.com/nextapps-de/flexsearch</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/search/fuse-js.md">Fuse.js</a></td>
+    <td>Lightweight, zero-dependency fuzzy-search JavaScript library</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://www.fusejs.io/" target="_blank" rel="noopener noreferrer">fusejs.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/search/meilisearch.md">Meilisearch</a></td>
+    <td>Lightning-fast, typo-tolerant open-source search engine</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.meilisearch.com/" target="_blank" rel="noopener noreferrer">meilisearch.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/search/pagefind.md">Pagefind</a></td>
     <td>Static search indexing designed for static websites</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://pagefind.app/" target="_blank" rel="noopener noreferrer">pagefind.app</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/search/typesense.md">Typesense</a></td>
+    <td>Open-source, typo-tolerant instant search engine built in C++</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://typesense.org/" target="_blank" rel="noopener noreferrer">typesense.org</a></td>
   </tr>
 </tbody>
 </table>
@@ -1597,6 +1747,12 @@ Gather visitor responses, run interactive polls, and publish product roadmaps.
 </thead>
 <tbody>
   <tr>
+    <td><a href="tools/surveys-feedback/formbricks.md">Formbricks</a></td>
+    <td>Open-source, privacy-first micro-surveys and user feedback widget</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://formbricks.com/" target="_blank" rel="noopener noreferrer">formbricks.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/surveys-feedback/sleekplan.md">Sleekplan</a></td>
     <td>All-in-one user feedback board, public roadmap, and changelog widget</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
@@ -1703,30 +1859,6 @@ Site is not accessible or site is down
   </tr>
 </thead>
 <tbody>
-  <tr>
-    <td><a href="tools/inactive/codeberg-pages.md">Codeberg Pages</a></td>
-    <td>Community-driven, privacy-respecting, and free static website hosting</td>
-    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
-    <td><a href="https://pages.codeberg.org/" target="_blank" rel="noopener noreferrer">pages.codeberg.org</a></td>
-  </tr>
-  <tr>
-    <td><a href="tools/inactive/free-css.md">Free CSS</a></td>
-    <td>Massive archive of 3,500+ free HTML and CSS website templates ready to download and customize</td>
-    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
-    <td><a href="https://www.free-css.com/free-css-templates" target="_blank" rel="noopener noreferrer">free-css.com</a></td>
-  </tr>
-  <tr>
-    <td><a href="tools/inactive/goatcounter.md">GoatCounter</a></td>
-    <td>Lightweight, privacy-friendly web analytics without cookie banners</td>
-    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
-    <td><a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">goatcounter.com</a></td>
-  </tr>
-  <tr>
-    <td><a href="tools/inactive/umami.md">Umami</a></td>
-    <td>Simple, privacy-focused open-source alternative to Google Analytics</td>
-    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
-    <td><a href="https://umami.is/" target="_blank" rel="noopener noreferrer">umami.is</a></td>
-  </tr>
 </tbody>
 </table>
 

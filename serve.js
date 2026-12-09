@@ -8,6 +8,28 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
+// Load local .env if present (without overriding existing process.env vars)
+const localEnvPath = path.join(__dirname, '.env');
+if (fs.existsSync(localEnvPath)) {
+  try {
+    const envLines = fs.readFileSync(localEnvPath, 'utf8').split(/\r?\n/);
+    for (const line of envLines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eqIdx = trimmed.indexOf('=');
+      if (eqIdx <= 0) continue;
+      const key = trimmed.slice(0, eqIdx).trim();
+      let val = trimmed.slice(eqIdx + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  } catch {}
+}
+
 const serverModulesDir = path.join(__dirname, '.server', 'node_modules');
 if (fs.existsSync(serverModulesDir)) {
   process.env.NODE_PATH = process.env.NODE_PATH
@@ -21,6 +43,7 @@ const SERVE_DIR = path.resolve(__dirname, 'dist');
 const ASSET_DIR = path.join(SERVE_DIR, 'asset');
 const forum = require('./community/forum.js');
 const stats = require('./src/stats.js');
+const contactApi = require('./src/lib/contact-api.js');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -219,6 +242,11 @@ const server = http.createServer((req, res) => {
   // Handle Admin Stats & Analytics Dashboard (/stats, /stats/login, /stats/logout, /stats/api/*)
   if (pathname === '/stats' || pathname.startsWith('/stats/')) {
     return stats.handleStats(req, res, pathname, query);
+  }
+
+  // Handle Contact Form API (/api/contact)
+  if (pathname === '/api/contact') {
+    return contactApi.handleContact(req, res);
   }
 
   // Handle Tool View Counter API (/api/view or /api/tool-view)

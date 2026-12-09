@@ -198,7 +198,7 @@ To embed Turnstile in your form:
 <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="light"></div>
 ```
 
-Most top static form services (like Web3Forms and Basin) natively recognize Turnstile tokens and verify them automatically on their servers.
+Most top static form services (like [Web3Forms](https://web3forms.com/) and [Basin](https://usebasin.com/)) natively recognize [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) tokens and verify them automatically on their servers.
 
 ---
 

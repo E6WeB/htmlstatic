@@ -38,7 +38,7 @@
 
   <!-- Global Design System & Community Styles -->
   <link rel="stylesheet" href="/asset/css/style.css?v=14">
-  <link rel="stylesheet" href="/community/assets/style.css">
+  <link rel="stylesheet" href="/community/assets/style.css?v=16">
 </head>
 
 <body>
@@ -767,6 +767,13 @@
                 <select id="op-edit-category" class="form-select" style="width:100%;font-size:0.9rem;padding:0.6rem 0.85rem;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;"></select>
               </div>
 
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label for="op-edit-tool" style="display:block;font-size:0.825rem;font-weight:600;color:var(--text-main);margin-bottom:0.35rem;">Related Tool (optional)</label>
+                <select id="op-edit-tool" class="form-select" style="width:100%;font-size:0.9rem;padding:0.6rem 0.85rem;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);box-sizing:border-box;">
+                  <option value="">None — general discussion</option>
+                </select>
+              </div>
+
               <div class="form-group" style="margin-bottom:1.25rem;">
                 <label for="op-edit-body" style="display:block;font-size:0.825rem;font-weight:600;color:var(--text-main);margin-bottom:0.35rem;">Discussion Body</label>
                 <textarea id="op-edit-body" class="form-textarea" rows="8" required minlength="10" maxlength="20000" style="width:100%;font-size:0.95rem;line-height:1.65;padding:0.75rem 0.85rem;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);resize:vertical;box-sizing:border-box;"></textarea>
@@ -806,11 +813,9 @@
 
           <!-- Reply Composer Box -->
           <div class="thread-composer-card" id="reply-composer-card">
-            <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.75rem;color:var(--text-main);">Join the Discussion</h3>
-
             <div id="reply-auth-prompt" style="display:none;padding:1.5rem;background:var(--bg-muted);border:1px solid var(--border-color);border-radius:var(--radius-md);text-align:center;">
               <p style="color:var(--text-muted);font-size:0.95rem;margin:0 0 1rem;">
-                Sign in with GitHub to post a reply, upvote answers, or share code.
+                Sign in with GitHub to post a comment, upvote answers, or share code.
               </p>
               <a href="/community/oauth?action=login" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -818,7 +823,7 @@
                     d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z">
                   </path>
                 </svg>
-                <span>Sign in with GitHub to Reply</span>
+                <span>Sign in with GitHub to Comment</span>
               </a>
             </div>
 
@@ -830,31 +835,198 @@
                 </svg>
               </div>
               <h4 style="margin:0 0 0.25rem;font-size:1rem;color:var(--text-main);font-weight:700;">This discussion is locked</h4>
-              <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">An administrator has locked this discussion. New replies are disabled.</p>
+              <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">An administrator has locked this discussion. New comments are disabled.</p>
             </div>
 
-            <form id="thread-reply-form" class="reply-form" style="display:none;margin-top:0;padding-top:0;border-top:none;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-                <span style="font-size:0.825rem;color:var(--text-muted);" id="replying-user-label">Replying as <strong>User</strong></span>
-                <span style="font-size:0.75rem;color:var(--text-subtle);">Markdown and code formatting supported</span>
+            <form id="thread-reply-form" class="reply-form reply-composer-shell" style="display:none;margin-top:0;padding-top:0;border-top:none;">
+              <div class="reply-composer-header">
+                <div class="reply-composer-user">
+                  <img id="reply-user-avatar" src="" alt="" class="reply-composer-avatar" width="36" height="36" style="display:none;">
+                  <div class="reply-composer-heading-wrap">
+                    <h3 class="reply-composer-heading">Add a comment</h3>
+                    <span class="reply-composer-sub" id="replying-user-label"></span>
+                  </div>
+                </div>
+                <div class="reply-mode-tabs" role="tablist" aria-label="Comment editor mode">
+                  <button type="button" class="md-tab-btn is-active" data-reply-mode="write" role="tab" aria-selected="true">Write</button>
+                  <button type="button" class="md-tab-btn" data-reply-mode="preview" role="tab" aria-selected="false">Preview</button>
+                </div>
               </div>
-              <textarea id="reply-body-input" rows="5" required minlength="2" maxlength="10000"
-                placeholder="Write a constructive, friendly reply or solution…"></textarea>
+
+              <div class="reply-toolbar-row" role="toolbar" aria-label="Comment formatting">
+                <button type="button" class="reply-tool-btn" data-reply-action="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
+                <button type="button" class="reply-tool-btn" data-reply-action="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
+                <button type="button" class="reply-tool-btn" data-reply-action="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+                <button type="button" class="reply-tool-btn" data-reply-action="strike" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+                <button type="button" class="reply-tool-btn" data-reply-action="quote" title="Quote" aria-label="Quote">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+                </button>
+                <button type="button" class="reply-tool-btn" data-reply-action="link" title="Insert Link (Ctrl+K)" aria-label="Insert Link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </button>
+                <button type="button" class="reply-tool-btn" data-reply-action="image" title="Insert Image" aria-label="Insert Image">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </button>
+                <div class="reply-emoji-wrap">
+                  <button type="button" class="reply-tool-btn" id="reply-emoji-toggle" title="Insert Emoji" aria-label="Insert Emoji" aria-expanded="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  </button>
+                  <div id="reply-emoji-popover" class="reply-emoji-popover" style="display:none;" role="menu">
+                    <button type="button" data-emoji="👍">👍</button>
+                    <button type="button" data-emoji="❤️">❤️</button>
+                    <button type="button" data-emoji="🎉">🎉</button>
+                    <button type="button" data-emoji="🚀">🚀</button>
+                    <button type="button" data-emoji="💡">💡</button>
+                    <button type="button" data-emoji="🔥">🔥</button>
+                    <button type="button" data-emoji="✅">✅</button>
+                    <button type="button" data-emoji="😂">😂</button>
+                    <button type="button" data-emoji="👀">👀</button>
+                    <button type="button" data-emoji="🙏">🙏</button>
+                  </div>
+                </div>
+              </div>
+
+              <textarea id="reply-body-input" rows="4" required minlength="2" maxlength="10000"
+                placeholder="Share your thoughts on this discussion…"></textarea>
+              <div id="reply-preview-box" class="md-preview-box thread-body" style="display:none;"></div>
+
               <p id="reply-error-msg" class="form-message" role="status"></p>
-              <div style="display:flex;justify-content:flex-end;">
-                <button type="submit" class="btn btn-primary" id="submit-reply-btn">
-                  <span>Publish Reply</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                  </svg>
+
+              <div class="reply-composer-footer">
+                <span class="reply-composer-hint">Ctrl + Enter posts. Please read <a href="/tos" target="_blank" rel="noopener">the rules</a> before commenting.</span>
+                <button type="submit" class="btn btn-primary reply-submit-btn" id="submit-reply-btn">
+                  <span>Post comment</span>
                 </button>
               </div>
             </form>
           </div>
 
         </div>
+
+        <!-- Community Information & Forum Statistics (14px Low-Profile) -->
+        <section class="forum-stats-section" id="forum-stats-section" aria-label="Community Statistics and Status">
+          <div class="forum-stats-card">
+            <!-- Forum Information Header (Top with its own line) -->
+            <div class="forum-stats-header">
+              <h2 class="forum-stats-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                Forum Information
+              </h2>
+            </div>
+
+            <!-- Top Metrics Row -->
+            <div class="forum-stats-row forum-stats-metrics">
+              <div class="forum-stat-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="forum-stat-val" id="stat-channels-count">5</span>
+                <span class="forum-stat-label">Channels</span>
+              </div>
+
+              <div class="forum-stat-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span class="forum-stat-val" id="stat-topics-count">3</span>
+                <span class="forum-stat-label">Discussions</span>
+              </div>
+
+              <div class="forum-stat-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
+                  <polyline points="9 17 4 12 9 7"></polyline>
+                  <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+                </svg>
+                <span class="forum-stat-val" id="stat-replies-count">4</span>
+                <span class="forum-stat-label">Posts</span>
+              </div>
+
+              <div class="forum-stat-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:#eab308;" class="forum-stat-icon" aria-hidden="true">
+                  <path d="M12 2l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 14.24l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L12 2z"/>
+                </svg>
+                <span class="forum-stat-val" id="stat-votes-count">0</span>
+                <span class="forum-stat-label">Votes</span>
+              </div>
+
+              <div class="forum-stat-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" style="color:var(--accent);" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span class="forum-stat-val" id="stat-active-count">Active</span>
+                <span class="forum-stat-label">Community</span>
+              </div>
+
+              <div class="forum-stat-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span class="forum-stat-val" id="stat-members-count">1</span>
+                <span class="forum-stat-label">Members</span>
+              </div>
+            </div>
+
+            <!-- Middle Activity Row -->
+            <div class="forum-stats-row forum-stats-activity">
+              <div class="forum-activity-item">
+                <span class="forum-activity-label">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  Our newest member:
+                </span>
+                <strong id="stat-newest-member" class="forum-activity-highlight">Q (@E6WeB)</strong>
+              </div>
+
+              <div class="forum-activity-item forum-activity-latest">
+                <span class="forum-activity-label">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                  </svg>
+                  Latest Post:
+                </span>
+                <a href="/community/topic?id=2" id="stat-latest-post" class="forum-activity-link">This is a test 2</a>
+              </div>
+            </div>
+
+            <!-- Bottom Icon Legend Row -->
+            <div class="forum-stats-row forum-stats-legend">
+              <div class="legend-group">
+                <span class="legend-title">Topic Icons:</span>
+                <span class="legend-item" title="Open discussion with replies">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  Open Discussion
+                </span>
+                <span class="legend-item" title="Pinned Announcement">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent);" aria-hidden="true"><path d="M16 3l1 1-3 3 5 5-2 2-5-5-3 3-1-1 4-4-5-5 2-2 5 5 2-2z"/><line x1="12" y1="12" x2="4" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  Pinned
+                </span>
+                <span class="legend-item" title="Locked Discussion (replies disabled)">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:#d97706;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  Locked
+                </span>
+                <span class="legend-item" title="Votes score">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#eab308;" aria-hidden="true"><path d="M12 2l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 14.24l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L12 2z"/></svg>
+                  Votes
+                </span>
+                <span class="legend-item" title="Edited by author or admin">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  Edited
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
 
       </section>
 
@@ -902,29 +1074,7 @@
           </div>
         </div>
 
-        <!-- Discussion Channels Widget -->
-        <div class="sidebar-widget">
-          <div class="sidebar-widget-header has-action">
-            <div style="display:flex;align-items:center;gap:0.5rem;">
-              <span style="color:var(--accent);display:inline-flex;align-items:center;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-              </span>
-              <h4 class="sidebar-widget-title">Discussion Channels</h4>
-            </div>
-            <a href="/community/" data-category="" class="category-reset-link"
-              style="font-size:0.75rem; color:var(--accent); font-weight:600; text-decoration:none;">View All &rarr;</a>
-          </div>
-          <div class="sidebar-widget-body">
-            <nav id="categories" class="community-categories-nav" aria-label="Discussion categories">
-              <p class="muted" style="padding:0.5rem;font-size:0.875rem;">Loading channels…</p>
-            </nav>
-          </div>
-        </div>
-
-        <!-- Community Guidelines Widget -->
+        <!-- Forum Rules Widget -->
         <div class="sidebar-widget">
           <div class="sidebar-widget-header">
             <span style="color:var(--accent);display:inline-flex;align-items:center;">
@@ -935,31 +1085,33 @@
                 </polygon>
               </svg>
             </span>
-            <h4 class="sidebar-widget-title">Community Guidelines</h4>
+            <h4 class="sidebar-widget-title">Forum Rules</h4>
           </div>
           <div class="sidebar-widget-body">
-            <div class="sidebar-tip-item">
-              <span class="sidebar-tip-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              <div>
-                <strong style="color:var(--text-main); font-size:0.825rem; display:block;">Zero Backend Focus</strong>
-                Discuss HTML, CSS, JavaScript, static site generators, and edge APIs.
+            <div class="forum-rules-grid">
+              <div class="forum-rule-tile">
+                <span class="forum-rule-num">01</span>
+                <span class="forum-rule-text">Be kind to posters</span>
               </div>
-            </div>
-            <div class="sidebar-tip-item">
-              <span class="sidebar-tip-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-              </span>
-              <div>
-                <strong style="color:var(--text-main); font-size:0.825rem; display:block;">API &amp; Secret Security</strong>
-                Never commit secret tokens or credentials in public threads.
+              <div class="forum-rule-tile">
+                <span class="forum-rule-num">02</span>
+                <span class="forum-rule-text">No foul language</span>
+              </div>
+              <div class="forum-rule-tile">
+                <span class="forum-rule-num">03</span>
+                <span class="forum-rule-text">No spam or ads</span>
+              </div>
+              <div class="forum-rule-tile">
+                <span class="forum-rule-num">04</span>
+                <span class="forum-rule-text">Protect secret keys</span>
+              </div>
+              <div class="forum-rule-tile">
+                <span class="forum-rule-num">05</span>
+                <span class="forum-rule-text">Stay on topic</span>
+              </div>
+              <div class="forum-rule-tile">
+                <span class="forum-rule-num">06</span>
+                <span class="forum-rule-text">Use clear titles</span>
               </div>
             </div>
           </div>
@@ -1265,27 +1417,6 @@
           </script>
         </div>
 
-        <!-- Submit Alternative Dashed CTA Card -->
-        <div class="sidebar-widget" style="background:var(--bg-muted); border-style:dashed;">
-          <div class="sidebar-widget-header">
-            <span style="color:var(--accent); display:inline-flex; align-items:center;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="16"></line>
-                <line x1="8" y1="12" x2="16" y2="12"></line>
-              </svg>
-            </span>
-            <h4 class="sidebar-widget-title">Know a Great Tool?</h4>
-          </div>
-          <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5; margin-bottom:0.85rem;">
-            StaticStack is community curated. Share your favorite static web service or tool with the community.
-          </p>
-          <a href="/submit" class="btn btn-secondary" style="width:100%; font-size:0.825rem; padding:0.5rem 0.75rem;">
-            Submit a Tool &rarr;
-          </a>
-        </div>
-
         <!-- Facebook Community Groups Card -->
         <div class="sidebar-widget">
           <div class="sidebar-widget-header">
@@ -1339,133 +1470,6 @@
     </div>
 
   </main>
-
-  <!-- Community Information & Forum Statistics (14px Low-Profile) -->
-  <section class="forum-stats-section" id="forum-stats-section" aria-label="Community Statistics and Status">
-    <div class="container forum-stats-container">
-      <div class="forum-stats-card">
-        <!-- Forum Information Header (Top with its own line) -->
-        <div class="forum-stats-header">
-          <h2 class="forum-stats-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            Forum Information
-          </h2>
-        </div>
-
-        <!-- Top Metrics Row -->
-        <div class="forum-stats-row forum-stats-metrics">
-          <div class="forum-stat-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span class="forum-stat-val" id="stat-channels-count">5</span>
-            <span class="forum-stat-label">Channels</span>
-          </div>
-
-          <div class="forum-stat-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-            </svg>
-            <span class="forum-stat-val" id="stat-topics-count">3</span>
-            <span class="forum-stat-label">Discussions</span>
-          </div>
-
-          <div class="forum-stat-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
-              <polyline points="9 17 4 12 9 7"></polyline>
-              <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
-            </svg>
-            <span class="forum-stat-val" id="stat-replies-count">4</span>
-            <span class="forum-stat-label">Posts</span>
-          </div>
-
-          <div class="forum-stat-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:#eab308;" class="forum-stat-icon" aria-hidden="true">
-              <path d="M12 2l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 14.24l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L12 2z"/>
-            </svg>
-            <span class="forum-stat-val" id="stat-votes-count">0</span>
-            <span class="forum-stat-label">Votes</span>
-          </div>
-
-          <div class="forum-stat-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" style="color:var(--accent);" aria-hidden="true">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-            <span class="forum-stat-val" id="stat-active-count">Active</span>
-            <span class="forum-stat-label">Community</span>
-          </div>
-
-          <div class="forum-stat-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="forum-stat-icon" aria-hidden="true">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span class="forum-stat-val" id="stat-members-count">1</span>
-            <span class="forum-stat-label">Members</span>
-          </div>
-        </div>
-
-        <!-- Middle Activity Row -->
-        <div class="forum-stats-row forum-stats-activity">
-          <div class="forum-activity-item">
-            <span class="forum-activity-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-              Our newest member:
-            </span>
-            <strong id="stat-newest-member" class="forum-activity-highlight">Q (@E6WeB)</strong>
-          </div>
-
-          <div class="forum-activity-item forum-activity-latest">
-            <span class="forum-activity-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-              Latest Post:
-            </span>
-            <a href="/community/topic?id=2" id="stat-latest-post" class="forum-activity-link">This is a test 2</a>
-          </div>
-        </div>
-
-        <!-- Bottom Icon Legend Row -->
-        <div class="forum-stats-row forum-stats-legend">
-          <div class="legend-group">
-            <span class="legend-title">Topic Icons:</span>
-            <span class="legend-item" title="Open discussion with replies">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              Open Discussion
-            </span>
-            <span class="legend-item" title="Pinned Announcement">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent);" aria-hidden="true"><path d="M16 3l1 1-3 3 5 5-2 2-5-5-3 3-1-1 4-4-5-5 2-2 5 5 2-2z"/><line x1="12" y1="12" x2="4" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Pinned
-            </span>
-            <span class="legend-item" title="Locked Discussion (replies disabled)">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:#d97706;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              Locked
-            </span>
-            <span class="legend-item" title="Votes score">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#eab308;" aria-hidden="true"><path d="M12 2l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 14.24l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L12 2z"/></svg>
-              Votes
-            </span>
-            <span class="legend-item" title="Edited by author or admin">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-              Edited
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Pre-Footer Call to Action -->
   <section class="pre-footer-cta">
@@ -1704,7 +1708,7 @@
   </button>
 
   <!-- Community Client Engine Scripts -->
-  <script src="/community/assets/app.js?v=4" defer></script>
+  <script src="/community/assets/app.js?v=13" defer></script>
 
   <!-- StaticStack StackBot -->
   <link rel="stylesheet" href="/asset/css/stackbot.css?v=5">

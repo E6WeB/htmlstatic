@@ -8,11 +8,81 @@
     user: null,
     categories: [],
     category: '',
+    tool: '',
     search: '',
     topics: [],
     activeTopic: null,
-    reportTarget: null
+    reportTarget: null,
+    toolsList: [],
+    toolsMap: {}
   };
+
+  let toolsCatalogPromise = null;
+  function loadToolsCatalog() {
+    if (toolsCatalogPromise) return toolsCatalogPromise;
+    toolsCatalogPromise = fetch('/asset/json/tools-data.json')
+      .then((r) => (r.ok ? r.json() : []))
+      .then((cats) => {
+        const list = [];
+        const map = {};
+        if (Array.isArray(cats)) {
+          cats.forEach((cat) => {
+            if (!cat || cat.slug === 'inactive') return;
+            (cat.tools || []).forEach((t) => {
+              if (!t || !t.slug) return;
+              const entry = {
+                name: t.name || t.slug,
+                slug: t.slug,
+                categorySlug: cat.slug,
+                categoryTitle: cat.title || cat.slug,
+                url: `/tools/${cat.slug}/${t.slug}`
+              };
+              list.push(entry);
+              map[t.slug] = entry;
+            });
+          });
+        }
+        list.sort((a, b) => a.name.localeCompare(b.name));
+        state.toolsList = list;
+        state.toolsMap = map;
+        populateToolSelects();
+        return list;
+      })
+      .catch(() => []);
+    return toolsCatalogPromise;
+  }
+
+  function populateToolSelects() {
+    const optionsHtml = ['<option value="">None — general discussion</option>']
+      .concat(
+        state.toolsList.map(
+          (t) => `<option value="${escapeHtml(t.slug)}">${escapeHtml(t.name)} (${escapeHtml(t.categoryTitle)})</option>`
+        )
+      )
+      .join('');
+
+    const topicTool = $('#topic-tool');
+    if (topicTool) {
+      const prev = topicTool.value || state.tool || '';
+      topicTool.innerHTML = optionsHtml;
+      if (prev && state.toolsMap[prev]) topicTool.value = prev;
+    }
+
+    const editTool = $('#op-edit-tool');
+    if (editTool) {
+      const prev = editTool.value || state.activeTopic?.tool_slug || '';
+      editTool.innerHTML = optionsHtml;
+      if (prev && state.toolsMap[prev]) editTool.value = prev;
+    }
+  }
+
+  function renderToolChip(toolSlug) {
+    if (!toolSlug) return '';
+    const info = state.toolsMap[toolSlug];
+    const label = info ? info.name : toolSlug;
+    const href = info ? info.url : `/search?q=${encodeURIComponent(toolSlug)}`;
+    return `<a class="topic-tool-chip" href="${escapeHtml(href)}" title="View ${escapeHtml(label)} in directory">📦 ${escapeHtml(label)}</a>`;
+  }
 
   const escapeHtml = (value) =>
     String(value ?? '').replace(/[&<>"']/g, (c) => ({
@@ -76,8 +146,10 @@
     return String(md)
       .replace(/```[\s\S]*?```/g, '')
       .replace(/`([^`]+)`/g, '$1')
+      .replace(/\[\/?(?:left|center|right)\]/gi, '')
       .replace(/^#{1,6}\s+/gm, '')
       .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/\+\+([^+]+)\+\+/g, '$1')
       .replace(/[*_~]+/g, '')
       .replace(/^[-*+][ \t]+/gm, '')
       .replace(/^\d+\.[ \t]+/gm, '')
@@ -162,6 +234,15 @@
       return `<ol>\n${items}\n</ol>\n`;
     });
 
+    // Images: ![alt](url)
+    src = src.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (match, alt, url) => {
+      const cleanUrl = url.replace(/&amp;/g, '&');
+      if (/^(https?:\/\/|\/)/i.test(cleanUrl)) {
+        return `<img src="${cleanUrl}" alt="${alt}" loading="lazy" style="max-width:100%;border-radius:8px;margin:0.35rem 0;">`;
+      }
+      return match;
+    });
+
     // Links: [text](url)
     src = src.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (match, text, url) => {
       const cleanUrl = url.replace(/&amp;/g, '&');
@@ -173,14 +254,21 @@
       return match;
     });
 
-    // Bold & Italic
+    // Bold, Italic, Underline & Strikethrough
     src = src.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
     src = src.replace(/___([^_]+)___/g, '<strong><em>$1</em></strong>');
     src = src.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     src = src.replace(/__([^_]+)__/g, '<strong>$1</strong>');
     src = src.replace(/\*([^*]+)\*/g, '<em>$1</em>');
     src = src.replace(/_([^_]+)_/g, '<em>$1</em>');
+    src = src.replace(/\+\+([^+\n]+)\+\+/g, '<u>$1</u>');
     src = src.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+
+    // Block-level Text Alignment: [left]...[/left], [center]...[/center], [right]...[/right]
+    src = src.replace(/\[(left|center|right)\]\n?([\s\S]*?)\n?\[\/\1\]/gi, (_, align, inner) => {
+      const dir = align.toLowerCase();
+      return `<div class="md-align-${dir}" style="text-align:${dir}">${inner.trim().replace(/\n/g, '<br>')}</div>`;
+    });
 
     // Paragraphs
     const blocks = src.split(/\n{2,}/);
@@ -234,10 +322,36 @@
     return data;
   }
 
+  function updateRailAuth(currentLoc) {
+    const railBtn = $('#rail-auth-btn');
+    if (!railBtn) return;
+    if (state.user && state.user.login) {
+      const avatarSrc = state.user.avatar || `https://github.com/${encodeURIComponent(state.user.login)}.png?size=64`;
+      railBtn.setAttribute('href', `/community/oauth?action=logout&redirect=${encodeURIComponent(currentLoc)}`);
+      railBtn.setAttribute('aria-label', `Logout (@${state.user.login})`);
+      railBtn.innerHTML = `
+        <img src="${escapeHtml(avatarSrc)}" alt="@${escapeHtml(state.user.login)}" class="rail-auth-avatar">
+        <span class="rail-tooltip" id="rail-auth-tooltip">Logout</span>
+      `;
+    } else {
+      railBtn.setAttribute('href', `/community/oauth?action=login&redirect=${encodeURIComponent(currentLoc)}`);
+      railBtn.setAttribute('aria-label', 'Login');
+      railBtn.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+        <span class="rail-tooltip" id="rail-auth-tooltip">Login</span>
+      `;
+    }
+  }
+
   function accountView() {
     const el = $('#account');
-    if (!el) return;
     const currentLoc = window.location.pathname + (window.location.search || '');
+    updateRailAuth(currentLoc);
+    if (!el) return;
     if (!state.user) {
       el.innerHTML = `
         <a class="btn btn-secondary btn-sm auth-signin-btn" href="/community/oauth?action=login&redirect=${encodeURIComponent(currentLoc)}">
@@ -273,6 +387,10 @@
         </a>
       </div>
     `;
+    const manageBtn = $('#manage-channels-btn');
+    if (manageBtn) {
+      manageBtn.style.display = state.user?.admin ? 'inline-flex' : 'none';
+    }
     if (state.user.admin) {
       loadReports().catch((e) => toast(e.message));
     } else {
@@ -282,6 +400,10 @@
   }
 
   function renderCategories() {
+    const manageBtn = $('#manage-channels-btn');
+    if (manageBtn) {
+      manageBtn.style.display = state.user?.admin ? 'inline-flex' : 'none';
+    }
     const nav = $('#categories');
     if (nav) {
       nav.innerHTML =
@@ -302,18 +424,178 @@
         })
         .join('');
     }
+    renderChannelsDirectory();
   }
 
-  async function loadTopics() {
+  function renderChannelsDirectory() {
+    const dirEl = $('#channels-directory');
+    if (!dirEl) return;
+    if (!state.categories || !state.categories.length) {
+      dirEl.innerHTML = '<div class="empty-state">No channels available yet.</div>';
+      return;
+    }
+
+    const announcements = state.categories.filter((c) => c.slug === 'announcements');
+    const regular = state.categories.filter((c) => c.slug !== 'announcements');
+
+    const renderChannelGroup = (label, cats) => {
+      if (!cats.length) return '';
+      const rowsHtml = cats.map((c) => {
+        const topicsCount = Number(c.topics_count) || 0;
+        const postsCount = Number(c.posts_count) || 0;
+        const hasLatest = Boolean(c.latest_topic_id && c.latest_topic_title);
+        const latestHtml = hasLatest
+          ? `<a href="/community/topic?id=${c.latest_topic_id}" class="channel-dir-latest-title">${escapeHtml(c.latest_topic_title)}</a>
+             <span class="channel-dir-latest-meta">${escapeHtml(relativeTime(c.latest_topic_at))} by <strong>${escapeHtml(c.latest_topic_author || 'member')}</strong></span>`
+          : `<span class="channel-dir-latest-meta">No topics yet</span>`;
+
+        return `
+          <div class="channel-dir-row" data-channel-slug="${escapeHtml(c.slug)}" role="button" tabindex="0">
+            <div class="channel-dir-main">
+              <span class="channel-dir-dot ${c.slug === 'announcements' ? 'is-accent' : ''}" aria-hidden="true"></span>
+              <div class="channel-dir-info">
+                <a href="/community/?channel=${encodeURIComponent(c.slug)}" class="channel-dir-name" data-channel-slug="${escapeHtml(c.slug)}">${escapeHtml(c.name)}</a>
+                ${c.description ? `<p class="channel-dir-desc">${escapeHtml(c.description)}</p>` : ''}
+              </div>
+            </div>
+            <div class="channel-dir-stats">
+              <span><strong>${topicsCount.toLocaleString()}</strong> ${topicsCount === 1 ? 'topic' : 'topics'}</span>
+              <span><strong>${postsCount.toLocaleString()}</strong> ${postsCount === 1 ? 'post' : 'posts'}</span>
+            </div>
+            <div class="channel-dir-latest">
+              ${latestHtml}
+            </div>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="forum-group-block">
+          <div class="forum-group-header">${escapeHtml(label)}</div>
+          <div class="forum-group-rows">${rowsHtml}</div>
+        </div>`;
+    };
+
+    dirEl.innerHTML =
+      renderChannelGroup('Official', announcements) +
+      renderChannelGroup('Channels', regular);
+  }
+
+  function updateForumViewChrome() {
+    const dirEl = $('#channels-directory');
+    const listEl = $('#topic-list');
+    const pagEl = $('#topics-pagination');
+    const backBtn = $('#back-to-channels-btn');
+    const heading = $('#list-heading');
+    const countBadge = $('#topic-count');
+    const tabBtns = document.querySelectorAll('.forum-tab-btn[data-forum-tab]');
+
+    const isChannelsView = state.forumView === 'channels' && !state.category && !state.tool && !state.search;
+
+    if (dirEl) dirEl.style.display = isChannelsView ? 'block' : 'none';
+    if (listEl) listEl.style.display = isChannelsView ? 'none' : 'block';
+    if (pagEl) pagEl.style.display = isChannelsView ? 'none' : '';
+    if (backBtn) backBtn.style.display = (!isChannelsView && state.category) ? 'inline-flex' : 'none';
+
+    tabBtns.forEach((btn) => {
+      const tab = btn.getAttribute('data-forum-tab');
+      const active = (isChannelsView && tab === 'channels') || (!isChannelsView && !state.category && tab === 'latest');
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (isChannelsView) {
+      if (heading) heading.textContent = 'Forums';
+      if (countBadge) {
+        const n = state.categories.length;
+        countBadge.textContent = `${n} ${n === 1 ? 'channel' : 'channels'}`;
+      }
+    }
+  }
+
+  function openChannelView(slug, updateHistory = true) {
+    state.category = slug || '';
+    state.forumView = slug ? 'topics' : 'channels';
+    if (updateHistory && window.history && typeof window.history.replaceState === 'function') {
+      const nextUrl = slug ? `/community/?channel=${encodeURIComponent(slug)}` : '/community/';
+      window.history.replaceState(null, '', nextUrl);
+    }
+    renderCategories();
+    updateForumViewChrome();
+    if (state.forumView === 'topics') {
+      loadTopics();
+    }
+  }
+
+  const TOPICS_PAGE_SIZE = 20;
+
+  async function loadTopics(append = false) {
     const list = $('#topic-list');
     if (!list) return;
-    list.innerHTML = '<div class="empty-state">Loading discussions…</div>';
+    if (append && state.topicsLoadingMore) return;
+
+    if (append) {
+      state.topicsLoadingMore = true;
+      renderTopicsPagination();
+    } else {
+      state.topicsTotal = 0;
+      state.topicsHasMore = false;
+      list.innerHTML = '<div class="empty-state">Loading discussions…</div>';
+      const pagEl = $('#topics-pagination');
+      if (pagEl) pagEl.replaceChildren();
+    }
+
     try {
-      const data = await request('topics', { params: { category: state.category, q: state.search } });
-      state.topics = data.topics || [];
+      const offset = append ? state.topics.length : 0;
+      const data = await request('topics', {
+        params: { category: state.category, tool: state.tool, q: state.search, limit: TOPICS_PAGE_SIZE, offset }
+      });
+      const incoming = data.topics || [];
+      state.topics = append ? state.topics.concat(incoming) : incoming;
+      state.topicsTotal = typeof data.total === 'number' ? data.total : state.topics.length;
+      state.topicsHasMore = Boolean(data.has_more);
+      state.topicsLoadingMore = false;
       renderTopics();
     } catch (e) {
-      list.innerHTML = `<div class="empty-state">${escapeHtml(e.message)}</div>`;
+      state.topicsLoadingMore = false;
+      if (append) {
+        toast(e.message || 'Could not load more discussions.');
+        renderTopicsPagination();
+      } else {
+        list.innerHTML = `<div class="empty-state">${escapeHtml(e.message)}</div>`;
+      }
+    }
+  }
+
+  function renderTopicsPagination() {
+    const list = $('#topic-list');
+    if (!list) return;
+    let pagEl = $('#topics-pagination');
+    if (!pagEl) {
+      pagEl = document.createElement('div');
+      pagEl.id = 'topics-pagination';
+      pagEl.className = 'topics-pagination';
+      list.parentNode.insertBefore(pagEl, list.nextSibling);
+    }
+
+    if (!state.topicsHasMore) {
+      pagEl.replaceChildren();
+      return;
+    }
+
+    const remaining = Math.max(0, (state.topicsTotal || 0) - state.topics.length);
+    const label = state.topicsLoadingMore
+      ? 'Loading…'
+      : (remaining > 0 ? `Load More Discussions (${remaining} remaining)` : 'Load More Discussions');
+
+    pagEl.innerHTML = `
+      <button type="button" id="load-more-topics-btn" class="btn btn-secondary topics-load-more-btn" ${state.topicsLoadingMore ? 'disabled' : ''}>
+        ${escapeHtml(label)}
+      </button>
+    `;
+
+    const btn = $('#load-more-topics-btn');
+    if (btn) {
+      btn.addEventListener('click', () => loadTopics(true));
     }
   }
 
@@ -339,108 +621,90 @@
   }
 
   function renderTopics() {
+    updateForumViewChrome();
     const heading = $('#list-heading');
     if (heading) {
-      heading.textContent = state.category
-        ? (state.categories.find((c) => c.slug === state.category)?.name || 'Discussions')
-        : 'Latest discussions';
+      if (state.tool) {
+        const toolName = state.toolsMap[state.tool]?.name || state.tool;
+        heading.innerHTML = `Discussions about ${escapeHtml(toolName)} <a href="/community/" class="topic-tool-clear" id="clear-tool-filter">Clear filter</a>`;
+      } else {
+        heading.textContent = state.category
+          ? (state.categories.find((c) => c.slug === state.category)?.name || 'Discussions')
+          : 'Latest discussions';
+      }
     }
     const countBadge = $('#topic-count');
     if (countBadge) {
-      countBadge.textContent = `${state.topics.length} ${state.topics.length === 1 ? 'topic' : 'topics'}`;
+      const total = state.topicsTotal || state.topics.length;
+      countBadge.textContent = `${total.toLocaleString()} ${total === 1 ? 'topic' : 'topics'}`;
     }
     const list = $('#topic-list');
     if (!list) return;
     if (!state.topics.length) {
       list.innerHTML = '<div class="empty-state">No discussions found. Start one and be the first to share.</div>';
+      renderTopicsPagination();
       return;
     }
-    list.innerHTML = state.topics
-      .map((t) => {
-        const hasReplies = Number(t.reply_count) > 0;
-        const lastUser = hasReplies && t.last_reply_user ? t.last_reply_user : (t.display_name || t.login);
-        const lastTime = hasReplies && t.last_reply_at ? t.last_reply_at : t.created_at;
-        const lastPrefix = hasReplies ? 'Re: ' : '';
-        const lastTitle = `${lastPrefix}${t.title}`;
-        const isPinned = isTrue(t.is_pinned);
-        const isLocked = isTrue(t.is_locked);
-        const isSolved = Boolean(t.accepted_reply_id);
 
-        return `
-        <article class="topic-card ${isPinned ? 'topic-card-pinned' : ''}">
-          <div class="topic-title-row">
-            ${
-              isSolved
-                ? `<span class="badge badge-solved" title="Has Accepted Solution">✓ Solved</span>`
-                : ''
-            }
-            ${
-              isPinned
-                ? `<span class="badge badge-pinned" title="Pinned Announcement">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M16 3l1 1-3 3 5 5-2 2-5-5-3 3-1-1 4-4-5-5 2-2 5 5 2-2z"/>
-                      <line x1="12" y1="12" x2="4" y2="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                    </svg>
-                    Pinned
-                  </span>`
-                : ''
-            }
-            ${
-              isLocked
-                ? `<span class="badge badge-locked" title="Locked Discussion">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    Locked
-                  </span>`
-                : ''
-            }
-            <a class="topic-title" href="/community/topic?id=${t.id}">${escapeHtml(t.title)}</a>
-          </div>
-          <p class="topic-excerpt">${escapeHtml(shortText(stripMarkdown(t.body), 220))}</p>
-          <div class="topic-card-footer">
-            <div class="topic-footer-meta">
-              <a href="/community/?channel=${t.category_slug}" data-category="${t.category_slug}" class="topic-category-link" title="Channel: ${escapeHtml(t.category_name)}">${escapeHtml(t.category_name)}</a>
-              <span class="topic-stat-pill topic-stat-votes" title="${Number(t.score) || 0} votes">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="18 15 12 9 6 15"></polyline>
-                </svg>
-                <strong>${Number(t.score) || 0}</strong>
-                <span class="stat-unit">${Number(t.score) === 1 ? 'vote' : 'votes'}</span>
-              </span>
-              <span class="topic-stat-pill topic-stat-replies" title="${Number(t.reply_count) || 0} replies">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <strong>${Number(t.reply_count) || 0}</strong>
-                <span class="stat-unit">${Number(t.reply_count) === 1 ? 'reply' : 'replies'}</span>
-              </span>
-              <span class="topic-stat-pill topic-stat-views" title="${Number(t.views) || 0} views">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <strong>${Number(t.views) || 0}</strong>
-                <span class="stat-unit">${Number(t.views) === 1 ? 'view' : 'views'}</span>
-              </span>
-              <div class="topic-last-post" title="Last activity">
-                <span class="meta-dot" aria-hidden="true">•</span>
-                <span class="last-post-label">Last post:</span>
-                <a class="last-post-user-link" href="/community/topic?id=${t.id}" title="${escapeHtml(lastTitle)}">
-                  <strong>${escapeHtml(lastUser)}</strong>
-                </a>
-                <time class="last-post-time" datetime="${escapeHtml(lastTime)}">${formatDateTime(lastTime)}</time>
+    const renderTopicRow = (t) => {
+      const hasReplies = Number(t.reply_count) > 0;
+      const repliesCount = Number(t.reply_count) || 0;
+      const lastUser = hasReplies && t.last_reply_user ? t.last_reply_user : (t.display_name || t.login);
+      const lastTime = hasReplies && t.last_reply_at ? t.last_reply_at : t.created_at;
+      const isPinned = isTrue(t.is_pinned);
+      const isLocked = isTrue(t.is_locked);
+      const isSolved = Boolean(t.accepted_reply_id);
+      const showChannel = !state.category && t.category_name;
+
+      return `
+        <article class="topic-thin-row ${isPinned ? 'is-pinned' : ''}">
+          <div class="topic-thin-main">
+            <span class="topic-thin-dot ${isPinned || hasReplies ? 'is-accent' : ''}" aria-hidden="true"></span>
+            <div class="topic-thin-info">
+              <div class="topic-thin-title-line">
+                ${isSolved ? `<span class="badge badge-solved" title="Has Accepted Solution">✓ Solved</span>` : ''}
+                ${isPinned ? `<span class="badge badge-pinned" title="Pinned">Pinned</span>` : ''}
+                ${isLocked ? `<span class="badge badge-locked" title="Locked">Locked</span>` : ''}
+                <a class="topic-thin-title" href="/community/topic?id=${t.id}">${escapeHtml(t.title)}</a>
+              </div>
+              <div class="topic-thin-meta">
+                <span>by <strong>${escapeHtml(t.display_name || t.login)}</strong>, ${dateText(t.created_at)}</span>
+                ${showChannel ? `<span class="meta-sep" aria-hidden="true">•</span><a href="/community/?channel=${encodeURIComponent(t.category_slug)}" data-channel-slug="${escapeHtml(t.category_slug)}" class="topic-thin-channel">${escapeHtml(t.category_name)}</a>` : ''}
+                ${t.tool_slug && state.toolsMap[t.tool_slug] ? `<span class="meta-sep" aria-hidden="true">•</span>${renderToolChip(t.tool_slug)}` : ''}
               </div>
             </div>
-            <div class="topic-footer-actions">
-              <span class="topic-author-byline">by <strong>${escapeHtml(t.display_name || t.login)}</strong> • ${dateText(t.created_at)}</span>
-            </div>
           </div>
-        </article>
-      `;
-      })
-      .join('');
+          <div class="topic-thin-replies">
+            <strong>${repliesCount.toLocaleString()}</strong> ${repliesCount === 1 ? 'reply' : 'replies'}
+          </div>
+          <div class="topic-thin-latest">
+            <span class="topic-thin-time">${escapeHtml(relativeTime(lastTime))}</span>
+            <span class="topic-thin-by">by <strong>${escapeHtml(lastUser)}</strong></span>
+          </div>
+        </article>`;
+    };
+
+    const pinnedTopics = state.topics.filter((t) => isTrue(t.is_pinned));
+    const regularTopics = state.topics.filter((t) => !isTrue(t.is_pinned));
+
+    let html = '';
+    if (pinnedTopics.length) {
+      html += `
+        <div class="forum-group-block">
+          <div class="forum-group-header">Pinned</div>
+          <div class="forum-group-rows">${pinnedTopics.map(renderTopicRow).join('')}</div>
+        </div>`;
+    }
+    if (regularTopics.length) {
+      html += `
+        <div class="forum-group-block">
+          <div class="forum-group-header">${pinnedTopics.length ? 'Topics' : 'Discussions'}</div>
+          <div class="forum-group-rows">${regularTopics.map(renderTopicRow).join('')}</div>
+        </div>`;
+    }
+
+    list.innerHTML = html;
+    renderTopicsPagination();
   }
 
   async function loadTopicThread(id) {
@@ -458,6 +722,7 @@
       const t = data.topic;
       const replies = data.replies || [];
       state.activeTopic = t;
+      state.activeReplies = replies;
 
       // Update document titles & metadata
       document.title = `${t.title} - StaticStack Community`;
@@ -537,6 +802,7 @@
             </svg>
             <span><strong>${Number(t.views || 0).toLocaleString()}</strong> ${Number(t.views) === 1 ? 'view' : 'views'}</span>
           </span>
+          ${renderToolChip(t.tool_slug)}
         `;
       }
 
@@ -616,6 +882,7 @@
             const isOP = r.author_id === t.author_id;
             const isAdmin = Boolean(r.login && r.login.toLowerCase() === 'e6web');
             const isAccepted = Boolean(t.accepted_reply_id && Number(t.accepted_reply_id) === Number(r.id));
+            const isEdited = Boolean(r.updated_at && r.created_at && (new Date(r.updated_at).getTime() - new Date(r.created_at).getTime() > 5000));
             const avatar = r.avatar_url || `https://github.com/${escapeHtml(r.login)}.png?size=80`;
             return `
               <article class="thread-reply-card ${isTrue(r.is_hidden) ? 'reply-hidden' : ''} ${isAccepted ? 'reply-solved' : ''}" id="reply-${r.id}">
@@ -630,7 +897,7 @@
                         ${isAccepted ? '<span class="badge badge-solved">✓ Accepted Solution</span>' : ''}
                         ${isTrue(r.is_hidden) ? '<span class="badge badge-paid">Hidden</span>' : ''}
                       </div>
-                      <time class="muted" title="${escapeHtml(formatDateTime(r.created_at))}" style="font-size:0.72rem;display:block;margin-top:2px;">${escapeHtml(relativeTime(r.created_at))}</time>
+                      <time class="muted" title="${escapeHtml(formatDateTime(r.created_at))}" style="font-size:0.72rem;display:block;margin-top:2px;">${escapeHtml(relativeTime(r.created_at))}${isEdited ? ` <span class="reply-edited-tag" title="Edited ${escapeHtml(formatDateTime(r.updated_at))}">(edited)</span>` : ''}</time>
                     </div>
                   </div>
                   <span style="font-size:0.75rem;font-weight:700;color:var(--text-subtle);">#${index + 1}</span>
@@ -679,8 +946,15 @@
     if (state.user) {
       authPrompt.style.display = 'none';
       form.style.display = 'grid';
+      const avatarEl = $('#reply-user-avatar');
+      if (avatarEl) {
+        const avatarSrc = state.user.avatar_url || ('https://github.com/' + encodeURIComponent(state.user.login || '') + '.png?size=64');
+        avatarEl.src = avatarSrc;
+        avatarEl.alt = state.user.name || state.user.login || 'User';
+        avatarEl.style.display = 'block';
+      }
       if (userLabel) {
-        userLabel.innerHTML = `Replying as <strong>${escapeHtml(state.user.name || state.user.login)}</strong>${
+        userLabel.innerHTML = `${escapeHtml(state.user.name || state.user.login)}${
           isLocked ? ' <span class="badge badge-locked" style="margin-left:0.5rem;">Locked (Admin override)</span>' : ''
         }`;
       }
@@ -698,6 +972,12 @@
     window.location.href = `/community/topic?id=${id}`;
   }
 
+  function canEditReply(r) {
+    if (!r || !state.user) return false;
+    if (Boolean(state.user.admin)) return true;
+    return Boolean(isAuthor(r) && !isTrue(state.activeTopic?.is_locked));
+  }
+
   function voteControls(kind, id, score, myVote, item) {
     const isTopic = kind === 'topic';
     const postItem = item || (isTopic ? state.activeTopic : null);
@@ -705,6 +985,7 @@
     const isAdmin = Boolean(state.user && state.user.admin);
     const isOwnPost = Boolean(isLoggedIn && isAuthor(postItem));
     const canEdit = isLoggedIn && isTopic && canEditTopic(postItem);
+    const canEditThisReply = isLoggedIn && !isTopic && canEditReply(postItem);
     const canDelete = isAdmin || isOwnPost;
     const isTopicPinned = isTopic && isTrue(postItem?.is_pinned);
     const isTopicLocked = isTopic && isTrue(postItem?.is_locked);
@@ -724,9 +1005,6 @@
             </svg>
           </button>
           <span class="vote-score-display ${scoreClass}" title="${scoreVal} votes" aria-label="${scoreVal} votes">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="vote-metric-icon">
-              <path d="M12 2l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 14.24l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L12 2z"/>
-            </svg>
             <span class="score-val">${scoreVal}</span>
           </span>
           <button class="vote-btn vote-btn-down ${isLoggedIn && Number(myVote) === -1 ? 'selected' : ''}" data-vote-kind="${kind}" data-vote-id="${id}" data-vote-value="-1" aria-label="Downvote" title="${isLoggedIn ? 'Downvote' : 'Sign in with GitHub to vote'}">
@@ -760,7 +1038,7 @@
             : ''
         }
 
-        <!-- Edit Button: Only for topic author (if unlocked) or admin -->
+        <!-- Edit Button: Topic author (if unlocked) or admin; Reply author (if unlocked) or admin -->
         ${
           canEdit
             ? `<button class="action-btn op-edit-btn" data-edit-topic="${id}" title="Edit Discussion" aria-label="Edit Discussion">
@@ -770,7 +1048,15 @@
                 </svg>
                 <span>Edit</span>
               </button>`
-            : ''
+            : (canEditThisReply
+                ? `<button class="action-btn reply-edit-btn" data-edit-reply="${id}" title="Edit Reply" aria-label="Edit Reply">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span>Edit</span>
+                  </button>`
+                : '')
         }
 
         <!-- Admin Controls: Pin, Lock, and Hide (strictly admin only) -->
@@ -840,7 +1126,7 @@
       const data = await request('admin_reports');
       if (!data.reports || !data.reports.length) {
         if (adminPanel) adminPanel.hidden = true;
-        box.innerHTML = '';
+        box.replaceChildren();
         return;
       }
       if (adminPanel) adminPanel.hidden = false;
@@ -1078,6 +1364,70 @@
       return;
     }
 
+    const editReplyBtn = e.target.closest('[data-edit-reply]');
+    if (editReplyBtn) {
+      if (!state.user) {
+        toast('Sign in with GitHub to edit your reply.');
+        return;
+      }
+      const replyId = Number(editReplyBtn.dataset.editReply);
+      const replyObj = (state.activeReplies || []).find((r) => Number(r.id) === replyId);
+      const card = $(`#reply-${replyId}`);
+      const bodyEl = card ? card.querySelector('.reply-body') : null;
+      if (!replyObj || !bodyEl) return;
+      if (bodyEl.querySelector('.reply-inline-edit-form')) return;
+
+      const textareaId = `reply-edit-textarea-${replyId}`;
+      bodyEl.innerHTML = `
+        <form class="reply-inline-edit-form">
+          <textarea id="${textareaId}" rows="4" required minlength="2" maxlength="10000"></textarea>
+          <p class="form-message reply-edit-error" role="status"></p>
+          <div class="reply-inline-edit-actions">
+            <button type="button" class="btn btn-secondary btn-sm reply-edit-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm reply-edit-save">Save Changes</button>
+          </div>
+        </form>
+      `;
+      const form = bodyEl.querySelector('.reply-inline-edit-form');
+      const textarea = bodyEl.querySelector(`#${textareaId}`);
+      const errorEl = bodyEl.querySelector('.reply-edit-error');
+      const saveBtn = bodyEl.querySelector('.reply-edit-save');
+      const cancelBtn = bodyEl.querySelector('.reply-edit-cancel');
+
+      textarea.value = replyObj.body || '';
+      setupMarkdownPreviewTabs(textareaId);
+      textarea.focus();
+
+      cancelBtn.addEventListener('click', () => {
+        bodyEl.innerHTML = renderMarkdown(replyObj.body);
+      });
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const newBody = textarea.value.trim();
+        if (newBody.length < 2 || newBody.length > 10000) {
+          errorEl.textContent = 'Reply must be between 2 and 10,000 characters.';
+          return;
+        }
+        errorEl.textContent = '';
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving…';
+        try {
+          await request('edit_reply', {
+            method: 'POST',
+            body: { id: replyId, body: newBody }
+          });
+          toast('Reply updated.');
+          await refreshTopic();
+        } catch (err) {
+          errorEl.textContent = err.message || 'Could not update reply.';
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Changes';
+        }
+      });
+      return;
+    }
+
     const delReply = e.target.closest('[data-delete-reply]');
     if (delReply) {
       if (!state.user) {
@@ -1220,6 +1570,7 @@
       try {
         const titleEl = $('#topic-title');
         const catEl = $('#topic-category');
+        const toolEl = $('#topic-tool');
         const bodyEl = $('#topic-body');
         const pinCheck = $('#topic-pinned');
         const data = await request('create_topic', {
@@ -1227,6 +1578,7 @@
           body: {
             title: titleEl ? titleEl.value : '',
             category: catEl ? catEl.value : '',
+            tool_slug: toolEl ? toolEl.value : '',
             body: bodyEl ? bodyEl.value : '',
             pinned: Boolean(pinCheck && pinCheck.checked)
           }
@@ -1248,6 +1600,172 @@
         if (msgEl) msgEl.textContent = err.message;
       } finally {
         if (button) button.disabled = false;
+      }
+    });
+  }
+
+  // Admin Channel Management (Create, Edit, Delete)
+  function resetChannelForm() {
+    const editId = $('#channel-edit-id');
+    const nameEl = $('#channel-name');
+    const slugEl = $('#channel-slug');
+    const descEl = $('#channel-desc');
+    const heading = $('#channel-form-heading');
+    const submitBtn = $('#channel-submit-btn');
+    const cancelBtn = $('#channel-cancel-edit');
+    const msgEl = $('#channel-message');
+    if (editId) editId.value = '';
+    if (nameEl) nameEl.value = '';
+    if (slugEl) {
+      slugEl.value = '';
+      slugEl.disabled = false;
+      delete slugEl.dataset.touched;
+    }
+    if (descEl) descEl.value = '';
+    if (heading) heading.textContent = 'Create New Channel';
+    if (submitBtn) submitBtn.textContent = 'Create Channel';
+    if (cancelBtn) cancelBtn.style.display = 'none';
+    if (msgEl) msgEl.textContent = '';
+  }
+
+  function renderAdminChannelsList() {
+    const listEl = $('#admin-channels-list');
+    if (!listEl) return;
+    listEl.innerHTML = state.categories
+      .map((c) => {
+        const isProtected = c.slug === 'announcements';
+        return `
+          <div class="admin-channel-row">
+            <div class="admin-channel-info">
+              <strong>${escapeHtml(c.name)} <span class="muted" style="font-weight:400;">(${escapeHtml(c.slug)})</span></strong>
+              <small>${escapeHtml(c.description || 'No description')}</small>
+            </div>
+            <div class="admin-channel-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-admin-edit-channel="${c.id}">Edit</button>
+              ${
+                isProtected
+                  ? ''
+                  : `<button type="button" class="btn btn-secondary btn-sm" data-admin-delete-channel="${c.id}" style="color:#ef4444;">Delete</button>`
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  async function reloadCategoriesState() {
+    const res = await request('categories');
+    state.categories = res.categories || [];
+    renderCategories();
+    renderAdminChannelsList();
+    renderForumStats();
+  }
+
+  document.addEventListener('click', async (e) => {
+    if (e.target.closest('#manage-channels-btn')) {
+      if (!state.user?.admin) return;
+      const dlg = $('#channels-dialog');
+      if (!dlg) return;
+      resetChannelForm();
+      renderAdminChannelsList();
+      dlg.showModal();
+      return;
+    }
+
+    const editChBtn = e.target.closest('[data-admin-edit-channel]');
+    if (editChBtn) {
+      const id = Number(editChBtn.dataset.adminEditChannel);
+      const ch = state.categories.find((c) => Number(c.id) === id);
+      if (!ch) return;
+      $('#channel-edit-id').value = String(ch.id);
+      $('#channel-name').value = ch.name || '';
+      const slugEl = $('#channel-slug');
+      slugEl.value = ch.slug || '';
+      slugEl.disabled = ch.slug === 'announcements';
+      slugEl.dataset.touched = '1';
+      $('#channel-desc').value = ch.description || '';
+      $('#channel-form-heading').textContent = `Edit Channel: ${ch.name}`;
+      $('#channel-submit-btn').textContent = 'Save Changes';
+      $('#channel-cancel-edit').style.display = 'inline-flex';
+      $('#channel-message').textContent = '';
+      $('#channel-name').focus();
+      return;
+    }
+
+    const delChBtn = e.target.closest('[data-admin-delete-channel]');
+    if (delChBtn) {
+      const id = Number(delChBtn.dataset.adminDeleteChannel);
+      const ch = state.categories.find((c) => Number(c.id) === id);
+      if (!ch || !confirm(`Delete channel "${ch.name}"? (Only empty channels can be deleted.)`)) return;
+      try {
+        await request('delete_category', { method: 'POST', body: { id } });
+        if (state.category === ch.slug) {
+          state.category = '';
+          loadTopics();
+        }
+        await reloadCategoriesState();
+        toast('Channel deleted.');
+      } catch (err) {
+        const msgEl = $('#channel-message');
+        if (msgEl) msgEl.textContent = err.message;
+        else toast(err.message);
+      }
+      return;
+    }
+  });
+
+  const channelNameInput = $('#channel-name');
+  const channelSlugInput = $('#channel-slug');
+  if (channelSlugInput) {
+    channelSlugInput.addEventListener('input', () => {
+      channelSlugInput.dataset.touched = '1';
+    });
+  }
+  if (channelNameInput && channelSlugInput) {
+    channelNameInput.addEventListener('input', () => {
+      if ($('#channel-edit-id')?.value || channelSlugInput.dataset.touched === '1') return;
+      channelSlugInput.value = channelNameInput.value
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 60);
+    });
+  }
+
+  const cancelChannelEditBtn = $('#channel-cancel-edit');
+  if (cancelChannelEditBtn) {
+    cancelChannelEditBtn.addEventListener('click', resetChannelForm);
+  }
+
+  const channelForm = $('#channel-form');
+  if (channelForm) {
+    channelForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = $('#channel-edit-id')?.value ? Number($('#channel-edit-id').value) : 0;
+      const name = $('#channel-name')?.value.trim() || '';
+      const slug = $('#channel-slug')?.value.trim() || '';
+      const description = $('#channel-desc')?.value.trim() || '';
+      const msgEl = $('#channel-message');
+      const submitBtn = $('#channel-submit-btn');
+      if (msgEl) msgEl.textContent = '';
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        if (id) {
+          await request('edit_category', { method: 'POST', body: { id, name, slug, description } });
+          toast('Channel updated.');
+        } else {
+          await request('create_category', { method: 'POST', body: { name, slug, description } });
+          toast('Channel created.');
+        }
+        resetChannelForm();
+        await reloadCategoriesState();
+      } catch (err) {
+        if (msgEl) msgEl.textContent = err.message;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   }
@@ -1296,6 +1814,7 @@
 
     const titleInput = $('#op-edit-title');
     const catSelect = $('#op-edit-category');
+    const toolSelect = $('#op-edit-tool');
     const bodyInput = $('#op-edit-body');
     const errEl = $('#op-edit-error');
 
@@ -1309,6 +1828,10 @@
         .filter((c) => c.slug !== 'announcements' || Boolean(state.user?.admin))
         .map((c) => `<option value="${escapeHtml(c.slug)}" ${c.slug === currentSlug ? 'selected' : ''}>${escapeHtml(c.name)}</option>`)
         .join('');
+    }
+    if (toolSelect) {
+      populateToolSelects();
+      toolSelect.value = state.activeTopic.tool_slug || '';
     }
 
     viewMode.style.display = 'none';
@@ -1345,12 +1868,14 @@
 
       const titleInput = $('#op-edit-title');
       const catSelect = $('#op-edit-category');
+      const toolSelect = $('#op-edit-tool');
       const bodyInput = $('#op-edit-body');
       const errEl = $('#op-edit-error');
       const saveBtn = $('#op-edit-save-btn');
 
       const title = titleInput ? titleInput.value.trim() : '';
       const category = catSelect ? catSelect.value : '';
+      const tool_slug = toolSelect ? toolSelect.value : '';
       const body = bodyInput ? bodyInput.value.trim() : '';
 
       if (errEl) errEl.textContent = '';
@@ -1381,6 +1906,7 @@
             id: Number(state.activeTopic.id),
             title,
             category,
+            tool_slug,
             body
           }
         });
@@ -1390,6 +1916,7 @@
         state.activeTopic.body = res.body || body;
         if (res.category_slug) state.activeTopic.category_slug = res.category_slug;
         if (res.category_name) state.activeTopic.category_name = res.category_name;
+        state.activeTopic.tool_slug = res.tool_slug !== undefined ? res.tool_slug : (tool_slug || null);
         state.activeTopic.updated_at = res.updated_at || new Date().toISOString();
 
         // Update DOM elements on page
@@ -1511,6 +2038,7 @@
   // Search input and debounce
   let searchTimer;
   const searchEl = $('#search');
+  const searchFormEl = $('#forum-search-form');
   const searchClearBtn = $('#search-clear');
 
   function updateClearBtn() {
@@ -1519,13 +2047,51 @@
     }
   }
 
+  if (searchFormEl) {
+    searchFormEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!searchEl) return;
+      clearTimeout(searchTimer);
+      state.search = searchEl.value.trim();
+      if (state.search) {
+        state.forumView = 'topics';
+        updateForumViewChrome();
+        loadTopics();
+      } else if (!state.category && !state.tool) {
+        state.forumView = 'channels';
+        updateForumViewChrome();
+      } else {
+        loadTopics();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && searchEl && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !document.activeElement?.isContentEditable) {
+        e.preventDefault();
+        searchEl.focus();
+      }
+    }
+  });
+
   if (searchEl) {
     searchEl.addEventListener('input', () => {
       updateClearBtn();
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         state.search = searchEl.value.trim();
-        loadTopics();
+        if (state.search) {
+          state.forumView = 'topics';
+          updateForumViewChrome();
+          loadTopics();
+        } else if (!state.category && !state.tool) {
+          state.forumView = 'channels';
+          updateForumViewChrome();
+        } else {
+          loadTopics();
+        }
       }, 250);
     });
 
@@ -1534,7 +2100,12 @@
         searchEl.value = '';
         updateClearBtn();
         state.search = '';
-        loadTopics();
+        if (!state.category && !state.tool) {
+          state.forumView = 'channels';
+          updateForumViewChrome();
+        } else {
+          loadTopics();
+        }
       }
     });
   }
@@ -1547,9 +2118,51 @@
       }
       updateClearBtn();
       state.search = '';
-      loadTopics();
+      if (!state.category && !state.tool) {
+        state.forumView = 'channels';
+        updateForumViewChrome();
+      } else {
+        loadTopics();
+      }
     });
   }
+
+  // Forums / Latest tabs, Back to Channels, and Channel row clicks
+  document.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('.forum-tab-btn[data-forum-tab]');
+    if (tabBtn) {
+      const tab = tabBtn.getAttribute('data-forum-tab');
+      if (tab === 'channels') {
+        state.tool = '';
+        state.search = '';
+        if (searchEl) searchEl.value = '';
+        updateClearBtn();
+        openChannelView('', true);
+      } else if (tab === 'latest') {
+        state.category = '';
+        state.tool = '';
+        state.forumView = 'topics';
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', '/community/');
+        }
+        renderCategories();
+        updateForumViewChrome();
+        loadTopics();
+      }
+      return;
+    }
+
+    if (e.target.closest('#back-to-channels-btn')) {
+      openChannelView('', true);
+      return;
+    }
+
+    const chTarget = e.target.closest('[data-channel-slug]');
+    if (chTarget && !e.target.closest('.channel-dir-latest-title')) {
+      e.preventDefault();
+      openChannelView(chTarget.getAttribute('data-channel-slug') || '', true);
+    }
+  });
 
   // Admin refresh
   const refreshBtn = $('#refresh-reports');
@@ -1743,6 +2356,8 @@
         renderTopTools(data.top_tools);
       }
 
+      await loadToolsCatalog();
+
       const isThreadPage = Boolean($('#thread-main'));
       if (isThreadPage) {
         const urlParams = new URLSearchParams(window.location.search);
@@ -1762,19 +2377,51 @@
       } else {
         const urlParams = new URLSearchParams(window.location.search);
         const channelParam = urlParams.get('channel') || urlParams.get('category');
+        const toolParam = urlParams.get('tool');
+        const composeParam = urlParams.get('compose');
         const hashParam = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
         const initialCategory = channelParam || hashParam;
         if (initialCategory && state.categories.some((c) => c.slug === initialCategory)) {
           state.category = initialCategory;
+          state.forumView = 'topics';
           renderCategories();
+        } else {
+          state.forumView = toolParam ? 'topics' : 'channels';
         }
-        await loadTopics();
+        if (toolParam) {
+          state.tool = String(toolParam).trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+          populateToolSelects();
+        }
+        updateForumViewChrome();
+        if (state.forumView === 'topics') {
+          await loadTopics();
+        }
+        if (composeParam === '1' && state.user) {
+          const cDialog = $('#compose-dialog');
+          if (cDialog && typeof cDialog.showModal === 'function') {
+            const catSelect = $('#topic-category');
+            if (catSelect && state.category && Array.from(catSelect.options).some((o) => o.value === state.category && !o.disabled)) {
+              catSelect.value = state.category;
+            }
+            const titleEl = $('#topic-title');
+            if (titleEl && !titleEl.value && state.tool && state.toolsMap[state.tool]) {
+              titleEl.value = state.toolsMap[state.tool].name;
+            }
+            populateToolSelects();
+            cDialog.showModal();
+          }
+        }
         if (state.user?.admin) loadReports();
       }
     } catch (e) {
+      const errHtml = `<div class="empty-state">Could not connect to the forum API. Check the Wasmer deployment and database setup.<br><small>${escapeHtml(e.message)}</small></div>`;
+      const dirEl = $('#channels-directory');
+      if (dirEl) dirEl.innerHTML = errHtml;
       const list = $('#topic-list');
-      if (list) {
-        list.innerHTML = `<div class="empty-state">Could not connect to the forum API. Check the Wasmer deployment and database setup.<br><small>${escapeHtml(e.message)}</small></div>`;
+      if (list) list.innerHTML = errHtml;
+      const catsEl = $('#categories');
+      if (catsEl && catsEl.textContent.includes('Loading')) {
+        catsEl.innerHTML = '<li class="muted" style="padding:0.5rem;">Could not load channels.</li>';
       }
       const loadingEl = $('#thread-loading');
       const errorEl = $('#thread-error');
@@ -1783,7 +2430,36 @@
     }
   }
 
-  // Enhance Markdown Composers with Write / Preview Tabs & Ctrl+Enter Shortcut
+  // Enhance Markdown Composers with Formatting Toolbar, Write / Preview Tabs & Shortcuts
+  function wrapTextareaSelection(textarea, prefix, suffix, placeholder) {
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? textarea.value.length;
+    const selected = textarea.value.slice(start, end);
+    const content = selected || placeholder || '';
+    const replacement = prefix + content + suffix;
+    textarea.focus();
+    textarea.setRangeText(replacement, start, end, selected ? 'select' : 'end');
+    if (!selected && placeholder) {
+      textarea.setSelectionRange(start + prefix.length, start + prefix.length + placeholder.length);
+    }
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function applyLinePrefix(textarea, prefix, placeholder) {
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? textarea.value.length;
+    const selected = textarea.value.slice(start, end);
+    const text = selected || placeholder || 'List item';
+    const prefixed = text
+      .split('\n')
+      .map((line) => (line.startsWith(prefix) ? line : prefix + line))
+      .join('\n');
+    const needsLeadingNewline = start > 0 && textarea.value[start - 1] !== '\n' ? '\n' : '';
+    textarea.focus();
+    textarea.setRangeText(needsLeadingNewline + prefixed, start, end, 'select');
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
   function setupMarkdownPreviewTabs(textareaId) {
     const textarea = $('#' + textareaId);
     if (!textarea || textarea.dataset.mdTabsReady === '1') return;
@@ -1791,30 +2467,82 @@
 
     const bar = document.createElement('div');
     bar.className = 'md-editor-tabs';
+    const eyeIconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    const pencilIconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
     bar.innerHTML = `
-      <div class="md-tabs-left" role="tablist" aria-label="Editor mode">
-        <button type="button" class="md-tab-btn is-active" data-md-mode="write" role="tab" aria-selected="true">Write</button>
-        <button type="button" class="md-tab-btn" data-md-mode="preview" role="tab" aria-selected="false">Preview</button>
+      <div class="md-toolbar" role="toolbar" aria-label="Formatting tools">
+        <button type="button" class="md-tool-btn" data-md-action="bold" title="Bold (Ctrl+B)" aria-label="Bold"><strong>B</strong></button>
+        <button type="button" class="md-tool-btn" data-md-action="italic" title="Italic (Ctrl+I)" aria-label="Italic"><em>I</em></button>
+        <button type="button" class="md-tool-btn" data-md-action="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+        <span class="md-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="md-tool-btn" data-md-action="align-left" title="Align Left" aria-label="Align Left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        </button>
+        <button type="button" class="md-tool-btn" data-md-action="align-center" title="Align Center" aria-label="Align Center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <button type="button" class="md-tool-btn" data-md-action="align-right" title="Align Right" aria-label="Align Right">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="md-tool-sep" aria-hidden="true"></span>
+        <button type="button" class="md-tool-btn" data-md-action="link" title="Link (Ctrl+K)" aria-label="Insert Link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </button>
+        <button type="button" class="md-tool-btn" data-md-action="code" title="Inline Code" aria-label="Inline Code">&lt;/&gt;</button>
+        <button type="button" class="md-tool-btn" data-md-action="codeblock" title="Code Block" aria-label="Code Block">{ }</button>
+        <button type="button" class="md-tool-btn" data-md-action="list" title="Bullet List" aria-label="Bullet List">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        </button>
       </div>
-      <span class="md-tabs-hint">Ctrl+Enter to submit</span>
+      <button type="button" class="md-mode-flip-btn" data-md-mode-toggle="1" title="Preview message" aria-label="Preview message" aria-pressed="false">${eyeIconSvg}</button>
     `;
 
     const previewBox = document.createElement('div');
     previewBox.className = 'md-preview-box thread-body';
     previewBox.style.display = 'none';
 
+    const hintFooter = document.createElement('div');
+    hintFooter.className = 'md-editor-footer-hint';
+    hintFooter.textContent = 'Ctrl+Enter to submit';
+
     textarea.parentNode.insertBefore(bar, textarea);
     textarea.parentNode.insertBefore(previewBox, textarea.nextSibling);
+    textarea.parentNode.insertBefore(hintFooter, previewBox.nextSibling);
 
-    const writeBtn = bar.querySelector('[data-md-mode="write"]');
-    const previewBtn = bar.querySelector('[data-md-mode="preview"]');
+    const modeToggleBtn = bar.querySelector('[data-md-mode-toggle]');
+    const toolBtns = bar.querySelectorAll('.md-tool-btn');
+    let currentMode = 'write';
+
+    const runAction = (action) => {
+      switch (action) {
+        case 'bold': wrapTextareaSelection(textarea, '**', '**', 'bold text'); break;
+        case 'italic': wrapTextareaSelection(textarea, '*', '*', 'italic text'); break;
+        case 'underline': wrapTextareaSelection(textarea, '++', '++', 'underlined text'); break;
+        case 'align-left': wrapTextareaSelection(textarea, '[left]\n', '\n[/left]', 'Left aligned text'); break;
+        case 'align-center': wrapTextareaSelection(textarea, '[center]\n', '\n[/center]', 'Centered text'); break;
+        case 'align-right': wrapTextareaSelection(textarea, '[right]\n', '\n[/right]', 'Right aligned text'); break;
+        case 'link': wrapTextareaSelection(textarea, '[', '](https://)', 'link text'); break;
+        case 'code': wrapTextareaSelection(textarea, '`', '`', 'code'); break;
+        case 'codeblock': wrapTextareaSelection(textarea, '```\n', '\n```', 'code here'); break;
+        case 'list': applyLinePrefix(textarea, '- ', 'List item'); break;
+      }
+    };
+
+    toolBtns.forEach((btn) => {
+      btn.addEventListener('click', () => runAction(btn.dataset.mdAction));
+    });
 
     const setMode = (mode) => {
-      const isPreview = mode === 'preview';
-      writeBtn.classList.toggle('is-active', !isPreview);
-      writeBtn.setAttribute('aria-selected', isPreview ? 'false' : 'true');
-      previewBtn.classList.toggle('is-active', isPreview);
-      previewBtn.setAttribute('aria-selected', isPreview ? 'true' : 'false');
+      currentMode = mode === 'preview' ? 'preview' : 'write';
+      const isPreview = currentMode === 'preview';
+      if (modeToggleBtn) {
+        modeToggleBtn.classList.toggle('is-active', isPreview);
+        modeToggleBtn.setAttribute('aria-pressed', isPreview ? 'true' : 'false');
+        modeToggleBtn.setAttribute('title', isPreview ? 'Back to edit' : 'Preview message');
+        modeToggleBtn.setAttribute('aria-label', isPreview ? 'Back to edit' : 'Preview message');
+        modeToggleBtn.innerHTML = isPreview ? pencilIconSvg : eyeIconSvg;
+      }
+      toolBtns.forEach((b) => { b.disabled = isPreview; });
       if (isPreview) {
         const val = textarea.value.trim();
         previewBox.innerHTML = val
@@ -1829,16 +2557,33 @@
       }
     };
 
-    writeBtn.addEventListener('click', () => setMode('write'));
-    previewBtn.addEventListener('click', () => setMode('preview'));
+    if (modeToggleBtn) {
+      modeToggleBtn.addEventListener('click', () => {
+        setMode(currentMode === 'write' ? 'preview' : 'write');
+      });
+    }
 
     textarea.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const key = e.key.toLowerCase();
+      if (key === 'enter') {
         const form = textarea.closest('form');
         if (form) {
           e.preventDefault();
           form.requestSubmit();
         }
+      } else if (key === 'b') {
+        e.preventDefault();
+        runAction('bold');
+      } else if (key === 'i') {
+        e.preventDefault();
+        runAction('italic');
+      } else if (key === 'u') {
+        e.preventDefault();
+        runAction('underline');
+      } else if (key === 'k') {
+        e.preventDefault();
+        runAction('link');
       }
     });
 
@@ -1851,11 +2596,156 @@
     }
   }
 
-  ['topic-body', 'reply-body-input', 'op-edit-body'].forEach(setupMarkdownPreviewTabs);
+  function setupReplyCommentComposer() {
+    const form = $('#thread-reply-form');
+    const textarea = $('#reply-body-input');
+    const previewBox = $('#reply-preview-box');
+    if (!form || !textarea || !previewBox || textarea.dataset.replyComposerReady === '1') return;
+    textarea.dataset.replyComposerReady = '1';
 
-  // Shared Page Chrome Helpers (Year, Back to Top, Mobile Navigation)
+    const writeBtn = form.querySelector('[data-reply-mode="write"]');
+    const previewBtn = form.querySelector('[data-reply-mode="preview"]');
+    const toolBtns = form.querySelectorAll('[data-reply-action]');
+    const emojiToggle = $('#reply-emoji-toggle');
+    const emojiPopover = $('#reply-emoji-popover');
+
+    const setMode = (mode) => {
+      const isPreview = mode === 'preview';
+      if (writeBtn) {
+        writeBtn.classList.toggle('is-active', !isPreview);
+        writeBtn.setAttribute('aria-selected', isPreview ? 'false' : 'true');
+      }
+      if (previewBtn) {
+        previewBtn.classList.toggle('is-active', isPreview);
+        previewBtn.setAttribute('aria-selected', isPreview ? 'true' : 'false');
+      }
+      toolBtns.forEach((b) => { b.disabled = isPreview; });
+      if (emojiToggle) emojiToggle.disabled = isPreview;
+      if (emojiPopover) emojiPopover.style.display = 'none';
+
+      if (isPreview) {
+        const val = textarea.value.trim();
+        previewBox.innerHTML = val
+          ? renderMarkdown(val)
+          : '<p class="muted" style="margin:0;">Nothing to preview yet…</p>';
+        previewBox.style.display = 'block';
+        textarea.style.display = 'none';
+      } else {
+        previewBox.style.display = 'none';
+        textarea.style.display = '';
+        textarea.focus();
+      }
+    };
+
+    if (writeBtn) writeBtn.addEventListener('click', () => setMode('write'));
+    if (previewBtn) previewBtn.addEventListener('click', () => setMode('preview'));
+
+    toolBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switch (btn.dataset.replyAction) {
+          case 'bold': wrapTextareaSelection(textarea, '**', '**', 'bold text'); break;
+          case 'italic': wrapTextareaSelection(textarea, '*', '*', 'italic text'); break;
+          case 'underline': wrapTextareaSelection(textarea, '++', '++', 'underlined text'); break;
+          case 'strike': wrapTextareaSelection(textarea, '~~', '~~', 'strikethrough'); break;
+          case 'quote': applyLinePrefix(textarea, '> ', 'Quoted text'); break;
+          case 'link': wrapTextareaSelection(textarea, '[', '](https://)', 'link text'); break;
+          case 'image': wrapTextareaSelection(textarea, '![', '](https://)', 'image alt'); break;
+        }
+      });
+    });
+
+    if (emojiToggle && emojiPopover) {
+      emojiToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = emojiPopover.style.display !== 'none';
+        emojiPopover.style.display = open ? 'none' : 'grid';
+        emojiToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+      emojiPopover.querySelectorAll('[data-emoji]').forEach((eb) => {
+        eb.addEventListener('click', () => {
+          const emoji = eb.dataset.emoji || '';
+          const start = textarea.selectionStart || 0;
+          const end = textarea.selectionEnd || 0;
+          textarea.value = textarea.value.slice(0, start) + emoji + textarea.value.slice(end);
+          textarea.focus();
+          textarea.setSelectionRange(start + emoji.length, start + emoji.length);
+          emojiPopover.style.display = 'none';
+          emojiToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!emojiPopover.contains(e.target) && e.target !== emojiToggle) {
+          emojiPopover.style.display = 'none';
+          emojiToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    textarea.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        form.requestSubmit();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        wrapTextareaSelection(textarea, '**', '**', 'bold text');
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'i') {
+        e.preventDefault();
+        wrapTextareaSelection(textarea, '*', '*', 'italic text');
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+        e.preventDefault();
+        wrapTextareaSelection(textarea, '++', '++', 'underlined text');
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        wrapTextareaSelection(textarea, '[', '](https://)', 'link text');
+      }
+    });
+
+    form.addEventListener('submit', () => {
+      setMode('write');
+    });
+  }
+
+  setupReplyCommentComposer();
+  ['topic-body', 'op-edit-body'].forEach(setupMarkdownPreviewTabs);
+
+  // Shared Page Chrome Helpers (Year, Footer Site Views, Back to Top, Mobile Navigation)
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  const footerStatEl = $('#footer-stat-count');
+  if (footerStatEl) {
+    const updateFooterViews = (val) => {
+      if (typeof val === 'number' && !isNaN(val) && val > 0) {
+        footerStatEl.textContent = val.toLocaleString();
+      }
+    };
+    try {
+      const cached = sessionStorage.getItem('staticstack_total_views');
+      if (cached) updateFooterViews(Number(cached));
+    } catch {}
+    fetch('/community/api?action=tool-views')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d && d.views) {
+          const sum = Object.values(d.views).reduce((a, b) => a + (Number(b) || 0), 0);
+          if (sum > 0) {
+            updateFooterViews(sum);
+            try { sessionStorage.setItem('staticstack_total_views', String(sum)); } catch {}
+          }
+        }
+      })
+      .catch(() => {
+        fetch('/asset/json/tool-views-cache.json')
+          .then((r) => r.json())
+          .then((d) => {
+            if (d) {
+              const sum = Object.values(d).reduce((a, b) => a + (Number(b) || 0), 0);
+              if (sum > 0) updateFooterViews(sum);
+            }
+          })
+          .catch(() => {});
+      });
+  }
 
   const backToTopBtn = $('#back-to-top');
   function scrollToTop() {

@@ -356,6 +356,8 @@ if (!global.__staticstack_db_initialized) {
     CREATE INDEX IF NOT EXISTS idx_forum_votes_topic_id ON forum_votes (topic_id) WHERE topic_id IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_forum_votes_reply_id ON forum_votes (reply_id) WHERE reply_id IS NOT NULL;
     ALTER TABLE forum_topics ADD COLUMN IF NOT EXISTS accepted_reply_id INTEGER REFERENCES forum_replies(id) ON DELETE SET NULL;
+    ALTER TABLE forum_topics ADD COLUMN IF NOT EXISTS tool_slug VARCHAR(160);
+    CREATE INDEX IF NOT EXISTS idx_forum_topics_tool_slug ON forum_topics (tool_slug) WHERE tool_slug IS NOT NULL;
     CREATE TABLE IF NOT EXISTS user_stack_bookmarks (
       user_id INTEGER NOT NULL,
       tool_slug VARCHAR(160) NOT NULL,
@@ -377,7 +379,8 @@ if (!global.__staticstack_db_initialized) {
       ('tools', 'Tools and Components', 'Share useful tools, scripts, libraries, and components.'),
       ('showcase', 'Show and Tell', 'Show the static websites and projects you are building.'),
       ('discussion', 'General Discussion', 'Talk about HTML, CSS, JavaScript, and the static web.'),
-      ('support', 'StaticStack Support', 'Question and answer only about the StaticStack website.')
+      ('support', 'StaticStack Support', 'Question and answer only about the StaticStack website.'),
+      ('tools-discussion', 'Tools Discussion', 'Discussions and comments about tools in the StaticStack directory.')
     ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, description = EXCLUDED.description;
   `).then(async () => {
     purgeStaleStackBookmarks().catch(() => {});
@@ -814,7 +817,29 @@ function invalidateBootstrapStatsCache() {
         topTools = await getTopTools();
       } else {
         const [catsResult, statsRes, fetchedTopTools] = await Promise.all([
-          pool.query("SELECT id, slug, name, description FROM forum_categories ORDER BY (slug = 'announcements') DESC, name ASC"),
+          pool.query(`
+            SELECT
+              c.id, c.slug, c.name, c.description,
+              (SELECT COUNT(*)::int FROM forum_topics t WHERE t.category_id = c.id AND t.is_hidden = FALSE) AS topics_count,
+              (
+                (SELECT COUNT(*)::int FROM forum_topics t WHERE t.category_id = c.id AND t.is_hidden = FALSE) +
+                (SELECT COUNT(*)::int FROM forum_replies r JOIN forum_topics t ON t.id = r.topic_id WHERE t.category_id = c.id AND t.is_hidden = FALSE AND r.is_hidden = FALSE)
+              ) AS posts_count,
+              lt.id AS latest_topic_id,
+              lt.title AS latest_topic_title,
+              lt.updated_at AS latest_topic_at,
+              COALESCE(lu.display_name, lu.login) AS latest_topic_author
+            FROM forum_categories c
+            LEFT JOIN LATERAL (
+              SELECT t.id, t.title, t.updated_at, t.user_id
+              FROM forum_topics t
+              WHERE t.category_id = c.id AND t.is_hidden = FALSE
+              ORDER BY t.updated_at DESC
+              LIMIT 1
+            ) lt ON TRUE
+            LEFT JOIN forum_users lu ON lu.id = lt.user_id
+            ORDER BY (c.slug = 'announcements') DESC, c.name ASC
+          `),
           pool.query(`
             SELECT
               (SELECT COUNT(*)::int FROM forum_topics WHERE is_hidden = FALSE) AS topics_count,
@@ -905,6 +930,79 @@ function invalidateBootstrapStatsCache() {
       return true;
     }
 
+    if (action === 'create_category') {
+      if (!user || !user.admin) return sendError(res, 'Admin access required.', 403);
+      const data = await readBody(req);
+      const name = String(data.name || '').trim();
+      const rawSlug = String(data.slug || name).trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      const slug = rawSlug.slice(0, 60);
+      const description = String(data.description || '').trim().slice(0, 240);
+
+      if (name.length < 2 || name.length > 60) return sendError(res, 'Channel name must be between 2 and 60 characters.');
+      if (slug.length < 2) return sendError(res, 'Channel slug must be at least 2 characters (letters, numbers, hyphens).');
+
+      const exists = await pool.query('SELECT id FROM forum_categories WHERE slug = $1', [slug]);
+      if (exists.rows.length) return sendError(res, 'A channel with that slug already exists.', 409);
+
+      const ins = await pool.query(
+        'INSERT INTO forum_categories (slug, name, description) VALUES ($1, $2, $3) RETURNING id, slug, name, description',
+        [slug, name, description]
+      );
+      invalidateBootstrapStatsCache();
+      sendJson(res, { ok: true, category: ins.rows[0] }, 201);
+      return true;
+    }
+
+    if (action === 'edit_category') {
+      if (!user || !user.admin) return sendError(res, 'Admin access required.', 403);
+      const data = await readBody(req);
+      const id = parseInt(data.id, 10);
+      const name = String(data.name || '').trim();
+      const rawSlug = String(data.slug || name).trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      let slug = rawSlug.slice(0, 60);
+      const description = String(data.description || '').trim().slice(0, 240);
+
+      if (!id) return sendError(res, 'Valid channel ID is required.');
+      if (name.length < 2 || name.length > 60) return sendError(res, 'Channel name must be between 2 and 60 characters.');
+      if (slug.length < 2) return sendError(res, 'Channel slug must be at least 2 characters.');
+
+      const cur = await pool.query('SELECT id, slug FROM forum_categories WHERE id = $1', [id]);
+      if (!cur.rows.length) return sendError(res, 'Channel not found.', 404);
+      if (cur.rows[0].slug === 'announcements') slug = 'announcements';
+
+      const dup = await pool.query('SELECT id FROM forum_categories WHERE slug = $1 AND id <> $2', [slug, id]);
+      if (dup.rows.length) return sendError(res, 'Another channel already uses that slug.', 409);
+
+      const upd = await pool.query(
+        'UPDATE forum_categories SET name = $1, slug = $2, description = $3 WHERE id = $4 RETURNING id, slug, name, description',
+        [name, slug, description, id]
+      );
+      invalidateBootstrapStatsCache();
+      sendJson(res, { ok: true, category: upd.rows[0] });
+      return true;
+    }
+
+    if (action === 'delete_category') {
+      if (!user || !user.admin) return sendError(res, 'Admin access required.', 403);
+      const data = await readBody(req);
+      const id = parseInt(data.id, 10);
+      if (!id) return sendError(res, 'Valid channel ID is required.');
+
+      const cur = await pool.query('SELECT id, slug FROM forum_categories WHERE id = $1', [id]);
+      if (!cur.rows.length) return sendError(res, 'Channel not found.', 404);
+      if (cur.rows[0].slug === 'announcements') return sendError(res, 'The Announcements channel cannot be deleted.', 400);
+
+      const used = await pool.query('SELECT COUNT(*)::int AS cnt FROM forum_topics WHERE category_id = $1', [id]);
+      if (Number(used.rows[0]?.cnt || 0) > 0) {
+        return sendError(res, 'Cannot delete a channel that still has discussions. Move or delete its topics first.', 400);
+      }
+
+      await pool.query('DELETE FROM forum_categories WHERE id = $1', [id]);
+      invalidateBootstrapStatsCache();
+      sendJson(res, { ok: true, id });
+      return true;
+    }
+
     if (action === 'topics') {
       const where = ['t.is_hidden = FALSE'];
       const params = [];
@@ -915,6 +1013,14 @@ function invalidateBootstrapStatsCache() {
         params.push(String(query.category).slice(0, 80));
       }
 
+      if (query.tool) {
+        const cleanTool = String(query.tool).trim().toLowerCase().replace(/[^a-z0-9-_]/g, '').slice(0, 160);
+        if (cleanTool) {
+          where.push(`t.tool_slug = $${idx++}`);
+          params.push(cleanTool);
+        }
+      }
+
       if (query.q) {
         const needle = `%${String(query.q).slice(0, 100)}%`;
         where.push(`(t.title ILIKE $${idx} OR t.body ILIKE $${idx} OR u.login ILIKE $${idx})`);
@@ -922,11 +1028,31 @@ function invalidateBootstrapStatsCache() {
         idx++;
       }
 
-      params.push(user ? user.uid : 0);
-      const voterIdx = idx;
+      const rawLimit = parseInt(query.limit, 10);
+      const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 100) : 20;
+      const rawOffset = parseInt(query.offset, 10);
+      const offset = Number.isFinite(rawOffset) && rawOffset >= 0 ? rawOffset : 0;
+
+      const countSql = `
+        SELECT COUNT(*)::int AS total
+        FROM forum_topics t
+        JOIN forum_categories c ON c.id = t.category_id
+        JOIN forum_users u ON u.id = t.user_id
+        WHERE ${where.join(' AND ')}
+      `;
+      const countRes = await pool.query(countSql, params);
+      const total = Number(countRes.rows[0]?.total || 0);
+
+      const listParams = params.slice();
+      listParams.push(user ? user.uid : 0);
+      const voterIdx = idx++;
+      listParams.push(limit);
+      const limitIdx = idx++;
+      listParams.push(offset);
+      const offsetIdx = idx++;
 
       const sql = `
-        SELECT t.id, t.title, t.body, t.created_at, t.updated_at, t.is_pinned, t.is_locked, t.accepted_reply_id,
+        SELECT t.id, t.title, t.body, t.created_at, t.updated_at, t.is_pinned, t.is_locked, t.accepted_reply_id, t.tool_slug,
                c.slug AS category_slug, c.name AS category_name,
                u.login, u.display_name, u.avatar_url, u.id AS author_id,
                (SELECT COUNT(*)::int FROM forum_replies r WHERE r.topic_id = t.id AND r.is_hidden = FALSE) AS reply_count,
@@ -939,15 +1065,21 @@ function invalidateBootstrapStatsCache() {
         JOIN forum_users u ON u.id = t.user_id
         WHERE ${where.join(' AND ')}
         ORDER BY t.is_pinned DESC, t.updated_at DESC
-        LIMIT 100
+        LIMIT $${limitIdx} OFFSET $${offsetIdx}
       `;
 
-      const result = await pool.query(sql, params);
+      const result = await pool.query(sql, listParams);
       const topicsWithViews = result.rows.map(t => ({
         ...t,
         views: Number(allToolViewsCache[`htmlstatic-community-topic-${t.id}`]) || 0
       }));
-      sendJson(res, { topics: topicsWithViews });
+      sendJson(res, {
+        topics: topicsWithViews,
+        total,
+        limit,
+        offset,
+        has_more: offset + topicsWithViews.length < total
+      });
       return true;
     }
 
@@ -963,7 +1095,7 @@ function invalidateBootstrapStatsCache() {
       const isAdmin = Boolean(user && user.admin);
 
       const topicSql = `
-        SELECT t.id, t.title, t.body, t.created_at, t.updated_at, t.is_pinned, t.is_locked, t.accepted_reply_id, t.is_hidden,
+        SELECT t.id, t.title, t.body, t.created_at, t.updated_at, t.is_pinned, t.is_locked, t.accepted_reply_id, t.tool_slug, t.is_hidden,
                c.slug AS category_slug, c.name AS category_name,
                u.login, u.display_name, u.avatar_url, u.id AS author_id,
                (SELECT COALESCE(SUM(v.value), 0)::int FROM forum_votes v WHERE v.topic_id = t.id) AS score,
@@ -991,7 +1123,7 @@ function invalidateBootstrapStatsCache() {
           WHERE r2.topic_id = $1
           GROUP BY v.reply_id
         )
-        SELECT r.id, r.body, r.created_at, r.is_hidden,
+        SELECT r.id, r.body, r.created_at, r.updated_at, r.is_hidden,
                u.login, u.display_name, u.avatar_url, u.id AS author_id,
                COALESCE(rv.score, 0)::int AS score,
                rv.my_vote
@@ -1031,10 +1163,11 @@ function invalidateBootstrapStatsCache() {
       }
 
       const isPinned = Boolean(slug === 'announcements' || (user.admin && data.pinned));
+      const toolSlug = String(data.tool_slug || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '').slice(0, 160) || null;
 
       const insertRes = await pool.query(
-        'INSERT INTO forum_topics (category_id, user_id, title, body, is_pinned) VALUES ($1, $2, $3, $4, $5) RETURNING id',
-        [catId, user.uid, title, body, isPinned]
+        'INSERT INTO forum_topics (category_id, user_id, title, body, is_pinned, tool_slug) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id',
+        [catId, user.uid, title, body, isPinned, toolSlug]
       );
       invalidateBootstrapStatsCache();
       sendJson(res, { ok: true, id: parseInt(insertRes.rows[0].id, 10) }, 201);
@@ -1054,7 +1187,7 @@ function invalidateBootstrapStatsCache() {
       if (body.length < 10 || body.length > 20000) return sendError(res, 'Post must be between 10 and 20,000 characters.');
 
       const existsRes = await pool.query(
-        'SELECT id, user_id, category_id, is_locked FROM forum_topics WHERE id = $1 AND is_hidden = FALSE',
+        'SELECT id, user_id, category_id, is_locked, tool_slug FROM forum_topics WHERE id = $1 AND is_hidden = FALSE',
         [topicId]
       );
       if (!existsRes.rows.length) return sendError(res, 'Discussion not found.', 404);
@@ -1085,12 +1218,16 @@ function invalidateBootstrapStatsCache() {
         newCatName = catRes.rows[0].name;
       }
 
+      const nextToolSlug = data.tool_slug !== undefined
+        ? (String(data.tool_slug || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '').slice(0, 160) || null)
+        : (topicRow.tool_slug || null);
+
       const updateRes = await pool.query(
         `UPDATE forum_topics 
-         SET title = $1, body = $2, category_id = $3, updated_at = NOW() 
-         WHERE id = $4 
-         RETURNING id, title, body, updated_at, category_id`,
-        [title, body, catId, topicId]
+         SET title = $1, body = $2, category_id = $3, tool_slug = $4, updated_at = NOW() 
+         WHERE id = $5 
+         RETURNING id, title, body, updated_at, category_id, tool_slug`,
+        [title, body, catId, nextToolSlug, topicId]
       );
 
       sendJson(res, {
@@ -1100,8 +1237,51 @@ function invalidateBootstrapStatsCache() {
         body,
         category_slug: newCatSlug,
         category_name: newCatName,
+        tool_slug: updateRes.rows[0].tool_slug,
         updated_at: updateRes.rows[0].updated_at
       });
+      return true;
+    }
+
+    if (action === 'edit_reply') {
+      if (!user) return sendError(res, 'Sign in with GitHub to edit this reply.', 401);
+      const data = await readBody(req);
+      const replyId = parseInt(data.id, 10);
+      const body = String(data.body || '').trim();
+
+      if (!replyId) return sendError(res, 'A valid reply ID is required.');
+      if (body.length < 2 || body.length > 10000) return sendError(res, 'Reply must be between 2 and 10,000 characters.');
+
+      const existsRes = await pool.query(
+        `SELECT r.id, r.user_id, t.is_locked
+         FROM forum_replies r
+         JOIN forum_topics t ON t.id = r.topic_id
+         WHERE r.id = $1 AND r.is_hidden = FALSE AND t.is_hidden = FALSE`,
+        [replyId]
+      );
+      if (!existsRes.rows.length) return sendError(res, 'Reply not found.', 404);
+
+      const replyRow = existsRes.rows[0];
+      const isOwner = Number(replyRow.user_id) === Number(user.uid);
+      const isAdmin = Boolean(user.admin);
+
+      if (!isOwner && !isAdmin) {
+        return sendError(res, 'You can only edit your own replies.', 403);
+      }
+
+      if (replyRow.is_locked && !isAdmin) {
+        return sendError(res, 'This discussion is locked and replies cannot be edited.', 403);
+      }
+
+      const updateRes = await pool.query(
+        `UPDATE forum_replies
+         SET body = $1, updated_at = NOW()
+         WHERE id = $2
+         RETURNING id, body, updated_at`,
+        [body, replyId]
+      );
+
+      sendJson(res, { ok: true, reply: updateRes.rows[0] });
       return true;
     }
 
@@ -1459,19 +1639,49 @@ function invalidateBootstrapStatsCache() {
       const toolSlug = String(query.slug || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
       if (!toolSlug) return sendError(res, 'Valid tool slug is required.');
       const isAdmin = Boolean(user && user.admin);
-      const cRes = await pool.query(
-        `SELECT c.id, c.tool_slug, c.user_id, c.body, c.created_at,
-                u.login, u.display_name, u.avatar_url, u.is_admin
-         FROM tool_comments c
-         JOIN forum_users u ON u.id = c.user_id
-         WHERE c.tool_slug = $1 AND (c.is_hidden = FALSE OR $2 = TRUE)
-         ORDER BY c.created_at ASC
-         LIMIT 200`,
-        [toolSlug, isAdmin]
+
+      // Find the dedicated "Tools Discussion" topic for this tool
+      const topicRes = await pool.query(
+        `SELECT t.id, t.title
+         FROM forum_topics t
+         JOIN forum_categories c ON c.id = t.category_id
+         WHERE c.slug = 'tools-discussion' AND t.tool_slug = $1 AND t.is_hidden = FALSE
+         ORDER BY t.id ASC
+         LIMIT 1`,
+        [toolSlug]
+      );
+      const toolTopic = topicRes.rows[0] || null;
+
+      let comments = [];
+      if (toolTopic) {
+        const rRes = await pool.query(
+          `SELECT r.id, $1::text AS tool_slug, r.user_id, r.body, r.created_at,
+                  u.login, u.display_name, u.avatar_url, u.is_admin, 'reply'::text AS source
+           FROM forum_replies r
+           JOIN forum_users u ON u.id = r.user_id
+           WHERE r.topic_id = $2 AND (r.is_hidden = FALSE OR $3 = TRUE)
+           ORDER BY r.created_at ASC
+           LIMIT 200`,
+          [toolSlug, toolTopic.id, isAdmin]
+        );
+        comments = rRes.rows;
+      }
+
+      const dRes = await pool.query(
+        `SELECT t.id, t.title, t.accepted_reply_id, t.created_at,
+                (SELECT COUNT(*)::int FROM forum_replies r WHERE r.topic_id = t.id AND r.is_hidden = FALSE) AS reply_count,
+                (SELECT COALESCE(SUM(v.value), 0)::int FROM forum_votes v WHERE v.topic_id = t.id) AS score
+         FROM forum_topics t
+         WHERE t.tool_slug = $1 AND t.is_hidden = FALSE
+         ORDER BY t.updated_at DESC
+         LIMIT 5`,
+        [toolSlug]
       );
       sendJson(res, {
         user: user ? { id: user.uid, login: user.login, name: user.name || user.login, admin: isAdmin } : null,
-        comments: cRes.rows
+        topic_id: toolTopic ? Number(toolTopic.id) : null,
+        comments,
+        discussions: dRes.rows
       });
       return true;
     }
@@ -1481,25 +1691,66 @@ function invalidateBootstrapStatsCache() {
       const data = await readBody(req);
       const toolSlug = String(data.tool_slug || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
       const body = String(data.body || '').trim();
+      const rawName = String(data.tool_name || '').trim().slice(0, 140);
+      const toolName = rawName || toolSlug.replace(/[-_]+/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase());
+      const rawPath = String(data.tool_url || '').trim();
+      const toolPath = /^\/(?:tools|blog)\/[a-z0-9-_/]+$/i.test(rawPath) ? rawPath : `/search?q=${encodeURIComponent(toolSlug)}`;
+
       if (!toolSlug) return sendError(res, 'Invalid tool slug.');
       if (body.length < 2 || body.length > 3000) {
         return sendError(res, 'Comment must be between 2 and 3,000 characters.');
       }
 
-      const ins = await pool.query(
-        `INSERT INTO tool_comments (tool_slug, user_id, body)
-         VALUES ($1, $2, $3)
-         RETURNING id, tool_slug, user_id, body, created_at`,
-        [toolSlug, user.uid, body]
+      // Ensure "Tools Discussion" channel exists
+      let catRes = await pool.query("SELECT id FROM forum_categories WHERE slug = 'tools-discussion' LIMIT 1");
+      if (!catRes.rows.length) {
+        catRes = await pool.query(
+          "INSERT INTO forum_categories (slug, name, description) VALUES ('tools-discussion', 'Tools Discussion', 'Discussions and comments about tools in the StaticStack directory.') ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name RETURNING id"
+        );
+      }
+      const catId = catRes.rows[0].id;
+
+      // Find or create the topic in "Tools Discussion" titled with the tool name + link back to the tool
+      let topicRes = await pool.query(
+        `SELECT id FROM forum_topics
+         WHERE category_id = $1 AND tool_slug = $2 AND is_hidden = FALSE
+         ORDER BY id ASC
+         LIMIT 1`,
+        [catId, toolSlug]
       );
+      let topicId;
+      if (topicRes.rows.length) {
+        topicId = Number(topicRes.rows[0].id);
+      } else {
+        const topicBody = `Discussion thread for [${toolName}](${toolPath}).`;
+        const newTopic = await pool.query(
+          `INSERT INTO forum_topics (category_id, user_id, title, body, tool_slug)
+           VALUES ($1, $2, $3, $4, $5)
+           RETURNING id`,
+          [catId, user.uid, toolName.slice(0, 180), topicBody, toolSlug]
+        );
+        topicId = Number(newTopic.rows[0].id);
+      }
+
+      const ins = await pool.query(
+        `INSERT INTO forum_replies (topic_id, user_id, body)
+         VALUES ($1, $2, $3)
+         RETURNING id, user_id, body, created_at`,
+        [topicId, user.uid, body]
+      );
+      await pool.query('UPDATE forum_topics SET updated_at = NOW() WHERE id = $1', [topicId]);
+      invalidateBootstrapStatsCache();
+
       const row = ins.rows[0];
       sendJson(res, {
         ok: true,
+        topic_id: topicId,
         comment: {
           ...row,
+          tool_slug: toolSlug,
           login: user.login,
           display_name: user.name || user.login,
-          avatar_url: `https://github.com/${encodeURIComponent(user.login)}.png?size=64`,
+          avatar_url: user.avatar || `https://github.com/${encodeURIComponent(user.login)}.png?size=64`,
           is_admin: Boolean(user.admin)
         }
       });
@@ -1512,14 +1763,15 @@ function invalidateBootstrapStatsCache() {
       const commentId = parseInt(data.id, 10);
       if (!commentId) return sendError(res, 'Invalid comment ID.');
 
-      const existing = await pool.query('SELECT id, user_id FROM tool_comments WHERE id = $1', [commentId]);
+      const existing = await pool.query('SELECT id, user_id FROM forum_replies WHERE id = $1', [commentId]);
       if (!existing.rows.length) return sendError(res, 'Comment not found.', 404);
 
       const isOwner = Number(existing.rows[0].user_id) === Number(user.uid);
       if (!isOwner && !user.admin) {
         return sendError(res, 'You can only delete your own comments.', 403);
       }
-      await pool.query('DELETE FROM tool_comments WHERE id = $1', [commentId]);
+      await pool.query('DELETE FROM forum_replies WHERE id = $1', [commentId]);
+      invalidateBootstrapStatsCache();
       sendJson(res, { ok: true, id: commentId });
       return true;
     }

@@ -240,7 +240,7 @@
       const tokens = tokenize(query);
       if (tokens.length === 0) {
         dropdown.style.display = 'none';
-        dropdown.innerHTML = '';
+        dropdown.replaceChildren();
         currentResults = [];
         selectedIndex = -1;
         return;
@@ -533,7 +533,7 @@
             spotlightEl.style.display = 'block';
           } else {
             spotlightEl.style.display = 'none';
-            spotlightEl.innerHTML = '';
+            spotlightEl.replaceChildren();
           }
         }
 

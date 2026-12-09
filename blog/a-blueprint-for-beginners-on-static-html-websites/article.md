@@ -24,10 +24,10 @@ Instead of browsing 150+ tools one by one, start with these four proven categori
 You do not have to design every button and grid from scratch. Pick a clean responsive starter template from our **HTML Templates** category, customize the text and colors, and focus on your message.
 
 ### Piece 2: Free Edge Hosting
-Connect your GitHub repository (or drag-and-drop your folder) to **Cloudflare Pages**, **GitHub Pages**, or **Netlify**. Every time you push an update, your live site rebuilds and deploys automatically with free SSL.
+Connect your GitHub repository (or drag-and-drop your folder) to **[Cloudflare Pages](https://pages.cloudflare.com/)**, **[GitHub Pages](https://pages.github.com/)**, or **[Netlify](https://www.netlify.com/)**. Every time you push an update, your live site rebuilds and deploys automatically with free SSL.
 
 ### Piece 3: Contact Forms Without a Backend
-Static HTML pages cannot run server-side mail scripts, so point your `<form action="...">` to a static form endpoint like **Web3Forms** or **Formspree**, and pair it with **Cloudflare Turnstile** to block spam bots.
+Static HTML pages cannot run server-side mail scripts, so point your `<form action="...">` to a static form endpoint like **[Web3Forms](https://web3forms.com/)** or **Formspree**, and pair it with **Cloudflare Turnstile** to block spam bots.
 
 ### Piece 4: Lightweight Motion & Search
 Need subtle animations or site search? Add **AOS** or **LottieFiles** / **useAnimations** for crisp vector motion, and **Pagefind** for fast client-side search with zero backend servers.

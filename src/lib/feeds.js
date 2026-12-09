@@ -14,6 +14,7 @@ function getSitemapXml(ctx) {
 
   const sitemapUrls = [
     { loc: 'https://www.staticstack.app/', priority: '1.0', changefreq: 'daily' },
+    { loc: 'https://www.staticstack.app/new', priority: '0.85', changefreq: 'daily' },
     { loc: 'https://www.staticstack.app/search', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://www.staticstack.app/archive', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://www.staticstack.app/stack/', priority: '0.8', changefreq: 'weekly' },
@@ -22,7 +23,9 @@ function getSitemapXml(ctx) {
     { loc: 'https://www.staticstack.app/community', priority: '0.85', changefreq: 'weekly' },
     { loc: 'https://www.staticstack.app/contribute', priority: '0.8', changefreq: 'monthly' },
     { loc: 'https://www.staticstack.app/thankyou', priority: '0.7', changefreq: 'monthly' },
-    { loc: 'https://www.staticstack.app/contact', priority: '0.7', changefreq: 'monthly' }
+    { loc: 'https://www.staticstack.app/contact', priority: '0.7', changefreq: 'monthly' },
+    { loc: 'https://www.staticstack.app/privacy', priority: '0.5', changefreq: 'yearly' },
+    { loc: 'https://www.staticstack.app/tos', priority: '0.5', changefreq: 'yearly' }
   ];
 
   blogPosts.forEach(post => {

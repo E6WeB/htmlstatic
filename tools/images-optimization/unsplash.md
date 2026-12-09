@@ -73,3 +73,17 @@ loadHeroBackground();
 1. Sourcing high-quality photography for static landing pages, portfolios, and blog post covers.
 2. Prototyping mockups and UI designs with realistic placeholder imagery.
 3. Serving responsive, auto-compressed WebP visuals on static websites via URL query parameters.
+
+---
+
+## Pricing & Static Compatibility
+
+- **Pricing**: **Free** for standard stock photos and API prototyping (Unsplash+ paid subscription is optional for exclusive member-only assets).
+- **Static Website Compatibility**: Works natively in plain HTML (`<img>` / `<picture>`) with zero build steps, or via client-side `fetch()` / build-time SSG scripts.
+
+---
+
+## Alternatives & Related Resources on StaticStack
+
+- **Image Optimization & Assets**: Compress downloaded photos with [Squoosh](/tools/images-optimization/squoosh) or [TinyPNG](/tools/images-optimization/tinypng), convert formats with [File Converter](/tools/images-optimization/file-converter), or grab crisp vector icons from [SVG Repo](/tools/images-optimization/svg-repo).
+- **Category & Guides**: Browse all tools in [Images & Optimization](/category/images-optimization/) or read [25 Best Free Tools for Building Static HTML Websites](/blog/25-best-free-tools-for-building-static-html-websites/).

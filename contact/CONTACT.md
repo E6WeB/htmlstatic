@@ -1,12 +1,12 @@
 # Contact & Connect
 
-> Reach out, ask questions, report broken links, or connect with the StaticStack maintainer and community through our Facebook Groups and GitHub repository.
+> Reach out directly using the contact form above, or connect with the StaticStack maintainer and community through our Facebook Group and GitHub repository.
 
 ---
 
-## Why No Contact Form?
+## Direct Contact & Community Channels
 
-In keeping with the **StaticStack** philosophy—zero backend maintenance, zero spam, and open collaboration—we don't use a private email inbox or traditional contact form. Instead, all questions, feedback, and discussions happen openly through our **Facebook Groups** and **GitHub Repository** so the entire static web community can participate and benefit.
+Have a private question, partnership inquiry, tool suggestion, or feedback? Use the **Send Us a Message** form above to email the maintainer directly. For open community discussions, showcases, and bug reports, you can also reach us through our **Facebook Group** and **GitHub Repository**.
 
 ---
 

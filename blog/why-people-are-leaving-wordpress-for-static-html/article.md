@@ -1,8 +1,8 @@
 # Why People Are Leaving WordPress for Static HTML Websites
 
-For over two decades, **WordPress** has reigned as the default foundation of the open web. Created in 2003 as a modest, elegant PHP blogging engine, it grew to power over 40% of all websites in the world.
+For over two decades, **[WordPress](https://wordpress.org/)** has reigned as the default foundation of the open web. Created in 2003 as a modest, elegant PHP blogging engine, it grew to power over 40% of all websites in the world.
 
-Yet in 2026, an unmistakable migration is underway. Developers, agencies, solo founders, and performance-minded businesses are quietly leaving WordPress behind in favor of **modern static HTML websites**.
+Yet in 2026, an unmistakable migration is underway. Developers, agencies, solo founders, and performance-minded businesses are quietly leaving WordPress behind in favor of **modern [Jamstack](https://jamstack.org/) and static HTML websites** built for top [Core Web Vitals](https://web.dev/articles/vitals).
 
 Why are so many web creators abandoning a platform with thousands of free themes, millions of tutorials, and the largest ecosystem in web history? 
 

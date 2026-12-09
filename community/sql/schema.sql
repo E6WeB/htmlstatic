@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS forum_replies (
 CREATE INDEX IF NOT EXISTS forum_replies_topic_created_idx ON forum_replies(topic_id, created_at ASC);
 CREATE INDEX IF NOT EXISTS forum_replies_visible_topic_idx ON forum_replies(topic_id, created_at ASC) WHERE is_hidden = FALSE;
 ALTER TABLE forum_topics ADD COLUMN IF NOT EXISTS accepted_reply_id INTEGER REFERENCES forum_replies(id) ON DELETE SET NULL;
+ALTER TABLE forum_topics ADD COLUMN IF NOT EXISTS tool_slug VARCHAR(160);
+CREATE INDEX IF NOT EXISTS idx_forum_topics_tool_slug ON forum_topics (tool_slug) WHERE tool_slug IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS forum_votes (
   id BIGSERIAL PRIMARY KEY,
@@ -82,7 +84,8 @@ INSERT INTO forum_categories (slug, name, description) VALUES
  ('tools', 'Tools and Components', 'Share useful tools, scripts, libraries, and components.'),
  ('showcase', 'Show and Tell', 'Show the static websites and projects you are building.'),
  ('discussion', 'General Discussion', 'Talk about HTML, CSS, JavaScript, and the static web.'),
- ('support', 'StaticStack Support', 'Question and answer only about the StaticStack website.')
+ ('support', 'StaticStack Support', 'Question and answer only about the StaticStack website.'),
+ ('tools-discussion', 'Tools Discussion', 'Discussions and comments about tools in the StaticStack directory.')
 ON CONFLICT (slug) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS tool_view_ips (

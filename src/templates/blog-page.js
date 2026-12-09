@@ -230,31 +230,19 @@ function renderBlogArticlePage({
           <!-- Topics / Tags -->
           ${tagsHtml}
 
-          <!-- Discussion Section via Giscus -->
+          <!-- First-Party Discussion (Community Forum) -->
           <section class="tool-comments-section" style="margin-top:2.5rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow-card);">
             <div style="margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border-color);">
               <div style="display:flex; align-items:center; gap:0.55rem;">
                 <span style="color:var(--accent); display:inline-flex; align-items:center;">${ICONS.chatBubbles}</span>
                 <h3 style="font-size:1.25rem; font-weight:700; margin:0; color:var(--text-main);">Discussion</h3>
               </div>
-              <p style="font-size:0.875rem; color:var(--text-muted); margin:0.35rem 0 0 0;">Questions, thoughts, or form tips? Join the conversation below.</p>
+              <p style="font-size:0.875rem; color:var(--text-muted); margin:0.35rem 0 0 0;">Create a new discussion or reply to a comment below.</p>
             </div>
-            <div class="giscus"></div>
-            <script src="https://giscus.app/client.js"
-                    data-repo="E6WeB/static-comment"
-                    data-repo-id="R_kgDOVYc0DQ"
-                    data-category="General"
-                    data-category-id="DIC_kwDOVYc0Dc4DJsXu"
-                    data-mapping="pathname"
-                    data-strict="0"
-                    data-reactions-enabled="0"
-                    data-emit-metadata="0"
-                    data-input-position="bottom"
-                    data-theme="light"
-                    data-lang="en"
-                    crossorigin="anonymous"
-                    async>
-            </script>
+            <div id="tool-comments-app" data-tool-slug="blog-${escapeHtml(post.slug)}" data-tool-name="${escapeHtml(post.title)}">
+              <p style="color:var(--text-muted); font-size:0.9rem; margin:0;">Loading discussion…</p>
+            </div>
+            <script defer src="/asset/js/tool-comments.js?v=5"></script>
           </section>
 
           <!-- Bottom Navigation Bar -->
@@ -429,7 +417,7 @@ function renderBlogIndexPage({
     const initialViews = Number(viewsMap[blogViewKey]) || 0;
 
     return `
-      <article class="blog-card" data-category="${escapeHtml(post.categorySlug)}">
+      <article class="blog-card" data-category="${escapeHtml(post.blogCategorySlug || post.categorySlug)}">
         <div>
           <a href="/blog/${post.slug}/" style="display:block; border-radius:var(--radius-md); overflow:hidden; margin-bottom:1.15rem; border:1px solid var(--border-color); box-shadow:var(--shadow-card);">
             <img src="/blog/${post.slug}/cover.webp" alt="${escapeHtml(post.title)}" width="600" height="315" loading="lazy" style="width:100%; height:auto; display:block; aspect-ratio:1200/630; object-fit:cover;">
@@ -438,7 +426,7 @@ function renderBlogIndexPage({
           <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
             <span class="blog-category-badge" style="font-size:0.75rem; padding:0.2rem 0.6rem;">
               ${CATEGORY_ICONS[post.categorySlug] || ICONS.tag}
-              <span>${escapeHtml(post.category)}</span>
+              <span>${escapeHtml(post.blogCategory || post.category)}</span>
             </span>
             <span style="font-size:0.75rem; color:var(--text-subtle);">${escapeHtml(post.readTime)}</span>
           </div>
@@ -455,13 +443,9 @@ function renderBlogIndexPage({
         </div>
 
         <div>
-          <div class="blog-article-meta-bar" aria-label="Article Details" style="display:flex; align-items:center; flex-wrap:nowrap; gap:0.2rem; font-size:0.7rem; white-space:nowrap; overflow:hidden; margin-bottom:0.85rem;">
+          <div class="blog-article-meta-bar blog-card-meta-bar" aria-label="Article Details">
             <span class="blog-meta-item" style="flex-shrink:0;">
               ${metaUserIcon}<span>${authorDisplay}</span>
-            </span>
-            <span class="blog-meta-pipe" style="flex-shrink:0;">|</span>
-            <span class="blog-meta-item" style="min-width:0; overflow:hidden; text-overflow:ellipsis;">
-              ${metaFolderIcon}<a href="/category/${escapeHtml(post.categorySlug)}/" class="blog-meta-link" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${categoryDisplay}</a>
             </span>
             <span class="blog-meta-pipe" style="flex-shrink:0;">|</span>
             <span class="blog-meta-item" style="flex-shrink:0;">
@@ -483,17 +467,11 @@ function renderBlogIndexPage({
   }).join('');
 
   const seenTopics = new Set();
-  const topicLinksHtml = posts
-    .filter(post => {
-      if (!post.categorySlug || seenTopics.has(post.categorySlug)) return false;
-      seenTopics.add(post.categorySlug);
-      return true;
-    })
-    .map(post => {
-      const matchedCat = categories.find(c => c.slug === post.categorySlug);
-      const label = (matchedCat && (matchedCat.title || matchedCat.name)) || post.category || post.categorySlug;
-      return `<button type="button" class="badge badge-neutral blog-cat-filter-btn" data-category="${escapeHtml(post.categorySlug)}" aria-pressed="false" style="border:1px solid transparent; cursor:pointer; font-family:inherit; font-size:0.8rem; padding:0.3rem 0.75rem;">${escapeHtml(label)}</button>`;
-    })
+  const { BLOG_CATEGORIES } = require('../data/blog-posts');
+  const activeSlugs = new Set(posts.map(p => p.blogCategorySlug || p.categorySlug));
+  const topicLinksHtml = BLOG_CATEGORIES
+    .filter(cat => activeSlugs.has(cat.slug))
+    .map(cat => `<button type="button" class="badge badge-neutral blog-cat-filter-btn" data-category="${escapeHtml(cat.slug)}" aria-pressed="false" style="border:1px solid transparent; cursor:pointer; font-family:inherit; font-size:0.8rem; padding:0.3rem 0.75rem;">${escapeHtml(cat.label)}</button>`)
     .join('\n          ');
 
   const blogIndexContent = `

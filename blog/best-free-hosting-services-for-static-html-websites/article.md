@@ -43,7 +43,7 @@ Developed by the creators of Next.js, **[Vercel](/tools/hosting-deployment/verce
 ### Why Developers Love Vercel
 * **Instant Deploy Previews**: Every pull request automatically generates a live preview URL with collaborative commenting tools for team review.
 * **Global Edge Network**: Automatic Brotli compression, smart asset caching, and lightning-fast worldwide DNS.
-* **Zero Configuration**: Connect a repository containing HTML, [Astro](/tools/static-site-generators/astro), [Hugo](/tools/static-site-generators/hugo), or React, and Vercel automatically detects the build command and output directory.
+* **Zero Configuration**: Connect a repository containing HTML, [Astro](/tools/static-site-generators/astro), [Hugo](/tools/static-site-generators/hugo), or [React](https://react.dev/), and [Vercel](https://vercel.com/) automatically detects the build command and output directory.
 
 ### Free Tier Boundaries
 * 100 GB monthly bandwidth allowance.

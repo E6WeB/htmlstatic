@@ -101,14 +101,14 @@ Read our complete tutorial on [How to Add Contact Forms to Static Websites](/blo
 
 1. **Near-Zero Hosting Costs**: Static HTML files cost fractions of a cent to serve from CDNs. Most small to medium sites run 100% within the free tiers of [Cloudflare Pages](/tools/hosting-deployment/cloudflare-pages) and [Vercel](/tools/hosting-deployment/vercel).
 2. **Impervious to Traffic Spikes**: If your site gets mentioned on Reddit, television, or TechCrunch, edge servers absorb the spike effortlessly because there is no SQL database to run out of connections.
-3. **Rock-Solid Security**: There are no open server ports, no SSH credentials to leak, and no WordPress plugins to patch.
+3. **Rock-Solid Security**: There are no open server ports, no SSH credentials to leak, and no [WordPress](https://wordpress.org/) plugins to patch.
 4. **Instant Global Performance**: Pages render from memory at the edge in under 40 milliseconds worldwide.
 
 ---
 
 ## Conclusion
 
-The myth that static websites are limited to simple brochure sites is dead. By uniting the unmatched speed of static HTML with modern serverless micro-APIs, you can build full-featured, dynamic web applications that are faster, safer, and radically cheaper to operate.
+The myth that static websites are limited to simple brochure sites is dead. By uniting the unmatched speed of static HTML with modern serverless micro-APIs like [Supabase](https://supabase.com/) and [Stripe](https://stripe.com/), you can build full-featured, dynamic web applications that are faster, safer, and radically cheaper to operate.
 
 Browse our [Database &amp; Storage Tools](/category/database-storage/) and [Authentication Tools](/category/authentication-users/) to start assembling your serverless stack today.
 

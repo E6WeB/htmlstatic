@@ -1,5 +1,132 @@
+const { execSync } = require('child_process');
 const { renderSearchBar } = require('../templates/components/search-bar');
 const { renderPostSidebar, renderEmbedBadgeWidget } = require('../templates/components/sidebar-shared');
+
+function getToolAddedDatesMap(rootDir, fs, path, allTools) {
+  const manifestPath = path.join(rootDir, 'asset', 'json', 'tool-added-dates.json');
+  const addedMap = new Map();
+  let manifestDirty = false;
+
+  // 1. Load persisted creation dates first so remote/Docker builds never drift
+  try {
+    if (fs.existsSync(manifestPath)) {
+      const saved = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (saved && typeof saved === 'object') {
+        for (const [relPath, iso] of Object.entries(saved)) {
+          const ms = Date.parse(iso);
+          if (Number.isFinite(ms) && ms > 0) {
+            addedMap.set(String(relPath).replace(/\\/g, '/'), ms);
+          }
+        }
+      }
+    }
+  } catch (_) {
+    // Ignore malformed manifest and rebuild from git/fs below.
+  }
+
+  // 2. Backfill any missing tools from git commit history
+  const gitMap = new Map();
+  const hasMissing = allTools.some(t => !addedMap.has(String(t.relPath || '').replace(/\\/g, '/')));
+  if (hasMissing) {
+    try {
+      const out = execSync('git log --diff-filter=A --name-only --format="DATE:%aI" -- tools/', {
+        cwd: rootDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore']
+      });
+      let currentMs = 0;
+      for (const rawLine of out.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        if (line.startsWith('DATE:')) {
+          const parsed = Date.parse(line.slice(5));
+          currentMs = Number.isFinite(parsed) ? parsed : 0;
+        } else if (currentMs > 0 && !gitMap.has(line)) {
+          gitMap.set(line, currentMs);
+        }
+      }
+    } catch (_) {
+      // Fallback to filesystem timestamps below when git history is unavailable.
+    }
+  }
+
+  // 3. Record any newly added tools and persist to asset/json/tool-added-dates.json
+  for (const tool of allTools) {
+    const normRel = String(tool.relPath || '').replace(/\\/g, '/');
+    if (addedMap.has(normRel)) continue;
+
+    let ts = gitMap.get(normRel) || 0;
+    if (!ts) {
+      try {
+        const stat = fs.statSync(path.join(rootDir, tool.relPath));
+        ts = stat.birthtimeMs && stat.birthtimeMs > 0 ? stat.birthtimeMs : stat.mtimeMs;
+      } catch (_) {
+        ts = Date.now();
+      }
+    }
+    if (!Number.isFinite(ts) || ts <= 0) ts = Date.now();
+    addedMap.set(normRel, ts);
+    manifestDirty = true;
+  }
+
+  if (manifestDirty) {
+    try {
+      const sortedEntries = [...addedMap.entries()]
+        .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
+        .map(([k, v]) => [k, new Date(v).toISOString()]);
+      fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
+      fs.writeFileSync(manifestPath, JSON.stringify(Object.fromEntries(sortedEntries), null, 2) + '\n', 'utf8');
+    } catch (_) {
+      // Non-fatal if running in a read-only build environment.
+    }
+  }
+
+  return addedMap;
+}
+
+function formatAddedDate(ms) {
+  if (!ms || !Number.isFinite(ms)) return 'Recently';
+  const d = new Date(ms);
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const yy = String(d.getFullYear()).slice(-2);
+  return `${mm}.${dd}.${yy}`;
+}
+
+function getSortedToolsByAddedDate(rootDir, fs, path, allTools) {
+  const addedDatesMap = getToolAddedDatesMap(rootDir, fs, path, allTools);
+  return allTools
+    .map(tool => {
+      const normRel = String(tool.relPath || '').replace(/\\/g, '/');
+      return {
+        ...tool,
+        addedAtMs: addedDatesMap.get(normRel) || 0
+      };
+    })
+    .sort((a, b) => (b.addedAtMs - a.addedAtMs) || a.name.localeCompare(b.name));
+}
+
+function renderRecentToolsRows(tools, { getToolSiteIcon, escapeHtml, discovery, includeCategoryData = false }) {
+  return tools.map(t => {
+    const toolPageUrl = `/tools/${t.categorySlug}/${t.slug}`;
+    const catPageUrl = `/category/${t.categorySlug}/`;
+    const catAttr = includeCategoryData ? ` data-category="${escapeHtml(t.categorySlug)}"` : '';
+    return `
+      <tr class="new-tools-row"${catAttr}>
+        <td class="new-tools-date">${escapeHtml(formatAddedDate(t.addedAtMs))}</td>
+        <td>
+          <a href="${catPageUrl}" class="new-tools-cat-link">${escapeHtml(t.categoryTitle)}</a>
+        </td>
+        <td>
+          <a href="${toolPageUrl}" class="new-tools-tool-link" title="Explore ${escapeHtml(t.name)}">
+            <span class="new-tools-tool-icon">${getToolSiteIcon(t, 20)}</span>
+            <span>${escapeHtml(t.name)}</span>
+            ${discovery.renderVerifiedDot(t)}
+          </a>
+        </td>
+      </tr>`;
+  }).join('');
+}
 
 function getHomeHtml(ctx) {
   const {
@@ -7,6 +134,21 @@ function getHomeHtml(ctx) {
     renderSidebarDonationWidget, categories, allTools, uniqueToolsCount, getToolSiteIcon,
     getRandomTools, renderLayout, cachedViewsMap, cachedLikesMap, initialTotalLikes, discovery, blogPosts
   } = ctx;
+const recentToolsList = getSortedToolsByAddedDate(ROOT_DIR, fs, path, allTools).slice(0, 5);
+const recentToolsRowsHtml = renderRecentToolsRows(recentToolsList, { getToolSiteIcon, escapeHtml, discovery });
+const latestGuidesHtml = [...blogPosts]
+  .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+  .slice(0, 3)
+  .map(post => `
+    <a href="/blog/${post.slug}/" style="display:flex; flex-direction:column; justify-content:space-between; padding:1.25rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); text-decoration:none; color:var(--text-main); box-shadow:var(--shadow-card); transition:border-color 0.15s ease, transform 0.15s ease;">
+      <div>
+        <div style="font-size:0.75rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.45rem;">${escapeHtml(post.category || 'Guide')} &bull; ${escapeHtml(post.readTime || '5 min read')}</div>
+        <h3 style="font-size:1.05rem; font-weight:700; line-height:1.35; margin:0 0 0.5rem; color:var(--text-main);">${escapeHtml(post.title)}</h3>
+        <p style="font-size:0.875rem; color:var(--text-muted); line-height:1.5; margin:0 0 0.85rem;">${escapeHtml(post.excerpt || post.description)}</p>
+      </div>
+      <span style="font-size:0.825rem; font-weight:700; color:var(--accent);">Read Guide &rarr;</span>
+    </a>`).join('');
+
 const topToolsList = allTools.map(tool => {
   const key = `htmlstatic-${tool.categorySlug}-${tool.slug}`;
   const slugPath = `/tools/${tool.categorySlug}/${tool.slug}`;
@@ -89,7 +231,7 @@ const homeContent = `
       The Ultimate Directory of Tools for <span style="background:var(--accent-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Static Websites</span>
     </h1>
     <p style="font-size:clamp(1.05rem, 2vw, 1.25rem); color:var(--text-muted); max-width:740px; margin:0 auto 2rem; line-height:1.6;">
-      Discover ${uniqueToolsCount} curated static website tools, HTML templates, CSS components, JavaScript libraries, hosting services, APIs, and zero-backend resources.
+      Discover ${uniqueToolsCount} curated tools, HTML templates, CSS components, forms, CMS alternatives, hosting, and zero-backend APIs for building faster websites with minimal CMS dependence.
     </p>
 
     <!-- Command Hero Search Hub -->
@@ -167,6 +309,45 @@ const homeContent = `
     </div>
   </section>
 
+  <!-- Recently Added Tools List View -->
+  <section id="new-tools" style="padding: 2rem 0 1.25rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.35rem; gap:1rem; flex-wrap:wrap;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:0.45rem; padding:0.25rem 0.75rem; background:rgba(16, 185, 129, 0.1); color:#059669; border:1px solid rgba(16, 185, 129, 0.25); border-radius:var(--radius-full); font-size:0.775rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Freshly Added</span>
+        </div>
+        <h2 style="font-size:clamp(1.5rem, 2.75vw, 1.95rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.35rem; color:var(--text-main);">
+          Recently Added Tools
+        </h2>
+        <p style="color:var(--text-muted); font-size:0.975rem; margin:0;">
+          The newest static web tools, services, and resources added to the directory.
+        </p>
+      </div>
+      <a href="/new" class="btn btn-secondary" style="font-size:0.85rem;">
+        View All Recent Additions &rarr;
+      </a>
+    </div>
+
+    <div class="new-tools-list-wrap">
+      <table class="new-tools-table">
+        <thead>
+          <tr>
+            <th scope="col">Date Added</th>
+            <th scope="col">Category</th>
+            <th scope="col">Tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${recentToolsRowsHtml}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- Categories Grid -->
   <section id="categories" style="padding: 3rem 0;">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2rem; gap:1rem; flex-wrap:wrap;">
@@ -178,7 +359,7 @@ const homeContent = `
     </div>
 
     <div id="category-cards-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:1.25rem;">
-      ${[...categories].sort((a, b) => b.tools.length - a.tools.length).slice(0, 8).map(cat => {
+      ${[...categories].sort((a, b) => b.tools.length - a.tools.length).slice(0, 6).map(cat => {
         const icon = CATEGORY_ICONS[cat.slug] || ICONS.zap;
         const visibleWords = new Set((cat.title + ' ' + cat.description).toLowerCase().split(/\s+/).filter(Boolean));
         const extraWords = Array.from(new Set(
@@ -206,179 +387,56 @@ const homeContent = `
     </div>
   </section>
 
-  <!-- My Static Stack Feature Section -->
-  <section id="my-static-stack" style="padding: 1rem 0 2.5rem;">
-    <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 2.75rem); box-shadow: var(--shadow-card); position: relative; overflow: hidden;">
-      <div style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.75rem;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap;">
-          <div style="max-width: 680px;">
-            <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); border-radius: var(--radius-full); font-size: 0.825rem; font-weight: 600; margin-bottom: 1rem;">
-              <span style="display: inline-flex; align-items: center;">${ICONS.bookmark}</span>
-              <span>Personal Toolkit</span>
-            </div>
-            <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--text-main); margin-bottom: 0.55rem; letter-spacing: -0.02em;">
-              Build &amp; Save Your Static Stack
-            </h2>
-            <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
-              Curate your own collection of static site generators, hosting services, form backends, and zero-backend APIs. Sign in with GitHub to save tools from any card or tool page and access your stack anywhere.
-            </p>
-          </div>
-          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
-            <a href="/stack/" class="btn btn-primary">
-              ${ICONS.bookmark} Open My Static Stack &rarr;
-            </a>
-            <a href="/archive" class="btn btn-secondary">
-              Browse Tools
-            </a>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-          <div style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.15rem;">
-            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.3rem;">1. One-Click Bookmarking</div>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Click the bookmark icon on any tool card, archive row, or documentation page to add it to your stack.</p>
-          </div>
-          <div style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.15rem;">
-            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.3rem;">2. GitHub-Synced List</div>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Your saved stack stays synced to your GitHub account so you can pull up your favorite tools on any device.</p>
-          </div>
-          <div style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.15rem;">
-            <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.3rem;">3. Ready for Your Next Build</div>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Keep a clean shortlist of your go-to forms, auth, analytics, and hosting tools for every new static project.</p>
-          </div>
-        </div>
+  <!-- StaticStack Guides & Blog (Internal SEO Hub) -->
+  <section id="home-guides" style="padding: 1.5rem 0 2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.35rem; gap:1rem; flex-wrap:wrap;">
+      <div>
+        <h2 style="font-size:clamp(1.5rem, 2.75vw, 1.85rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.3rem; color:var(--text-main);">
+          StaticStack Guides &amp; Articles
+        </h2>
+        <p style="color:var(--text-muted); font-size:0.975rem; margin:0;">
+          Build faster websites with less CMS dependence—practical blueprints, comparisons, and static web tips.
+        </p>
       </div>
+      <a href="/blog/" class="btn btn-secondary" style="font-size:0.85rem;">All Guides &rarr;</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:1.25rem;">
+      ${latestGuidesHtml}
     </div>
   </section>
 
-  <!-- Community Forum Section -->
-  <section id="community-forum" style="padding: 3.5rem 0 1.5rem;">
-    <div class="community-forum-card" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: clamp(1.75rem, 4vw, 3rem); box-shadow: var(--shadow-card); position: relative; overflow: hidden;">
-      <!-- Subtle Ambient Gradient -->
-      <div style="position: absolute; top: -50px; right: -50px; width: 450px; height: 450px; background: radial-gradient(circle, var(--accent-light) 0%, transparent 70%); pointer-events: none; opacity: 0.85;"></div>
-
-      <div style="position: relative; z-index: 1;">
-        <!-- Header Row -->
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.25rem;">
-          <div style="max-width: 680px;">
-            <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.85rem; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); border-radius: var(--radius-full); font-size: 0.825rem; font-weight: 600; margin-bottom: 1rem;">
-              <span style="display: inline-flex; align-items: center;">${ICONS.comments}</span>
-              <span>Community Forum</span>
-              <span class="status-dot" style="margin-left: 0.25rem;"></span>
-            </div>
-            <h2 style="font-size: clamp(1.85rem, 3.5vw, 2.35rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.85rem; color: var(--text-main);">
-              Join the Static Web &amp; Jamstack Discussion
-            </h2>
-            <p style="font-size: clamp(0.95rem, 1.8vw, 1.1rem); color: var(--text-muted); line-height: 1.6; margin: 0;">
-              Connect with fellow developers building high-performance static websites without server bloat. Share tools, showcase projects, get help with HTML, CSS &amp; JavaScript, and collaborate with the community.
-            </p>
+  <!-- Stack & Community Compact Feature Row -->
+  <section id="stack-and-community" style="padding: 1rem 0 2.75rem;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:1.25rem;">
+      <div id="my-static-stack" style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:1.75rem; box-shadow:var(--shadow-card); display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:0.45rem; padding:0.25rem 0.75rem; background:var(--accent-light); color:var(--accent); border:1px solid var(--accent-border); border-radius:var(--radius-full); font-size:0.775rem; font-weight:600; margin-bottom:0.85rem;">
+            ${ICONS.bookmark} <span>Personal Toolkit</span>
           </div>
-
-          <div style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 220px;">
-            <a href="community/" class="btn btn-primary" style="padding: 0.75rem 1.4rem; font-size: 0.95rem; font-weight: 600; justify-content: center; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">
-              ${ICONS.comments}
-              <span>Visit Community Forum</span>
-              ${ICONS.arrowRight}
-            </a>
-            <a href="community/?category=showcase" class="btn btn-secondary" style="padding: 0.65rem 1.25rem; font-size: 0.9rem; justify-content: center;">
-              ${ICONS.rocket}
-              <span>Explore Showcases</span>
-            </a>
-          </div>
+          <h2 style="font-size:1.35rem; font-weight:800; color:var(--text-main); margin:0 0 0.45rem;">Build &amp; Save Your Static Stack</h2>
+          <p style="font-size:0.925rem; color:var(--text-muted); line-height:1.55; margin:0;">
+            Bookmark your favorite forms, auth, analytics, and hosting tools with GitHub sync so your shortlist is ready for every new build.
+          </p>
         </div>
-
-        <!-- Channels Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-          <a href="community/?category=showcase" class="community-channel-card" style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; text-decoration: none; color: var(--text-main); transition: all 0.2s ease;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-              <div style="width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center;">
-                ${ICONS.rocket}
-              </div>
-              <span style="font-size: 0.75rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.25rem;">
-                Browse &rarr;
-              </span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">Show &amp; Tell</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0; flex-grow: 1;">
-              Show off your static sites, portfolio builds, and custom Jamstack architectures.
-            </p>
-          </a>
-
-          <a href="community/?category=help" class="community-channel-card" style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; text-decoration: none; color: var(--text-main); transition: all 0.2s ease;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-              <div style="width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: #dbeafe; color: #1d4ed8; display: flex; align-items: center; justify-content: center;">
-                ${ICONS.helpCircle}
-              </div>
-              <span style="font-size: 0.75rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.25rem;">
-                Browse &rarr;
-              </span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">Help &amp; Questions</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0; flex-grow: 1;">
-              Ask troubleshooting questions on HTML, CSS, JavaScript, SSGs, forms, or APIs.
-            </p>
-          </a>
-
-          <a href="community/?category=tools" class="community-channel-card" style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; text-decoration: none; color: var(--text-main); transition: all 0.2s ease;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-              <div style="width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center;">
-                ${ICONS.zap}
-              </div>
-              <span style="font-size: 0.75rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.25rem;">
-                Browse &rarr;
-              </span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">Tools &amp; Components</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0; flex-grow: 1;">
-              Share and discover open-source scripts, CSS libraries, client-side APIs, and micro-tools.
-            </p>
-          </a>
-
-          <a href="community/?category=discussion" class="community-channel-card" style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; text-decoration: none; color: var(--text-main); transition: all 0.2s ease;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-              <div style="width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: #ede9fe; color: #6d28d9; display: flex; align-items: center; justify-content: center;">
-                ${ICONS.comments}
-              </div>
-              <span style="font-size: 0.75rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.25rem;">
-                Browse &rarr;
-              </span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">General Discussion</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0; flex-grow: 1;">
-              Discuss static web trends, zero-backend philosophy, performance, and best practices.
-            </p>
-          </a>
-
-          <a href="community/?category=support" class="community-channel-card" style="background: var(--bg-body); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; text-decoration: none; color: var(--text-main); transition: all 0.2s ease;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-              <div style="width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center;">
-                ${ICONS.lifeBuoy}
-              </div>
-              <span style="font-size: 0.75rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.25rem;">
-                Browse &rarr;
-              </span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">StaticStack Support</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0; flex-grow: 1;">
-              Question and answer only about the StaticStack website.
-            </p>
-          </a>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="/stack/" class="btn btn-primary" style="font-size:0.875rem;">${ICONS.bookmark} Open My Static Stack &rarr;</a>
+          <a href="/archive" class="btn btn-secondary" style="font-size:0.875rem;">Browse Archive</a>
         </div>
+      </div>
 
-        <!-- Forum Pillars / Trust Badges -->
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted);">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="color: var(--accent); display: inline-flex;">${ICONS.shield}</span>
-            <span><strong>GitHub OAuth:</strong> Fast, 1-click sign-in without extra passwords</span>
+      <div id="community-forum" style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:1.75rem; box-shadow:var(--shadow-card); display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:0.45rem; padding:0.25rem 0.75rem; background:var(--accent-light); color:var(--accent); border:1px solid var(--accent-border); border-radius:var(--radius-full); font-size:0.775rem; font-weight:600; margin-bottom:0.85rem;">
+            ${ICONS.comments} <span>Community Forum</span>
           </div>
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="color: #10b981; display: inline-flex;">${ICONS.thumbsUp}</span>
-            <span><strong>Community Votes:</strong> Upvote helpful replies &amp; curated discussions</span>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="color: #8b5cf6; display: inline-flex;">${ICONS.sparkles}</span>
-            <span><strong>Zero Backend Bloat:</strong> Pure HTML/JS on Wasmer Edge &amp; PostgreSQL</span>
-          </div>
+          <h2 style="font-size:1.35rem; font-weight:800; color:var(--text-main); margin:0 0 0.45rem;">Join the Static Web Discussion</h2>
+          <p style="font-size:0.925rem; color:var(--text-muted); line-height:1.55; margin:0;">
+            Showcase your HTML builds, ask questions on Jamstack architecture, and share zero-backend tools with fellow developers.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="/community/" class="btn btn-primary" style="font-size:0.875rem;">${ICONS.comments} Visit Community Forum &rarr;</a>
+          <a href="/community/?category=showcase" class="btn btn-secondary" style="font-size:0.875rem;">${ICONS.rocket} Showcases</a>
         </div>
       </div>
     </div>
@@ -684,8 +742,8 @@ const homeContent = `
 `;
 
 return renderLayout({
-  title: 'Static Website Tools Directory | HTML CSS and JavaScript Resources',
-  description: 'Discover curated static website tools, HTML templates, CSS components, hosting, and APIs for building faster websites without traditional backend servers.',
+  title: 'StaticStack | Tools and Resources for Static HTML Websites',
+  description: 'Discover 200+ tools for building faster static HTML websites. Find forms, CMS alternatives, hosting, development tools, and integrations.',
   currentNav: 'home',
   canonicalUrl: 'https://www.staticstack.app/',
   ogImage: 'https://www.staticstack.app/asset/img/og-home.webp',
@@ -1860,6 +1918,381 @@ const contactContent = `
       </div>
     </div>
 
+      <!-- Contact Form Card -->
+      <section aria-labelledby="contact-form-heading" style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow-card); margin-bottom:2.25rem;">
+        <div style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.35rem 0.8rem; background:var(--accent-light); color:var(--accent); border:1px solid var(--accent-border); border-radius:var(--radius-full); font-size:0.8rem; font-weight:700; margin-bottom:1.15rem;">
+          ${ICONS.mail}
+          <span>Direct Message</span>
+        </div>
+        <h2 id="contact-form-heading" style="font-size:1.45rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">Send Us a Message</h2>
+        <p style="font-size:0.95rem; color:var(--text-muted); line-height:1.6; margin-bottom:1.5rem;">
+          Have a question, partnership inquiry, or feedback you'd prefer to send privately? Fill out the form below and we'll get back to you by email.
+        </p>
+
+        <style>
+          .contact-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.15rem;
+          }
+          .contact-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-block-end: 1.15rem;
+          }
+          .contact-field label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+          }
+          .contact-field .field-hint {
+            font-size: 0.8rem;
+            color: var(--text-subtle);
+          }
+          .contact-field input,
+          .contact-field select,
+          .contact-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.7rem 0.9rem;
+            min-height: 48px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font: inherit;
+            font-size: max(1rem, 1em);
+            background: var(--bg-body);
+            color: var(--text-main);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+          }
+          .contact-field textarea {
+            min-height: 132px;
+            line-height: 1.55;
+            resize: vertical;
+          }
+          .contact-field input:focus-visible,
+          .contact-field select:focus-visible,
+          .contact-field textarea:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+          }
+          .contact-field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+            border-color: #d93025;
+          }
+          .contact-field .error-msg {
+            display: none;
+            color: #d93025;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.15rem;
+          }
+          .contact-field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+            display: block;
+          }
+          .contact-hp-field {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+          }
+          .contact-status-banner {
+            display: none;
+            padding: 0.9rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.925rem;
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+          }
+          .contact-status-banner.is-visible {
+            display: block;
+          }
+          .contact-status-banner.is-error {
+            background: rgba(217, 48, 37, 0.1);
+            border: 1px solid rgba(217, 48, 37, 0.35);
+            color: #d93025;
+          }
+          .contact-status-banner.is-success {
+            background: rgba(24, 128, 56, 0.1);
+            border: 1px solid rgba(24, 128, 56, 0.35);
+            color: #188038;
+          }
+          .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+          }
+        </style>
+
+        <div id="contact-status" class="contact-status-banner" role="status" aria-live="polite" tabindex="-1"></div>
+
+        <form id="contact-form" action="/api/contact" method="POST" aria-labelledby="contact-form-heading">
+          <!-- Anti-spam honeypot & time-trap -->
+          <div class="contact-hp-field" aria-hidden="true">
+            <label for="contact-botcheck">Leave this field empty</label>
+            <input type="text" id="contact-botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" id="form_loaded_at" name="form_loaded_at" value="">
+
+          <div class="contact-form-grid">
+            <div class="contact-field">
+              <label for="contact-first-name">First Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="contact-first-name" name="name" required autocomplete="given-name" enterkeyhint="next" data-error="contact-first-name-error">
+              <div id="contact-first-name-error" class="error-msg">Please enter your first name.</div>
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-last-name">Last Name</label>
+              <input type="text" id="contact-last-name" name="name_2" autocomplete="family-name" enterkeyhint="next">
+            </div>
+          </div>
+
+          <div class="contact-form-grid">
+            <div class="contact-field">
+              <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+              <span id="contact-email-hint" class="field-hint">Format: you@example.com</span>
+              <input type="email" id="contact-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="contact-email-hint" data-error="contact-email-error">
+              <div id="contact-email-error" class="error-msg">Please enter a valid email address (e.g. you@example.com).</div>
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-phone">Phone (Optional)</label>
+              <input type="tel" id="contact-phone" name="phone" autocomplete="tel" enterkeyhint="next">
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+            <select id="contact-subject" name="choice" required data-error="contact-subject-error">
+              <option value="" disabled selected>-- Select a Topic --</option>
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Tool Submission / Update">Tool Submission / Update</option>
+              <option value="Partnership / Sponsorship">Partnership / Sponsorship</option>
+              <option value="Bug / Broken Link Report">Bug / Broken Link Report</option>
+              <option value="Other">Other</option>
+            </select>
+            <div id="contact-subject-error" class="error-msg">Please select a subject for your message.</div>
+          </div>
+
+          <div class="contact-field" style="margin-block-end: 1.5rem;">
+            <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+            <span id="contact-message-hint" class="field-hint">Minimum 10 characters.</span>
+            <textarea id="contact-message" name="message" rows="5" required minlength="10" aria-describedby="contact-message-hint" data-error="contact-message-error"></textarea>
+            <div id="contact-message-error" class="error-msg">Please enter a message of at least 10 characters.</div>
+          </div>
+
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGoKjBvzlxjf3kSt" data-theme="auto" style="margin-bottom: 1.25rem;"></div>
+
+          <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width:100%; justify-content:center;">
+            <span>Send Message</span>
+            ${ICONS.arrowRight}
+          </button>
+        </form>
+
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+        <script>
+          (function() {
+            var form = document.getElementById('contact-form');
+            if (!form) return;
+            var loadedEl = document.getElementById('form_loaded_at');
+            if (loadedEl) loadedEl.value = String(Date.now());
+
+            var statusEl = document.getElementById('contact-status');
+            var submitBtn = document.getElementById('contact-submit-btn');
+
+            function linkError(el, shown) {
+              var errorId = el.dataset && el.dataset.error;
+              if (!errorId) return;
+              var ids = (el.getAttribute('aria-describedby') || '').split(/\\s+/).filter(function(id) { return id && id !== errorId; });
+              if (shown) ids.push(errorId);
+              if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+              else el.removeAttribute('aria-describedby');
+            }
+
+            var announcer = document.createElement('div');
+            announcer.setAttribute('aria-live', 'polite');
+            announcer.className = 'visually-hidden';
+            document.body.appendChild(announcer);
+            var announceTimer = null;
+            var announcedField = null;
+            var flagged = new WeakSet();
+            var announced = new WeakSet();
+            var dirtyState = new WeakMap();
+            var supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+
+            function announceError(el) {
+              var err = document.getElementById(el.dataset.error);
+              if (!err) return;
+              var label = el.labels && el.labels[0] ? el.labels[0].textContent.replace(/\\*/g, '').trim() + ': ' : '';
+              clearTimeout(announceTimer);
+              announcer.textContent = '';
+              announcedField = el;
+              announceTimer = setTimeout(function() {
+                announcer.textContent = label + err.textContent.trim();
+              }, 500);
+            }
+
+            function syncField(el, announce, forceShow) {
+              if (!el || !el.matches || !el.matches('input, select, textarea') || el.type === 'hidden') return;
+              var invalid = supportsUserInvalid
+                ? el.matches(':user-invalid')
+                : (forceShow ? !el.validity.valid : el.classList.contains('user-invalid-fallback'));
+              if (invalid) {
+                if (announce && !announced.has(el)) {
+                  announceError(el);
+                  announced.add(el);
+                }
+                el.setAttribute('aria-invalid', 'true');
+                linkError(el, true);
+                flagged.add(el);
+              } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+                el.setAttribute('aria-invalid', 'false');
+                linkError(el, false);
+                flagged.delete(el);
+                announced.delete(el);
+                if (announcedField === el) {
+                  clearTimeout(announceTimer);
+                  announcer.textContent = '';
+                }
+              }
+            }
+
+            form.querySelectorAll('input, select, textarea').forEach(function(el) {
+              if (el.type !== 'hidden') syncField(el, false, false);
+            });
+
+            form.addEventListener('blur', function(e) {
+              var el = e.target;
+              if (!supportsUserInvalid && el.checkValidity) {
+                var st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+                st.hasBlurred = true;
+                dirtyState.set(el, st);
+                if (st.hasInteracted) el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+              }
+              syncField(el, true, false);
+            }, true);
+
+            form.addEventListener('input', function(e) {
+              var el = e.target;
+              if (!supportsUserInvalid && el.checkValidity) {
+                var st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+                st.hasInteracted = true;
+                dirtyState.set(el, st);
+                if (st.hasBlurred) el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+              }
+              if (el.hasAttribute('aria-invalid')) syncField(el, false, false);
+            });
+
+            form.addEventListener('change', function(e) {
+              var el = e.target;
+              if (!supportsUserInvalid && el.checkValidity) {
+                var st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+                st.hasInteracted = true;
+                st.hasBlurred = true;
+                dirtyState.set(el, st);
+                el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+              }
+              syncField(el, true, false);
+            }, true);
+
+            form.addEventListener('invalid', function(e) {
+              var el = e.target;
+              announced.add(el);
+              if (!supportsUserInvalid && el.classList) el.classList.add('user-invalid-fallback');
+              syncField(el, false, true);
+            }, true);
+
+            form.addEventListener('reset', function() {
+              setTimeout(function() {
+                form.querySelectorAll('input, select, textarea').forEach(function(el) {
+                  dirtyState.delete(el);
+                  el.classList.remove('user-invalid-fallback');
+                  syncField(el, false, false);
+                });
+                if (loadedEl) loadedEl.value = String(Date.now());
+              }, 0);
+            });
+
+            function showStatus(type, msg) {
+              if (!statusEl) return;
+              statusEl.className = 'contact-status-banner is-visible ' + (type === 'success' ? 'is-success' : 'is-error');
+              statusEl.textContent = msg;
+            }
+
+            form.addEventListener('submit', async function(e) {
+              e.preventDefault();
+              if (!form.checkValidity()) {
+                var firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) firstInvalid.focus();
+                return;
+              }
+
+              var turnstileEl = form.querySelector('[name="cf-turnstile-response"]');
+              var turnstileToken = turnstileEl ? turnstileEl.value : (window.turnstile && window.turnstile.getResponse ? window.turnstile.getResponse() : '');
+              if (!turnstileToken) {
+                showStatus('error', 'Please complete the verification check before sending.');
+                if (statusEl) statusEl.focus();
+                return;
+              }
+
+              if (statusEl) statusEl.className = 'contact-status-banner';
+              var originalHtml = submitBtn.innerHTML;
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Sending...';
+
+              try {
+                var payload = {
+                  name: document.getElementById('contact-first-name').value.trim(),
+                  name_2: document.getElementById('contact-last-name').value.trim(),
+                  email: document.getElementById('contact-email').value.trim(),
+                  phone: document.getElementById('contact-phone').value.trim(),
+                  choice: document.getElementById('contact-subject').value,
+                  message: document.getElementById('contact-message').value.trim(),
+                  botcheck: document.getElementById('contact-botcheck').value,
+                  form_loaded_at: loadedEl ? loadedEl.value : '',
+                  'cf-turnstile-response': turnstileToken
+                };
+
+                var res = await fetch('/api/contact', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                  body: JSON.stringify(payload)
+                });
+                var data = await res.json().catch(function() { return {}; });
+
+                if (res.ok && data.ok !== false) {
+                  showStatus('success', 'Thanks for reaching out, ' + (payload.name || 'friend') + '! Your message has been sent and we will reply soon.');
+                  form.reset();
+                  if (window.turnstile && window.turnstile.reset) window.turnstile.reset();
+                  if (statusEl) statusEl.focus();
+                } else {
+                  showStatus('error', data.error || 'Unable to send your message right now. Please try again or reach out via Facebook or GitHub.');
+                  if (window.turnstile && window.turnstile.reset) window.turnstile.reset();
+                  if (statusEl) statusEl.focus();
+                }
+              } catch (err) {
+                showStatus('error', 'Network error while sending your message. Please try again later.');
+                if (statusEl) statusEl.focus();
+              } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHtml;
+              }
+            });
+          })();
+        </script>
+      </section>
+
       <div class="markdown-body">
         ${renderedContactMd}
       </div>
@@ -1871,7 +2304,7 @@ const contactContent = `
 
 return renderLayout({
   title: 'Contact & Connect - Community & GitHub Hub | StaticStack',
-  description: 'Get in touch with StaticStack through our official Facebook Group and GitHub repository—no spammy contact forms required.',
+  description: 'Get in touch with StaticStack via our direct contact form, official Facebook Group, or GitHub repository.',
   currentNav: 'contact',
   rootPath: '/',
   canonicalUrl: 'https://www.staticstack.app/contact',
@@ -1882,7 +2315,7 @@ return renderLayout({
     ],
     icon: ICONS.mail,
     title: 'Contact & Connect',
-    subtext: 'No contact forms or private ticket queues—connect with us directly in our official Facebook Group or on GitHub.',
+    subtext: 'Reach out directly using the contact form below, or connect with us in our official Facebook Group or on GitHub.',
     actions: `
       <a href="https://www.facebook.com/groups/staticshark" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
         ${ICONS.facebook} Facebook Group ${ICONS.external}
@@ -2026,8 +2459,222 @@ function getCategoryHtml(ctx, cat) {
   });
 }
 
+function getNewToolsHtml(ctx) {
+  const {
+    ROOT_DIR, fs, path, escapeHtml, categories, allTools, uniqueToolsCount,
+    getToolSiteIcon, renderLayout, discovery
+  } = ctx;
+
+  const sortedTools = getSortedToolsByAddedDate(ROOT_DIR, fs, path, allTools);
+  const rowsHtml = renderRecentToolsRows(sortedTools, {
+    getToolSiteIcon,
+    escapeHtml,
+    discovery,
+    includeCategoryData: true
+  });
+
+  const categoryOptionsHtml = [...categories]
+    .sort((a, b) => a.title.localeCompare(b.title))
+    .map(cat => `<option value="${escapeHtml(cat.slug)}">${escapeHtml(cat.title)} (${cat.tools.length})</option>`)
+    .join('');
+
+  const newToolsContent = `
+  <section style="padding: 2.5rem 0 3.5rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.5rem; gap:1rem; flex-wrap:wrap;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:0.45rem; padding:0.25rem 0.75rem; background:rgba(16, 185, 129, 0.1); color:#059669; border:1px solid rgba(16, 185, 129, 0.25); border-radius:var(--radius-full); font-size:0.775rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Directory Changelog</span>
+        </div>
+        <h1 style="font-size:clamp(1.75rem, 3.5vw, 2.35rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.4rem; color:var(--text-main);">
+          Recently Added Tools
+        </h1>
+        <p style="color:var(--text-muted); font-size:1rem; margin:0;">
+          All <strong id="new-tools-visible-count">${uniqueToolsCount}</strong> curated static web tools ordered from newest to oldest.
+        </p>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <label for="new-tools-cat-filter" class="sr-only">Filter by category</label>
+        <select id="new-tools-cat-filter" style="padding:0.55rem 0.9rem; border:1px solid var(--border-color); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-main); font-size:0.875rem; font-weight:500;">
+          <option value="all">All Categories (${uniqueToolsCount})</option>
+          ${categoryOptionsHtml}
+        </select>
+        <a href="/archive" class="btn btn-secondary" style="font-size:0.85rem;">Master Archive &rarr;</a>
+      </div>
+    </div>
+
+    <div class="new-tools-list-wrap">
+      <table class="new-tools-table">
+        <thead>
+          <tr>
+            <th scope="col">Date Added</th>
+            <th scope="col">Category</th>
+            <th scope="col">Tool</th>
+          </tr>
+        </thead>
+        <tbody id="new-tools-tbody">
+          ${rowsHtml}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var select = document.getElementById('new-tools-cat-filter');
+      var tbody = document.getElementById('new-tools-tbody');
+      var countEl = document.getElementById('new-tools-visible-count');
+      if (!select || !tbody) return;
+      select.addEventListener('change', function () {
+        var val = select.value;
+        var rows = tbody.querySelectorAll('tr.new-tools-row');
+        var visible = 0;
+        for (var i = 0; i < rows.length; i++) {
+          var match = val === 'all' || rows[i].getAttribute('data-category') === val;
+          rows[i].style.display = match ? '' : 'none';
+          if (match) visible++;
+        }
+        if (countEl) countEl.textContent = String(visible);
+      });
+    })();
+  </script>
+  `;
+
+  return renderLayout({
+    title: 'Recently Added Tools | StaticStack',
+    description: `Browse the newest static web tools, APIs, and services added to StaticStack, sorted chronologically by date added.`,
+    currentNav: 'archive',
+    rootPath: '/',
+    canonicalUrl: 'https://www.staticstack.app/new',
+    miniHero: {
+      breadcrumbs: [
+        { label: 'Home', url: '/' },
+        { label: 'Recently Added', url: '/new' }
+      ]
+    },
+    content: newToolsContent
+  });
+}
+
+function getPrivacyHtml(ctx) {
+  const { renderLayout } = ctx;
+
+  const privacyContent = `
+  <section style="padding: 1rem 0 4rem; max-width: 820px; margin: 0 auto;">
+    <div class="markdown-body" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.75rem); box-shadow: var(--shadow-card);">
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Last Updated: <strong>11.20.26</strong></p>
+
+      <h2>1. Overview</h2>
+      <p>StaticStack (<strong>staticstack.app</strong>) is a curated directory and community resource for static HTML and Jamstack web development. We respect your privacy and collect only the minimum information required to operate community features.</p>
+
+      <h2>2. Information We Collect</h2>
+      <ul>
+        <li><strong>OAuth Account Information:</strong> If you choose to sign in with GitHub or Facebook, we receive your public profile identifier, display name, username/handle (if provided), and profile avatar URL. We do not receive or store your third-party password.</li>
+        <li><strong>Community &amp; Saved Stack Data:</strong> When signed in, we store your saved tools in <em>My Static Stack</em>, forum topics, replies, tool comments, and votes.</li>
+        <li><strong>Session Cookies:</strong> We use a strictly necessary signed session cookie (<code>staticstack_forum_session</code>) to keep you logged in across pages.</li>
+        <li><strong>Aggregate Metrics:</strong> We record aggregate page view counts and thumbs-up likes without selling or sharing personal browsing profiles.</li>
+      </ul>
+
+      <h2>3. How We Use Information</h2>
+      <ul>
+        <li>To authenticate your session for the Community Forum, Tool Comments, and My Static Stack.</li>
+        <li>To display your chosen name and avatar alongside comments or forum posts you publish.</li>
+        <li>To maintain site security, prevent spam, and improve directory listings.</li>
+      </ul>
+
+      <h2>4. Third-Party Services</h2>
+      <p>StaticStack integrates with third-party authentication providers (such as GitHub and Meta/Facebook Login) when you explicitly click a sign-in button. External tool websites linked from directory listings are governed by their own privacy policies.</p>
+
+      <h2 id="data-deletion">5. User Data Deletion Instructions</h2>
+      <p>You can remove your data or disconnect StaticStack at any time:</p>
+      <ol>
+        <li><strong>Revoke Facebook App Access:</strong> Open your Facebook <em>Settings &amp; Privacy → Settings → Apps and Websites</em>, find <strong>StaticStack</strong>, and click <strong>Remove</strong>.</li>
+        <li><strong>Revoke GitHub App Access:</strong> Open GitHub <em>Settings → Applications → Authorized OAuth Apps</em> and revoke <strong>StaticStack</strong>.</li>
+        <li><strong>Delete Your StaticStack Account &amp; Data:</strong> Send a deletion request via our <a href="/contact">Contact Page</a> with your account handle or profile name, and we will permanently delete your user record, saved stack, and associated profile data.</li>
+      </ol>
+
+      <h2>6. Contact</h2>
+      <p>If you have questions about this Privacy Policy or data deletion, please reach out through our <a href="/contact">Contact Page</a>.</p>
+    </div>
+  </section>
+  `;
+
+  return renderLayout({
+    title: 'Privacy Policy & Data Deletion | StaticStack',
+    description: 'StaticStack Privacy Policy, OAuth authentication details, cookie usage, and user data deletion instructions.',
+    currentNav: '',
+    rootPath: '/',
+    canonicalUrl: 'https://www.staticstack.app/privacy',
+    miniHero: {
+      title: 'Privacy Policy',
+      subtitle: 'How StaticStack handles OAuth sign-in, session cookies, and user data deletion requests.',
+      breadcrumbs: [
+        { label: 'Home', url: '/' },
+        { label: 'Privacy Policy', url: '/privacy' }
+      ]
+    },
+    content: privacyContent
+  });
+}
+
+function getTosHtml(ctx) {
+  const { renderLayout } = ctx;
+
+  const tosContent = `
+  <section style="padding: 1rem 0 4rem; max-width: 820px; margin: 0 auto;">
+    <div class="markdown-body" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.75rem); box-shadow: var(--shadow-card);">
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Last Updated: <strong>11.20.26</strong></p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing or using StaticStack (<strong>staticstack.app</strong>), you agree to be bound by these Terms of Service and our <a href="/privacy">Privacy Policy</a>.</p>
+
+      <h2>2. Directory &amp; Third-Party Tools</h2>
+      <p>StaticStack is a curated directory of static HTML tools, templates, APIs, and resources. External tools and services linked on StaticStack are operated by independent third parties and are subject to their own terms, pricing, and availability.</p>
+
+      <h2>3. User Accounts &amp; Community Conduct</h2>
+      <ul>
+        <li>You may sign in using supported OAuth providers (such as GitHub or Facebook) to save tools to <em>My Static Stack</em>, comment on tool pages, and participate in the Community Forum.</li>
+        <li>You are responsible for content you post. Do not submit spam, abusive content, malicious links, or unauthorized commercial solicitations.</li>
+        <li>We reserve the right to moderate, edit, or remove community posts, comments, or accounts that violate these terms.</li>
+      </ul>
+
+      <h2>4. Intellectual Property</h2>
+      <p>Original StaticStack guides, curation, and site design remain the property of StaticStack / E6WeB unless otherwise noted under open-source licensing. Third-party trademarks, logos, and product names belong to their respective owners.</p>
+
+      <h2>5. Disclaimer &amp; Limitation of Liability</h2>
+      <p>StaticStack is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind. We are not liable for any damages arising from your use of StaticStack or third-party tools listed in the directory.</p>
+
+      <h2>6. Changes &amp; Contact</h2>
+      <p>We may update these Terms of Service from time to time. Questions can be sent via our <a href="/contact">Contact Page</a>.</p>
+    </div>
+  </section>
+  `;
+
+  return renderLayout({
+    title: 'Terms of Service | StaticStack',
+    description: 'StaticStack Terms of Service covering directory listings, OAuth community accounts, acceptable use, and third-party tools.',
+    currentNav: '',
+    rootPath: '/',
+    canonicalUrl: 'https://www.staticstack.app/tos',
+    miniHero: {
+      title: 'Terms of Service',
+      subtitle: 'Guidelines for using the StaticStack directory, My Static Stack, and Community Forum.',
+      breadcrumbs: [
+        { label: 'Home', url: '/' },
+        { label: 'Terms of Service', url: '/tos' }
+      ]
+    },
+    content: tosContent
+  });
+}
+
 module.exports = {
   getHomeHtml,
+  getNewToolsHtml,
+  getPrivacyHtml,
+  getTosHtml,
   getArchiveHtml,
   getSearchHtml,
   getSubmitHtml,

@@ -3,7 +3,58 @@
  * Stores metadata, categorization, and related tool links for all blog posts.
  */
 
+const BLOG_CATEGORIES = [
+  { slug: 'guides', label: 'Static Guides' },
+  { slug: 'comparisons', label: 'Comparisons & Lists' },
+  { slug: 'cms-alternatives', label: 'CMS Alternatives' },
+  { slug: 'integrations', label: 'Integrations & Tools' },
+  { slug: 'updates', label: 'Updates & Community' }
+];
+
 const BLOG_POSTS = [
+  {
+    slug: 'from-simple-idea-to-200-static-html-tools',
+    title: 'From a Simple Idea to Over 200 Static HTML Tools',
+    description: 'StaticStack started as a simple concept and has grown to over 200 static HTML tools helping builders create better websites with less CMS dependency.',
+    excerpt: 'StaticStack started as a simple concept and has grown to over 200 static HTML tools helping builders create better websites with less CMS dependency.',
+    category: 'Updates & Community',
+    categorySlug: 'tutorials',
+    blogCategory: 'Updates & Community',
+    blogCategorySlug: 'updates',
+    date: '2026-11-20',
+    dateFormatted: 'November 20, 2026',
+    readTime: '4 min read',
+    author: 'StaticStack',
+    authorRole: 'Static Web Architecture',
+    coverAlt: 'StaticStack collection of static HTML website development tools and resources.',
+    tags: [
+      'StaticStack',
+      'static-html-tools',
+      'static-website-development',
+      'html-website-builders',
+      'static-website-resources',
+      'cms-alternatives',
+      'html-tools',
+      'website-development-tools',
+      'lightweight-websites',
+      'static-site-development'
+    ],
+    featuredToolSlugs: [
+      'web3forms',
+      'giscus',
+      'plausible',
+      'pagefind',
+      'decap-cms',
+      'stripe-payment-links'
+    ],
+    toc: [
+      { id: 'it-started-with-an-idea', title: 'It Started With an Idea' },
+      { id: 'over-200-static-html-tools-and-counting', title: 'Over 200 Static HTML Tools and Counting' },
+      { id: 'less-cms-more-control', title: 'Less CMS, More Control' },
+      { id: 'its-about-the-community-too', title: "It's About the Community, Too" },
+      { id: 'this-is-just-the-beginning', title: 'This Is Just the Beginning' }
+    ]
+  },
   {
     slug: 'a-blueprint-for-beginners-on-static-html-websites',
     series: { name: 'Static HTML Starter Series', part: 1, total: 7 },
@@ -12,6 +63,8 @@ const BLOG_POSTS = [
     excerpt: 'New to static HTML? Follow this 4-piece beginner blueprint to pick templates, free edge hosting, and contact forms—and save your stack with your GitHub account.',
     category: 'Tutorials & Guides',
     categorySlug: 'tutorials',
+    blogCategory: 'Static Guides',
+    blogCategorySlug: 'guides',
     date: '2026-11-12',
     dateFormatted: 'November 12, 2026',
     readTime: '6 min read',
@@ -48,6 +101,8 @@ const BLOG_POSTS = [
     excerpt: 'WordPress powered the early web, but plugin bloat, constant security vulnerabilities, and slow database queries are driving creators to modern static HTML. Here is why the static migration is accelerating in 2026.',
     category: 'Tutorials & Guides',
     categorySlug: 'tutorials',
+    blogCategory: 'CMS Alternatives',
+    blogCategorySlug: 'cms-alternatives',
     date: '2026-03-19',
     dateFormatted: 'March 19, 2026',
     readTime: '10 min read',
@@ -90,6 +145,8 @@ const BLOG_POSTS = [
     excerpt: 'From static site generators and zero-cost edge hosting to serverless forms, client-side search, and drop-in comments—explore the 25 best free tools for static web development.',
     category: 'Development Tools',
     categorySlug: 'development-tools',
+    blogCategory: 'Comparisons & Lists',
+    blogCategorySlug: 'comparisons',
     date: '2026-03-18',
     dateFormatted: 'March 18, 2026',
     readTime: '11 min read',
@@ -135,6 +192,8 @@ const BLOG_POSTS = [
     excerpt: 'Tired of WordPress plugin updates, database crashes, and slow load times? Here is the step-by-step blueprint to build, host, and manage a fast, secure website without WordPress.',
     category: 'Tutorials',
     categorySlug: 'tutorials',
+    blogCategory: 'CMS Alternatives',
+    blogCategorySlug: 'cms-alternatives',
     date: '2026-03-17',
     dateFormatted: 'March 17, 2026',
     readTime: '9 min read',
@@ -175,6 +234,8 @@ const BLOG_POSTS = [
     excerpt: 'Compare the top free hosting platforms for static HTML sites. We analyze bandwidth allowances, build times, custom domains, edge performance, and deploy previews.',
     category: 'Hosting & Deployment',
     categorySlug: 'hosting-deployment',
+    blogCategory: 'Comparisons & Lists',
+    blogCategorySlug: 'comparisons',
     date: '2026-03-16',
     dateFormatted: 'March 16, 2026',
     readTime: '8 min read',
@@ -216,6 +277,8 @@ const BLOG_POSTS = [
     excerpt: 'Static websites can easily handle contact forms, file uploads, and spam protection. Learn how modern serverless form backends make contact forms simple, fast, and completely secure.',
     category: 'Contact Forms',
     categorySlug: 'contact-forms',
+    blogCategory: 'Integrations & Tools',
+    blogCategorySlug: 'integrations',
     date: '2026-03-15',
     dateFormatted: 'March 15, 2026',
     readTime: '8 min read',
@@ -256,6 +319,8 @@ const BLOG_POSTS = [
     excerpt: 'Enhance your static HTML websites without heavy frameworks like React or Vue. Discover the best zero-dependency, open-source Vanilla JavaScript libraries.',
     category: 'Interactive Scripts',
     categorySlug: 'interactive-scripts',
+    blogCategory: 'Comparisons & Lists',
+    blogCategorySlug: 'comparisons',
     date: '2026-03-14',
     dateFormatted: 'March 14, 2026',
     readTime: '7 min read',
@@ -297,6 +362,8 @@ const BLOG_POSTS = [
     excerpt: "Static blogs don't need a database to host lively reader discussions. Learn how to embed lightweight, privacy-friendly comments with zero server maintenance.",
     category: 'Comments & Community',
     categorySlug: 'comments-community',
+    blogCategory: 'Integrations & Tools',
+    blogCategorySlug: 'integrations',
     date: '2026-03-13',
     dateFormatted: 'March 13, 2026',
     readTime: '7 min read',
@@ -334,6 +401,8 @@ const BLOG_POSTS = [
     excerpt: 'Learn how to add lightning-fast, zero-server search to static HTML websites. We cover Pagefind, Algolia, and custom client-side indexing with real code examples.',
     category: 'Search',
     categorySlug: 'search',
+    blogCategory: 'Integrations & Tools',
+    blogCategorySlug: 'integrations',
     date: '2026-03-12',
     dateFormatted: 'March 12, 2026',
     readTime: '8 min read',
@@ -371,6 +440,8 @@ const BLOG_POSTS = [
     excerpt: "Think static sites can't handle user logins, forms, payments, or dynamic storage? Discover the complete blueprint to build modern web apps without a backend server.",
     category: 'Tutorials',
     categorySlug: 'tutorials',
+    blogCategory: 'Static Guides',
+    blogCategorySlug: 'guides',
     date: '2026-03-10',
     dateFormatted: 'March 10, 2026',
     readTime: '10 min read',
@@ -414,6 +485,7 @@ function getBlogPostBySlug(slug) {
 }
 
 module.exports = {
+  BLOG_CATEGORIES,
   BLOG_POSTS,
   getAllBlogPosts,
   getBlogPostBySlug

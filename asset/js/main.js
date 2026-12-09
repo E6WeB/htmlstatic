@@ -3,7 +3,6 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
   initSearch();
   initCodeCopy();
   initMobileMenu();
@@ -11,49 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initArchiveViewSwitcher();
   initCopyrightYear();
 });
-
-/* ==========================================================================
-   Theme Management (Light / Dark)
-   ========================================================================== */
-function initTheme() {
-  const themeButtons = document.querySelectorAll('.theme-toggle-btn');
-  if (!themeButtons.length) return;
-
-  const sunSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-  const moonSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
-  const getSavedTheme = () => localStorage.getItem('swt-theme');
-  const getSystemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
-  const applyTheme = (theme) => {
-    document.documentElement.setAttribute('data-theme', theme);
-    themeButtons.forEach(btn => {
-      const iconEl = btn.querySelector('.theme-icon');
-      if (iconEl) {
-        iconEl.innerHTML = theme === 'dark' ? sunSvg : moonSvg;
-      } else {
-        btn.innerHTML = theme === 'dark' ? sunSvg : moonSvg;
-      }
-      const labelEl = btn.querySelector('.theme-label');
-      if (labelEl) {
-        labelEl.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
-      }
-      btn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
-    });
-  };
-
-  const initialTheme = getSavedTheme() || getSystemTheme();
-  applyTheme(initialTheme);
-
-  themeButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('swt-theme', nextTheme);
-      applyTheme(nextTheme);
-    });
-  });
-}
 
 /* ==========================================================================
    Instant Search Modal
@@ -97,7 +53,7 @@ function initSearch() {
   const closeModal = () => {
     modal.classList.remove('active');
     input.value = '';
-    resultsContainer.innerHTML = '';
+    resultsContainer.replaceChildren();
   };
 
   openBtns.forEach(btn => btn.addEventListener('click', openModal));
@@ -121,7 +77,7 @@ function initSearch() {
   input.addEventListener('input', () => {
     const query = input.value.trim().toLowerCase();
     if (!query) {
-      resultsContainer.innerHTML = '';
+      resultsContainer.replaceChildren();
       return;
     }
 
