@@ -1,5 +1,7 @@
 // src/lib/contact-api.js - Spam-protected /api/contact handler for StaticStack
 const MAX_BODY_BYTES = 32 * 1024;
+const MIN_FORM_TIME_MS = 2000;
+const MAX_FORM_TIME_MS = 24 * 60 * 60 * 1000;
 const COOLDOWN_MS = 60 * 1000;
 const HOURLY_WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_HOUR = 5;
@@ -79,23 +81,54 @@ const BLOCKED_PHRASES = [
   'order yours now'
 ];
 
+const HTML_REGEX = /<\/?[a-z!\/][^>]*>/i;
+
 const URL_REGEX =
-  /(?:https?:\/\/|ftps?:\/\/|www\.)[^\s]+|(?:\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|org|net|io|co|ai|biz|info|xyz|me|ru|cn|top|online|site|shop|tech|club|store|app)\b(?:[/?#][^\s]*)?|\[url[=\]]|\[link[=\]]|\b(?:t\.me|wa\.me|bit\.ly|tinyurl\.com)\b/i;
+  /(?:https?:\/\/|ftps?:\/\/|mailto:|www\.)[^\s]+|(?:\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|org|net|io|co|ai|biz|info|xyz|me|ru|cn|top|online|site|shop|tech|club|store|app)\b(?:[/?#][^\s]*)?|\[url[=\]]|\[link[=\]]|\b(?:t\.me|wa\.me|bit\.ly|tinyurl\.com|t\.co|rb\.gy|is\.gd)\b/i;
 
 const COMMERCIAL_REGEX =
   /(?:[$€£¥]\s*\d+|\b\d+\s*(?:usd|eur|gbp|dollars?|bucks)\b|\b(?:pricing|price|packages?|rates?|quote)\s*[:=]?\s*[$€£]?\d+|\b50\s*%|\b\d{1,3}\s*%\s*(?:off|discount|save|savings)\b)/i;
+
+const REPEATED_CHAR_REGEX = /(.)\1{9,}/;
+
+function isAllowedOrigin(req) {
+  const origin = req.headers.origin || req.headers.referer || '';
+  if (!origin) return true;
+  try {
+    const host = new URL(origin).hostname.toLowerCase();
+    return (
+      host === 'staticstack.app' ||
+      host === 'www.staticstack.app' ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host.endsWith('.wasmer.app')
+    );
+  } catch {
+    return false;
+  }
+}
+
+function hasHeaderInjection(...values) {
+  return values.some(v => /[\r\n]/.test(String(v || '')));
+}
 
 function isSpamSubmission({ name, name_2, email, message }) {
   const domain = (email.split('@')[1] || '').toLowerCase();
   if (DISPOSABLE_DOMAINS.has(domain)) {
     return 'Please use a non-disposable email address.';
   }
+  if (/(?:https?:|www\.|@)/i.test(name) || /(?:https?:|www\.|@)/i.test(name_2)) {
+    return 'Names cannot contain URLs or email addresses.';
+  }
   const combined = `${name} ${name_2} ${message}`.toLowerCase();
   if (BLOCKED_PHRASES.some(phrase => combined.includes(phrase))) {
     return 'Your message was flagged by our spam filter.';
   }
-  if (URL_REGEX.test(message) || COMMERCIAL_REGEX.test(message)) {
-    return 'Links and promotional offers are not allowed in the contact form.';
+  if (/[$%]/.test(combined) || HTML_REGEX.test(message) || URL_REGEX.test(message) || COMMERCIAL_REGEX.test(message)) {
+    return 'HTML, links, currency symbols ($), percentage signs (%), and promotional offers are not allowed in the contact form.';
+  }
+  if (REPEATED_CHAR_REGEX.test(message) || (message.length > 40 && !/\s/.test(message))) {
+    return 'Please enter a valid, readable message.';
   }
   return null;
 }
@@ -182,39 +215,117 @@ function checkRateLimit(ip) {
 }
 
 function buildEmailContent(data) {
-  const fullName = [data.name, data.name_2].filter(Boolean).join(' ').trim();
-  const subject = `[StaticStack] ${data.choice} — ${fullName}`;
-  const textBody = [
-    `New Contact Form Submission`,
-    `---------------------------`,
-    `Name: ${fullName}`,
-    `Email: ${data.email}`,
-    data.phone ? `Phone: ${data.phone}` : null,
-    `Subject: ${data.choice}`,
-    ``,
-    `Message:`,
-    data.message
-  ].filter(v => v !== null).join('\n');
+  const fullName = [data.name, data.name_2].filter(Boolean).join(' ').replace(/[\r\n]+/g, ' ').trim();
+  const safeChoice = String(data.choice || '').replace(/[\r\n]+/g, ' ').trim();
+  const subject = `[StaticStack] ${safeChoice} — ${fullName}`;
+  const now = new Date();
+  const submittedAt = now.toISOString();
+  const submittedReadable = now.toLocaleString('en-US', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'America/Chicago'
+  });
+  const telHref = String(data.phone || '').replace(/[^\d+]/g, '');
 
-  const htmlBody = `
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <tr>
-    <td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;max-width:100%;">
-        <tr>
-          <td>
-            <h2 style="margin:0 0 16px;font-size:20px;color:#0f172a;">New StaticStack Contact Message</h2>
-            <p style="margin:0 0 8px;font-size:14px;color:#334155;"><strong>Name:</strong> ${escapeHtml(fullName)}</p>
-            <p style="margin:0 0 8px;font-size:14px;color:#334155;"><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-            ${data.phone ? `<p style="margin:0 0 8px;font-size:14px;color:#334155;"><strong>Phone:</strong> ${escapeHtml(data.phone)}</p>` : ''}
-            <p style="margin:0 0 16px;font-size:14px;color:#334155;"><strong>Subject:</strong> ${escapeHtml(data.choice)}</p>
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;font-size:14px;line-height:1.6;color:#1e293b;white-space:pre-wrap;">${escapeHtml(data.message)}</div>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>`.trim();
+  const textBody = [
+    'New Contact Form Submission — StaticStack',
+    '-------------------------------------------------------',
+    `Name:      ${fullName}`,
+    `Email:     ${data.email}`,
+    `Phone:     ${data.phone}`,
+    `Subject:   ${safeChoice}`,
+    `Submitted: ${submittedReadable} CT (${submittedAt})`,
+    '',
+    'Message:',
+    data.message,
+    '',
+    '-------------------------------------------------------',
+    'https://www.staticstack.app'
+  ].join('\n');
+
+  const htmlBody = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
+  <div style="display:none;font-size:1px;color:#f1f5f9;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">
+    New message from ${escapeHtml(fullName)} — ${escapeHtml(safeChoice)}
+  </div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#f1f5f9;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+          <tr>
+            <td align="center" style="padding:26px 28px 22px;background-color:#0f172a;color:#f8fafc;text-align:center;">
+              <div style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#1e293b;border:1px solid #334155;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;margin-bottom:10px;">
+                StaticStack
+              </div>
+              <div style="font-size:22px;font-weight:800;line-height:1.25;color:#ffffff;letter-spacing:-0.01em;">
+                New Contact Message
+              </div>
+              <div style="font-size:12px;color:#94a3b8;margin-top:4px;">
+                Static Website Toolkit &amp; Community
+              </div>
+              <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#e2e8f0;margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;">
+                <span style="color:#94a3b8;font-weight:400;">Subject:</span> ${escapeHtml(safeChoice)}
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 28px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+                <tr>
+                  <td style="padding:10px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;width:96px;vertical-align:top;">From</td>
+                  <td style="padding:10px 16px 10px 0;font-size:14px;font-weight:600;color:#0f172a;">${escapeHtml(fullName)}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;border-top:1px solid #e2e8f0;vertical-align:top;">Email</td>
+                  <td style="padding:10px 16px 10px 0;font-size:14px;border-top:1px solid #e2e8f0;overflow-wrap:break-word;word-break:break-word;">
+                    <a href="mailto:${escapeHtml(data.email)}" style="color:#0284c7;text-decoration:underline;">${escapeHtml(data.email)}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;border-top:1px solid #e2e8f0;vertical-align:top;">Phone</td>
+                  <td style="padding:10px 16px 10px 0;font-size:14px;color:#0f172a;border-top:1px solid #e2e8f0;">
+                    <a href="tel:${escapeHtml(telHref)}" style="color:#0284c7;text-decoration:underline;">${escapeHtml(data.phone)}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;border-top:1px solid #e2e8f0;vertical-align:top;">Received</td>
+                  <td style="padding:10px 16px 10px 0;font-size:13px;color:#475569;border-top:1px solid #e2e8f0;">${escapeHtml(submittedReadable)} CT</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 28px 24px;">
+              <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#64748b;margin-bottom:8px;">
+                Message
+              </div>
+              <div style="padding:16px 18px;background-color:#ffffff;border-left:4px solid #0284c7;border-top:1px solid #e2e8f0;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;border-radius:0 8px 8px 0;font-size:15px;line-height:1.65;color:#1e293b;white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word;">${escapeHtml(data.message)}</div>
+            </td>
+          </tr>
+          <tr>
+            <td align="right" style="padding:0 28px 26px;text-align:right;">
+              <a href="mailto:${escapeHtml(data.email)}?subject=${encodeURIComponent(`Re: ${safeChoice} — StaticStack`)}" style="display:inline-block;padding:11px 20px;background-color:#0284c7;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">
+                Reply to ${escapeHtml(data.name)} &rarr;
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:16px 28px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
+              Sent via <a href="https://www.staticstack.app/contact" style="color:#0284c7;text-decoration:none;font-weight:600;">staticstack.app/contact</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 
   return { fullName, subject, textBody, htmlBody };
 }
@@ -274,6 +385,9 @@ async function handleContact(req, res) {
   if (req.method !== 'POST') {
     return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
   }
+  if (!isAllowedOrigin(req)) {
+    return sendJson(res, 403, { ok: false, error: 'Forbidden origin' });
+  }
 
   let body;
   try {
@@ -282,10 +396,11 @@ async function handleContact(req, res) {
     return sendJson(res, 400, { ok: false, error: err.message });
   }
 
-  // Silent honeypot & time-trap (< 2s)
+  // Silent honeypot & time-trap (< 2s or > 24h)
   const botcheck = String(body.botcheck || '').trim();
   const loadedAt = Number(body.form_loaded_at || 0);
-  if (botcheck || (loadedAt > 0 && Date.now() - loadedAt < 2000)) {
+  const elapsed = loadedAt > 0 ? Date.now() - loadedAt : MIN_FORM_TIME_MS;
+  if (botcheck || elapsed < MIN_FORM_TIME_MS || elapsed > MAX_FORM_TIME_MS) {
     return sendJson(res, 200, { ok: true });
   }
 
@@ -296,11 +411,18 @@ async function handleContact(req, res) {
   const choice = String(body.choice || '').trim();
   const message = String(body.message || '').trim();
 
+  if (hasHeaderInjection(name, name_2, email, phone, choice)) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid characters in submission.' });
+  }
+
   if (!name || name.length > 80) {
     return sendJson(res, 400, { ok: false, error: 'Please enter your first name.' });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
     return sendJson(res, 400, { ok: false, error: 'Please enter a valid email address.' });
+  }
+  if (!/^[0-9+\-\s().]{7,20}$/.test(phone) || phone.replace(/\D/g, '').length < 7) {
+    return sendJson(res, 400, { ok: false, error: 'Please enter a valid phone number (at least 7 digits).' });
   }
   if (!choice || choice.length > 100) {
     return sendJson(res, 400, { ok: false, error: 'Please select a subject.' });

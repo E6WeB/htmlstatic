@@ -2032,6 +2032,21 @@ const contactContent = `
             border: 0 !important;
             white-space: nowrap !important;
           }
+          .contact-submit-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+          }
+          .contact-submit-row .cf-turnstile {
+            flex: 0 0 auto;
+          }
+          .contact-submit-row #contact-submit-btn {
+            flex: 1 1 180px;
+            min-height: 48px;
+            justify-content: center;
+          }
         </style>
 
         <div id="contact-status" class="contact-status-banner" role="status" aria-live="polite" tabindex="-1"></div>
@@ -2066,8 +2081,10 @@ const contactContent = `
             </div>
 
             <div class="contact-field">
-              <label for="contact-phone">Phone (Optional)</label>
-              <input type="tel" id="contact-phone" name="phone" autocomplete="tel" enterkeyhint="next">
+              <label for="contact-phone">Phone Number <span aria-hidden="true">*</span></label>
+              <span id="contact-phone-hint" class="field-hint">Format: +1 (555) 000-0000</span>
+              <input type="tel" id="contact-phone" name="phone" required autocomplete="tel" minlength="7" maxlength="20" pattern="[0-9+\-\s().]{7,20}" enterkeyhint="next" aria-describedby="contact-phone-hint" data-error="contact-phone-error">
+              <div id="contact-phone-error" class="error-msg">Please enter a valid phone number (at least 7 digits).</div>
             </div>
           </div>
 
@@ -2091,12 +2108,14 @@ const contactContent = `
             <div id="contact-message-error" class="error-msg">Please enter a message of at least 10 characters.</div>
           </div>
 
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGoKjBvzlxjf3kSt" data-theme="auto" style="margin-bottom: 1.25rem;"></div>
+          <div class="contact-submit-row">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGoKjBvzlxjf3kSt" data-theme="auto"></div>
 
-          <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width:100%; justify-content:center;">
-            <span>Send Message</span>
-            ${ICONS.arrowRight}
-          </button>
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary">
+              <span>Send Message</span>
+              ${ICONS.arrowRight}
+            </button>
+          </div>
         </form>
 
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
