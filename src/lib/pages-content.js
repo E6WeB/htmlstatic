@@ -2291,10 +2291,9 @@ const contactContent = `
                 var data = await res.json().catch(function() { return {}; });
 
                 if (res.ok && data.ok !== false) {
-                  showStatus('success', 'Thanks for reaching out, ' + (payload.name || 'friend') + '! Your message has been sent and we will reply soon.');
-                  form.reset();
-                  if (window.turnstile && window.turnstile.reset) window.turnstile.reset();
-                  if (statusEl) statusEl.focus();
+                  try { sessionStorage.setItem('staticstack_contact_name', payload.name); } catch (err) {}
+                  window.location.href = '/thank-you/?name=' + encodeURIComponent(payload.name);
+                  return;
                 } else {
                   showStatus('error', data.error || 'Unable to send your message right now. Please try again or reach out via Facebook or GitHub.');
                   if (window.turnstile && window.turnstile.reset) window.turnstile.reset();

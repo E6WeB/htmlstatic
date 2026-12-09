@@ -1,0 +1,200 @@
+---
+import { createRequire } from 'node:module';
+import path from 'node:path';
+const require = createRequire(path.join(process.cwd(), 'package.json'));
+const { ICONS } = require('./src/data/icons.js');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Thank You - Message Sent | StaticStack</title>
+  <meta name="description" content="Thank you for contacting StaticStack." />
+  <link rel="icon" type="image/svg+xml" href="/asset/img/favicon.svg" />
+  <link rel="stylesheet" href="/asset/css/style.css" />
+  <script is:inline>
+    (function() {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style is:inline>
+    body.thankyou-headless {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      background: var(--bg-body);
+      color: var(--text-main);
+    }
+    .thankyou-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .thankyou-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .thankyou-logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .thankyou-tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 440px;
+      margin: 0 auto 1.75rem;
+    }
+    .thankyou-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 0 auto 1.75rem;
+      max-width: 100%;
+    }
+    .thankyou-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-full);
+      background: rgba(24, 128, 56, 0.12);
+      color: #188038;
+      border: 1px solid rgba(24, 128, 56, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .thankyou-title {
+      font-size: clamp(1.5rem, 3.5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 0.75rem;
+      color: var(--text-main);
+    }
+    .thankyou-sub {
+      font-size: 0.975rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0 0 1.75rem;
+    }
+    .thankyou-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .thankyou-links .btn {
+      flex: 1 1 180px;
+      justify-content: center;
+    }
+    .thankyou-home-line {
+      margin: 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .thankyou-home-line a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .thankyou-home-line a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="thankyou-headless">
+  <main class="thankyou-card">
+    <a href="/" class="thankyou-logo" aria-label="StaticStack Home">
+      <span class="thankyou-logo-icon" aria-hidden="true" set:html={ICONS.logo}></span>
+      <span>StaticStack</span>
+    </a>
+    <p class="thankyou-tagline">
+      A community-curated collection of tools, services, and resources for building modern static websites with zero backend servers.
+    </p>
+
+    <div class="thankyou-divider" aria-hidden="true"></div>
+
+    <div class="thankyou-badge">
+      <span aria-hidden="true" set:html={ICONS.check}></span>
+      <span>Message Received</span>
+    </div>
+
+    <h1 class="thankyou-title">
+      Thanks for Reaching Out, <span id="thankyou-name">Friend</span>.
+    </h1>
+
+    <p class="thankyou-sub">
+      Your message has been delivered to our inbox. We&apos;ll review it and get back to you soon.
+    </p>
+
+    <div class="thankyou-links">
+      <a href="/archive" class="btn btn-primary">
+        <span aria-hidden="true" set:html={ICONS.archive}></span>
+        <span>Browse the Archive</span>
+      </a>
+      <a href="/community" class="btn btn-secondary">
+        <span aria-hidden="true" set:html={ICONS.comments}></span>
+        <span>Visit Community Forum</span>
+      </a>
+    </div>
+
+    <p class="thankyou-home-line">
+      <a href="/">&larr; Return to StaticStack Home</a>
+    </p>
+  </main>
+
+  <script is:inline>
+    (function() {
+      var el = document.getElementById('thankyou-name');
+      if (!el) return;
+      var name = '';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        name = (params.get('name') || '').trim();
+        if (name) {
+          sessionStorage.setItem('staticstack_contact_name', name);
+        } else {
+          name = (sessionStorage.getItem('staticstack_contact_name') || '').trim();
+        }
+      } catch (e) {}
+      el.textContent = name ? name.slice(0, 40) : 'Friend';
+    })();
+  </script>
+</body>
+</html>
+

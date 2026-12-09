@@ -240,7 +240,10 @@ function buildEmailContent(data) {
     data.message,
     '',
     '-------------------------------------------------------',
-    'https://www.staticstack.app'
+    `© ${now.getFullYear()} StaticStack`,
+    'Contact: https://www.staticstack.app/contact',
+    'Community: https://www.staticstack.app/community',
+    'Archive: https://www.staticstack.app/archive'
   ].join('\n');
 
   const htmlBody = `<!DOCTYPE html>
@@ -316,8 +319,17 @@ function buildEmailContent(data) {
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:16px 28px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
-              Sent via <a href="https://www.staticstack.app/contact" style="color:#0284c7;text-decoration:none;font-weight:600;">staticstack.app/contact</a>
+            <td align="center" style="padding:18px 28px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.6;color:#64748b;text-align:center;">
+              <div style="margin-bottom:6px;">
+                <a href="https://www.staticstack.app/community" style="color:#0284c7;text-decoration:none;font-weight:600;">Community</a>
+                &nbsp;&middot;&nbsp;
+                <a href="https://www.staticstack.app/archive" style="color:#0284c7;text-decoration:none;font-weight:600;">Archive</a>
+                &nbsp;&middot;&nbsp;
+                <a href="https://www.staticstack.app/contact" style="color:#0284c7;text-decoration:none;font-weight:600;">Contact</a>
+              </div>
+              <div>
+                &copy; ${now.getFullYear()} <a href="https://www.staticstack.app" style="color:#475569;text-decoration:none;font-weight:600;">StaticStack</a>. All rights reserved.
+              </div>
             </td>
           </tr>
         </table>
