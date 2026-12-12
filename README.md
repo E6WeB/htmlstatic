@@ -1581,6 +1581,12 @@ Visual website builders, desktop editors, and static-first frameworks for buildi
     <td><a href="https://nicepage.com/" target="_blank" rel="noopener noreferrer">nicepage.com</a></td>
   </tr>
   <tr>
+    <td><a href="tools/site-builder/orkas.md">Orkas</a></td>
+    <td>Open-source desktop workspace that builds and edits small HTML tools with a coding agent</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://orkas.ai/" target="_blank" rel="noopener noreferrer">orkas.ai</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/site-builder/phantom-studio.md">Phantom Studio</a></td>
     <td>Visual website builder with static export and low maintenance for WordPress creators</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
