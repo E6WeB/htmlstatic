@@ -1,5 +1,5 @@
 {
-  "totalPages": 240,
+  "totalPages": 267,
   "missingTitle": [],
   "duplicateTitles": {},
   "shortTitles": [],
@@ -106,13 +106,23 @@
     }
   ],
   "missingDesc": [],
-  "shortDesc": [],
+  "shortDesc": [
+    {
+      "page": "thank-you.html",
+      "desc": "Thank you for contacting StaticStack.",
+      "len": 37
+    }
+  ],
   "longDesc": [],
-  "missingCanonical": [],
+  "missingCanonical": [
+    "thank-you.html"
+  ],
   "missingH1": [],
   "multipleH1": [],
   "missingViewport": [],
-  "missingOgImage": [],
+  "missingOgImage": [
+    "thank-you.html"
+  ],
   "imagesWithoutAlt": [],
   "jsonLdErrors": [],
   "sitemapIssues": [],
