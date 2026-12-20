@@ -4748,6 +4748,70 @@ const BASE_CSS = `
   .tool-faq-answer p {
     margin: 0.75rem 0 0;
   }
+
+  /* Legal Pages (Privacy & Terms) Card Layout */
+  .legal-page-section {
+    padding: 1rem 0 4rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .legal-updated {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: right;
+    margin: 1.25rem 0 0;
+  }
+  .legal-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+  .legal-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    box-shadow: var(--shadow-card);
+  }
+  .legal-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .legal-card-header h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+  .legal-card-num {
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: var(--radius-md);
+    background: var(--accent-light, rgba(37, 99, 235, 0.1));
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .legal-card p:last-child,
+  .legal-card ul:last-child,
+  .legal-card ol:last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 640px) {
+    .legal-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .legal-card {
+      padding: 1.25rem;
+    }
+  }
 `;
 
 function getMinifiedBaseCss() {

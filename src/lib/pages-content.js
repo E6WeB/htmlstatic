@@ -2574,45 +2574,56 @@ function getNewToolsHtml(ctx) {
 }
 
 function getPrivacyHtml(ctx) {
-  const { renderLayout } = ctx;
+  const { renderLayout, ICONS } = ctx;
 
   const privacyContent = `
-  <section style="padding: 1rem 0 4rem; max-width: 820px; margin: 0 auto;">
-    <div class="markdown-body" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.75rem); box-shadow: var(--shadow-card);">
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Last Updated: <strong>11.20.26</strong></p>
+  <section class="legal-page-section">
+    <div class="legal-cards-grid">
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">1</span><h2>Overview</h2></div>
+        <p>StaticStack (<strong>staticstack.app</strong>) is a curated directory and community resource for static HTML and Jamstack web development. We respect your privacy and collect only the minimum information required to operate community features.</p>
+      </article>
 
-      <h2>1. Overview</h2>
-      <p>StaticStack (<strong>staticstack.app</strong>) is a curated directory and community resource for static HTML and Jamstack web development. We respect your privacy and collect only the minimum information required to operate community features.</p>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">2</span><h2>Information We Collect</h2></div>
+        <ul>
+          <li><strong>OAuth Account Information:</strong> If you choose to sign in with GitHub or Facebook, we receive your public profile identifier, display name, username/handle (if provided), and profile avatar URL. We do not receive or store your third-party password.</li>
+          <li><strong>Community &amp; Saved Stack Data:</strong> When signed in, we store your saved tools in <em>My Static Stack</em>, forum topics, replies, tool comments, and votes.</li>
+          <li><strong>Session Cookies:</strong> We use a strictly necessary signed session cookie (<code>staticstack_forum_session</code>) to keep you logged in across pages.</li>
+          <li><strong>Aggregate Metrics:</strong> We record aggregate page view counts and thumbs-up likes without selling or sharing personal browsing profiles.</li>
+        </ul>
+      </article>
 
-      <h2>2. Information We Collect</h2>
-      <ul>
-        <li><strong>OAuth Account Information:</strong> If you choose to sign in with GitHub or Facebook, we receive your public profile identifier, display name, username/handle (if provided), and profile avatar URL. We do not receive or store your third-party password.</li>
-        <li><strong>Community &amp; Saved Stack Data:</strong> When signed in, we store your saved tools in <em>My Static Stack</em>, forum topics, replies, tool comments, and votes.</li>
-        <li><strong>Session Cookies:</strong> We use a strictly necessary signed session cookie (<code>staticstack_forum_session</code>) to keep you logged in across pages.</li>
-        <li><strong>Aggregate Metrics:</strong> We record aggregate page view counts and thumbs-up likes without selling or sharing personal browsing profiles.</li>
-      </ul>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">3</span><h2>How We Use Information</h2></div>
+        <ul>
+          <li>To authenticate your session for the Community Forum, Tool Comments, and My Static Stack.</li>
+          <li>To display your chosen name and avatar alongside comments or forum posts you publish.</li>
+          <li>To maintain site security, prevent spam, and improve directory listings.</li>
+        </ul>
+      </article>
 
-      <h2>3. How We Use Information</h2>
-      <ul>
-        <li>To authenticate your session for the Community Forum, Tool Comments, and My Static Stack.</li>
-        <li>To display your chosen name and avatar alongside comments or forum posts you publish.</li>
-        <li>To maintain site security, prevent spam, and improve directory listings.</li>
-      </ul>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">4</span><h2>Third-Party Services</h2></div>
+        <p>StaticStack integrates with third-party authentication providers (such as GitHub and Meta/Facebook Login) when you explicitly click a sign-in button. External tool websites linked from directory listings are governed by their own privacy policies.</p>
+      </article>
 
-      <h2>4. Third-Party Services</h2>
-      <p>StaticStack integrates with third-party authentication providers (such as GitHub and Meta/Facebook Login) when you explicitly click a sign-in button. External tool websites linked from directory listings are governed by their own privacy policies.</p>
+      <article class="legal-card markdown-body" id="data-deletion">
+        <div class="legal-card-header"><span class="legal-card-num">5</span><h2>User Data Deletion Instructions</h2></div>
+        <p>You can remove your data or disconnect StaticStack at any time:</p>
+        <ol>
+          <li><strong>Revoke Facebook App Access:</strong> Open your Facebook <em>Settings &amp; Privacy → Settings → Apps and Websites</em>, find <strong>StaticStack</strong>, and click <strong>Remove</strong>.</li>
+          <li><strong>Revoke GitHub App Access:</strong> Open GitHub <em>Settings → Applications → Authorized OAuth Apps</em> and revoke <strong>StaticStack</strong>.</li>
+          <li><strong>Delete Your StaticStack Account &amp; Data:</strong> Send a deletion request via our <a href="/contact">Contact Page</a> with your account handle or profile name, and we will permanently delete your user record, saved stack, and associated profile data.</li>
+        </ol>
+      </article>
 
-      <h2 id="data-deletion">5. User Data Deletion Instructions</h2>
-      <p>You can remove your data or disconnect StaticStack at any time:</p>
-      <ol>
-        <li><strong>Revoke Facebook App Access:</strong> Open your Facebook <em>Settings &amp; Privacy → Settings → Apps and Websites</em>, find <strong>StaticStack</strong>, and click <strong>Remove</strong>.</li>
-        <li><strong>Revoke GitHub App Access:</strong> Open GitHub <em>Settings → Applications → Authorized OAuth Apps</em> and revoke <strong>StaticStack</strong>.</li>
-        <li><strong>Delete Your StaticStack Account &amp; Data:</strong> Send a deletion request via our <a href="/contact">Contact Page</a> with your account handle or profile name, and we will permanently delete your user record, saved stack, and associated profile data.</li>
-      </ol>
-
-      <h2>6. Contact</h2>
-      <p>If you have questions about this Privacy Policy or data deletion, please reach out through our <a href="/contact">Contact Page</a>.</p>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">6</span><h2>Contact</h2></div>
+        <p>If you have questions about this Privacy Policy or data deletion, please reach out through our <a href="/contact">Contact Page</a>.</p>
+      </article>
     </div>
+    <p class="legal-updated">Last Updated: <strong>11.20.26</strong></p>
   </section>
   `;
 
@@ -2623,47 +2634,63 @@ function getPrivacyHtml(ctx) {
     rootPath: '/',
     canonicalUrl: 'https://www.staticstack.app/privacy',
     miniHero: {
-      title: 'Privacy Policy',
-      subtitle: 'How StaticStack handles OAuth sign-in, session cookies, and user data deletion requests.',
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: 'Privacy Policy', url: '/privacy' }
-      ]
+      ],
+      icon: ICONS.shield,
+      title: 'Privacy Policy',
+      subtext: 'How StaticStack handles OAuth sign-in, session cookies, and user data deletion requests.',
+      actions: `
+        <a href="/tos" class="btn btn-secondary btn-sm">Terms of Service</a>
+        <a href="/contact" class="btn btn-primary btn-sm">Contact Us</a>
+      `
     },
     content: privacyContent
   });
 }
 
 function getTosHtml(ctx) {
-  const { renderLayout } = ctx;
+  const { renderLayout, ICONS } = ctx;
 
   const tosContent = `
-  <section style="padding: 1rem 0 4rem; max-width: 820px; margin: 0 auto;">
-    <div class="markdown-body" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: clamp(1.5rem, 4vw, 2.75rem); box-shadow: var(--shadow-card);">
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Last Updated: <strong>11.20.26</strong></p>
+  <section class="legal-page-section">
+    <div class="legal-cards-grid">
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">1</span><h2>Acceptance of Terms</h2></div>
+        <p>By accessing or using StaticStack (<strong>staticstack.app</strong>), you agree to be bound by these Terms of Service and our <a href="/privacy">Privacy Policy</a>.</p>
+      </article>
 
-      <h2>1. Acceptance of Terms</h2>
-      <p>By accessing or using StaticStack (<strong>staticstack.app</strong>), you agree to be bound by these Terms of Service and our <a href="/privacy">Privacy Policy</a>.</p>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">2</span><h2>Directory &amp; Third-Party Tools</h2></div>
+        <p>StaticStack is a curated directory of static HTML tools, templates, APIs, and resources. External tools and services linked on StaticStack are operated by independent third parties and are subject to their own terms, pricing, and availability.</p>
+      </article>
 
-      <h2>2. Directory &amp; Third-Party Tools</h2>
-      <p>StaticStack is a curated directory of static HTML tools, templates, APIs, and resources. External tools and services linked on StaticStack are operated by independent third parties and are subject to their own terms, pricing, and availability.</p>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">3</span><h2>User Accounts &amp; Community Conduct</h2></div>
+        <ul>
+          <li>You may sign in using supported OAuth providers (such as GitHub or Facebook) to save tools to <em>My Static Stack</em>, comment on tool pages, and participate in the Community Forum.</li>
+          <li>You are responsible for content you post. Do not submit spam, abusive content, malicious links, or unauthorized commercial solicitations.</li>
+          <li>We reserve the right to moderate, edit, or remove community posts, comments, or accounts that violate these terms.</li>
+        </ul>
+      </article>
 
-      <h2>3. User Accounts &amp; Community Conduct</h2>
-      <ul>
-        <li>You may sign in using supported OAuth providers (such as GitHub or Facebook) to save tools to <em>My Static Stack</em>, comment on tool pages, and participate in the Community Forum.</li>
-        <li>You are responsible for content you post. Do not submit spam, abusive content, malicious links, or unauthorized commercial solicitations.</li>
-        <li>We reserve the right to moderate, edit, or remove community posts, comments, or accounts that violate these terms.</li>
-      </ul>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">4</span><h2>Intellectual Property</h2></div>
+        <p>Original StaticStack guides, curation, and site design remain the property of StaticStack / E6WeB unless otherwise noted under open-source licensing. Third-party trademarks, logos, and product names belong to their respective owners.</p>
+      </article>
 
-      <h2>4. Intellectual Property</h2>
-      <p>Original StaticStack guides, curation, and site design remain the property of StaticStack / E6WeB unless otherwise noted under open-source licensing. Third-party trademarks, logos, and product names belong to their respective owners.</p>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">5</span><h2>Disclaimer &amp; Limitation of Liability</h2></div>
+        <p>StaticStack is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind. We are not liable for any damages arising from your use of StaticStack or third-party tools listed in the directory.</p>
+      </article>
 
-      <h2>5. Disclaimer &amp; Limitation of Liability</h2>
-      <p>StaticStack is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind. We are not liable for any damages arising from your use of StaticStack or third-party tools listed in the directory.</p>
-
-      <h2>6. Changes &amp; Contact</h2>
-      <p>We may update these Terms of Service from time to time. Questions can be sent via our <a href="/contact">Contact Page</a>.</p>
+      <article class="legal-card markdown-body">
+        <div class="legal-card-header"><span class="legal-card-num">6</span><h2>Changes &amp; Contact</h2></div>
+        <p>We may update these Terms of Service from time to time. Questions can be sent via our <a href="/contact">Contact Page</a>.</p>
+      </article>
     </div>
+    <p class="legal-updated">Last Updated: <strong>11.20.26</strong></p>
   </section>
   `;
 
@@ -2674,12 +2701,17 @@ function getTosHtml(ctx) {
     rootPath: '/',
     canonicalUrl: 'https://www.staticstack.app/tos',
     miniHero: {
-      title: 'Terms of Service',
-      subtitle: 'Guidelines for using the StaticStack directory, My Static Stack, and Community Forum.',
       breadcrumbs: [
         { label: 'Home', url: '/' },
         { label: 'Terms of Service', url: '/tos' }
-      ]
+      ],
+      icon: ICONS.bookOpen || ICONS.info,
+      title: 'Terms of Service',
+      subtext: 'Guidelines for using the StaticStack directory, My Static Stack, and Community Forum.',
+      actions: `
+        <a href="/privacy" class="btn btn-secondary btn-sm">Privacy Policy</a>
+        <a href="/contact" class="btn btn-primary btn-sm">Contact Us</a>
+      `
     },
     content: tosContent
   });
