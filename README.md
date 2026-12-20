@@ -21,30 +21,33 @@ Know a useful tool or site? **<a href="https://github.com/E6WeB/htmlstatic/issue
 4. [Authentication & User Management](#authentication--user-management)
 5. [Booking & Scheduling](#booking--scheduling)
 6. [Browser Extensions](#browser-extensions)
-7. [Comments & Community](#comments--community)
-8. [Contact Forms](#contact-forms)
-9. [Content Management](#content-management)
-10. [CSS & UI Component Libraries](#css--ui-component-libraries)
-11. [Database & Backend-as-a-Service](#database--backend-as-a-service)
-12. [Development Tools](#development-tools)
-13. [Hosting & Deployment](#hosting--deployment)
-14. [HTML Templates](#html-templates)
-15. [Images & Optimization](#images--optimization)
-16. [Interactive Maps & Geolocation](#interactive-maps--geolocation)
-17. [Interactive Scripts & Animation](#interactive-scripts--animation)
-18. [Live Chat & Support](#live-chat--support)
-19. [Media & Video Players](#media--video-players)
-20. [Monitoring & Error Tracking](#monitoring--error-tracking)
-21. [Newsletters & Email](#newsletters--email)
-22. [Payments & E-commerce](#payments--e-commerce)
-23. [Search](#search)
-24. [Security & Spam Protection](#security--spam-protection)
-25. [Site Builder](#site-builder)
-26. [Static Site Generators](#static-site-generators)
-27. [Surveys & Feedback](#surveys--feedback)
-28. [Tutorials](#tutorials)
-29. [Typography & Web Fonts](#typography--web-fonts)
-30. [Inactive](#inactive)
+7. [CDNs & Asset Libraries](#cdns--asset-libraries)
+8. [Comments & Community](#comments--community)
+9. [Contact Forms](#contact-forms)
+10. [Content Management](#content-management)
+11. [CSS & UI Component Libraries](#css--ui-component-libraries)
+12. [Database & Backend-as-a-Service](#database--backend-as-a-service)
+13. [Development Tools](#development-tools)
+14. [Free DNS & SSL](#free-dns--ssl)
+15. [Hosting & Deployment](#hosting--deployment)
+16. [HTML Templates](#html-templates)
+17. [Images & Optimization](#images--optimization)
+18. [Interactive Maps & Geolocation](#interactive-maps--geolocation)
+19. [Interactive Scripts & Animation](#interactive-scripts--animation)
+20. [Live Chat & Support](#live-chat--support)
+21. [Media & Video Players](#media--video-players)
+22. [Monitoring & Error Tracking](#monitoring--error-tracking)
+23. [Newsletters & Email](#newsletters--email)
+24. [Payments & E-commerce](#payments--e-commerce)
+25. [Privacy & Cookie Consent](#privacy--cookie-consent)
+26. [Search](#search)
+27. [Security & Spam Protection](#security--spam-protection)
+28. [Site Builder](#site-builder)
+29. [Static Site Generators](#static-site-generators)
+30. [Surveys & Feedback](#surveys--feedback)
+31. [Tutorials](#tutorials)
+32. [Typography & Web Fonts](#typography--web-fonts)
+33. [Inactive](#inactive)
 
 ### Contributing & Community
 
@@ -288,6 +291,30 @@ Understand website traffic, visitor behavior, and page performance.
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://swetrix.com/" target="_blank" rel="noopener noreferrer">swetrix.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/analytics-privacy/beampipe.md">Beampipe</a></td>
+    <td>Simple, privacy-focused web analytics for up to 5 free domains</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://beampipe.io/" target="_blank" rel="noopener noreferrer">beampipe.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/analytics-privacy/goatcounter.md">GoatCounter</a></td>
+    <td>Lightweight, privacy-friendly web analytics</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">goatcounter.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/analytics-privacy/posthog.md">PostHog</a></td>
+    <td>All-in-one product analytics suite with 1M free events/month and surveys</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://posthog.com/" target="_blank" rel="noopener noreferrer">posthog.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/analytics-privacy/umami.md">Umami</a></td>
+    <td>Open-source website analytics</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://umami.is/" target="_blank" rel="noopener noreferrer">umami.is</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -334,6 +361,24 @@ Add user login, member areas, and gated content to static sites without backend 
     <td>Open-source auth supporting passwordless logins, OAuth, and JWTs</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://supabase.com/auth" target="_blank" rel="noopener noreferrer">supabase.com/auth</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/authentication-users/kinde.md">Kinde</a></td>
+    <td>User authentication and feature flags with 7,500 free MAUs</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://kinde.com/" target="_blank" rel="noopener noreferrer">kinde.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/authentication-users/logto.md">Logto</a></td>
+    <td>Open-source OIDC/OAuth identity platform with 5,000 free hosted MAUs</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://logto.io/" target="_blank" rel="noopener noreferrer">logto.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/authentication-users/stytch.md">Stytch</a></td>
+    <td>Auth and fraud prevention APIs with 10,000 free MAUs and SSO support</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.stytch.com/" target="_blank" rel="noopener noreferrer">stytch.com</a></td>
   </tr>
 </tbody>
 </table>
@@ -396,6 +441,59 @@ Helpful browser extensions for static site development, link sharing, and produc
 </tbody>
 </table>
 
+## CDNs & Asset Libraries
+
+Load JavaScript, CSS, and open-source packages directly from fast global CDNs with zero build step.
+
+<table width="100%">
+<thead>
+  <tr>
+    <th width="20%" align="left">Tool</th>
+    <th width="45%" align="left">Description</th>
+    <th width="20%" align="left">Pricing / License</th>
+    <th width="15%" align="left">Website</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><a href="tools/cdns-asset-libraries/cdnjs.md">cdnjs</a></td>
+    <td>Free, open-source CDN for JavaScript and CSS libraries powered by Cloudflare</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://cdnjs.com/" target="_blank" rel="noopener noreferrer">cdnjs.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/cdns-asset-libraries/jsdelivr.md">jsDelivr</a></td>
+    <td>Fast, reliable open-source CDN supporting npm, GitHub, and Deno packages</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsdelivr.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/cdns-asset-libraries/raw-githack.md">raw.githack.com</a></td>
+    <td>Serves raw files directly from Git repositories through Cloudflare</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://raw.githack.com/" target="_blank" rel="noopener noreferrer">raw.githack.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/cdns-asset-libraries/skypack.md">Skypack</a></td>
+    <td>Native ES module JavaScript CDN with 1M free requests/domain/month</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.skypack.dev/" target="_blank" rel="noopener noreferrer">skypack.dev</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/cdns-asset-libraries/statically.md">Statically</a></td>
+    <td>Free CDN for Git repositories (GitHub, GitLab, Bitbucket) and images</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://statically.io/" target="_blank" rel="noopener noreferrer">statically.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/cdns-asset-libraries/unpkg.md">UNPKG</a></td>
+    <td>Global CDN for every file and package published on npm</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://unpkg.com/" target="_blank" rel="noopener noreferrer">unpkg.com</a></td>
+  </tr>
+</tbody>
+</table>
+
 ## Comments & Community
 
 Let visitors comment on blog posts and interact with your content.
@@ -446,6 +544,18 @@ Let visitors comment on blog posts and interact with your content.
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://utteranc.es/" target="_blank" rel="noopener noreferrer">utteranc.es</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/comments-community/graphcomment.md">GraphComment</a></td>
+    <td>Embeddable commenting platform with structured community discussions</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://graphcomment.com/" target="_blank" rel="noopener noreferrer">graphcomment.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/comments-community/remarkbox.md">Remarkbox</a></td>
+    <td>Open-source, ad-free hosted commenting platform (pay-what-you-can)</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.remarkbox.com/" target="_blank" rel="noopener noreferrer">remarkbox.com</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -493,6 +603,42 @@ Add contact forms to static websites without building your own form-processing b
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">web3forms.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/contact-forms/formspark.md">Formspark</a></td>
+    <td>Form-to-email service with unlimited forms and 250 free submissions/month</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://formspark.io/" target="_blank" rel="noopener noreferrer">formspark.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/formsubmit.md">Formsubmit.co</a></td>
+    <td>Zero-registration HTML form-to-email endpoints that are free forever</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">formsubmit.co</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/herotofu.md">HeroTofu</a></td>
+    <td>Form backend with bot detection, encrypted archive, and integrations</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://herotofu.com/" target="_blank" rel="noopener noreferrer">herotofu.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/kwesforms.md">KwesForms</a></td>
+    <td>Feature-rich form endpoint with built-in validation for static sites</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://kwesforms.com/" target="_blank" rel="noopener noreferrer">kwesforms.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/pageclip.md">Pageclip</a></td>
+    <td>Static site form backend with dashboard, exports, and 1,000 free submissions/month</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://pageclip.co/" target="_blank" rel="noopener noreferrer">pageclip.co</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/staticforms.md">StaticForms</a></td>
+    <td>Simple, free HTML form-to-email endpoint without server-side code</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.staticforms.dev/" target="_blank" rel="noopener noreferrer">staticforms.dev</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -539,6 +685,48 @@ Manage content on static websites without adopting a traditional, full-featured 
     <td>Open-source CMS and CMF with a powerful jQuery-inspired API and headless capabilities</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://processwire.com/" target="_blank" rel="noopener noreferrer">processwire.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/contentful.md">Contentful</a></td>
+    <td>Cloud headless CMS with free Community space for 5 users and 25K records</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.contentful.com/" target="_blank" rel="noopener noreferrer">contentful.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/datocms.md">DatoCMS</a></td>
+    <td>GraphQL-based headless CMS with built-in image optimization and free tier</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.datocms.com/" target="_blank" rel="noopener noreferrer">datocms.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/hygraph.md">Hygraph</a></td>
+    <td>GraphQL-native headless CMS and content federation platform</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://hygraph.com/" target="_blank" rel="noopener noreferrer">hygraph.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/prismic.md">Prismic</a></td>
+    <td>Slice-based headless CMS with unlimited API calls on the free tier</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.prismic.io/" target="_blank" rel="noopener noreferrer">prismic.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/sanity.md">Sanity</a></td>
+    <td>Structured content platform with open-source studio and fast CDN API</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.sanity.io/" target="_blank" rel="noopener noreferrer">sanity.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/storyblok.md">Storyblok</a></td>
+    <td>Headless CMS with visual editor and built-in image optimizer</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.storyblok.com/" target="_blank" rel="noopener noreferrer">storyblok.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/tinacms.md">TinaCMS</a></td>
+    <td>Open-source Git-backed headless CMS with visual editing for Markdown and MDX</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://tina.io/" target="_blank" rel="noopener noreferrer">tina.io</a></td>
   </tr>
 </tbody>
 </table>
@@ -645,6 +833,18 @@ Store, query, and synchronize data from static frontends without maintaining ser
     <td>Edge-hosted distributed SQLite (libSQL) database for low-latency apps</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://turso.tech/" target="_blank" rel="noopener noreferrer">turso.tech</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/database-storage/neon.md">Neon</a></td>
+    <td>Serverless managed Postgres with branching and 1 GB free storage per project</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://neon.com/" target="_blank" rel="noopener noreferrer">neon.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/database-storage/upstash.md">Upstash</a></td>
+    <td>Serverless Redis with REST API and 500K free commands per month</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://upstash.com/" target="_blank" rel="noopener noreferrer">upstash.com</a></td>
   </tr>
 </tbody>
 </table>
@@ -786,6 +986,53 @@ Tools that make building, testing, and maintaining static websites easier.
 </tbody>
 </table>
 
+## Free DNS & SSL
+
+Free, reliable DNS hosting and domain routing services for custom static site domains.
+
+<table width="100%">
+<thead>
+  <tr>
+    <th width="20%" align="left">Tool</th>
+    <th width="45%" align="left">Description</th>
+    <th width="20%" align="left">Pricing / License</th>
+    <th width="15%" align="left">Website</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><a href="tools/free-dns-ssl/cloudns.md">ClouDNS</a></td>
+    <td>Free DNS hosting for 1 domain with up to 50 records</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.cloudns.net/" target="_blank" rel="noopener noreferrer">cloudns.net</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/free-dns-ssl/desec.md">deSEC</a></td>
+    <td>Free, open-source DNS hosting with DNSSEC and REST API</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://desec.io/" target="_blank" rel="noopener noreferrer">desec.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/free-dns-ssl/hurricane-electric.md">Hurricane Electric (dns.he.net)</a></td>
+    <td>Free DNS hosting for up to 50 domains with Dynamic DNS and IPv6</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://dns.he.net/" target="_blank" rel="noopener noreferrer">dns.he.net</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/free-dns-ssl/luadns.md">LuaDNS</a></td>
+    <td>Free DNS hosting for 3 domains with Git-synced zone files</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.luadns.com/" target="_blank" rel="noopener noreferrer">luadns.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/free-dns-ssl/namecheap-freedns.md">Namecheap FreeDNS</a></td>
+    <td>Free DNS hosting with no limit on the number of domains</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.namecheap.com/domains/freedns/" target="_blank" rel="noopener noreferrer">namecheap.com</a></td>
+  </tr>
+</tbody>
+</table>
+
 ## Hosting & Deployment
 
 Services for publishing static HTML, CSS, and JavaScript websites online.
@@ -877,6 +1124,30 @@ Services for publishing static HTML, CSS, and JavaScript websites online.
     <td>Host and deploy static websites and web applications</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://wasmer.io/" target="_blank" rel="noopener noreferrer">wasmer.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/hosting-deployment/digitalocean-app-platform.md">DigitalOcean App Platform</a></td>
+    <td>Managed platform to build and deploy up to 3 static sites for free</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.digitalocean.com/pricing" target="_blank" rel="noopener noreferrer">digitalocean.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/hosting-deployment/harvis-dev.md">Harvis.dev</a></td>
+    <td>Zero-config CLI static site hosting with built-in forms and Cloudflare CDN</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://harvis.dev/" target="_blank" rel="noopener noreferrer">harvis.dev</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/hosting-deployment/neocities.md">Neocities</a></td>
+    <td>Classic static HTML hosting with 1 GB free storage and 200 GB bandwidth</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://neocities.org/" target="_blank" rel="noopener noreferrer">neocities.org</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/hosting-deployment/shipstatic.md">ShipStatic</a></td>
+    <td>CLI static hosting with automatic HTTPS and unmetered free bandwidth</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://shipstatic.com/" target="_blank" rel="noopener noreferrer">shipstatic.com</a></td>
   </tr>
 </tbody>
 </table>
@@ -1013,6 +1284,30 @@ Optimize images and other assets to improve loading speed and user experience.
     <td>High-resolution, royalty-free stock photography library for website assets</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">unsplash.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/images-optimization/cloudinary.md">Cloudinary</a></td>
+    <td>Image and video upload, real-time transformations, and global CDN delivery</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://cloudinary.com/" target="_blank" rel="noopener noreferrer">cloudinary.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/images-optimization/imagekit.md">ImageKit</a></td>
+    <td>Image CDN with automatic WebP/AVIF optimization and 20 GB free monthly bandwidth</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://imagekit.io/" target="_blank" rel="noopener noreferrer">imagekit.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/images-optimization/microlink.md">Microlink.io</a></td>
+    <td>API for normalized metatags, link previews, and website screenshots</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://microlink.io/" target="_blank" rel="noopener noreferrer">microlink.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/images-optimization/wsrv.md">wsrv.nl (weserv)</a></td>
+    <td>Free, open-source on-the-fly image cache, resize, and WebP conversion proxy</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://wsrv.nl/" target="_blank" rel="noopener noreferrer">wsrv.nl</a></td>
   </tr>
 </tbody>
 </table>
@@ -1267,6 +1562,30 @@ Detect client-side JavaScript crashes and monitor performance in production.
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://sentry.io/" target="_blank" rel="noopener noreferrer">sentry.io</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/monitoring-errors/better-stack.md">Better Stack</a></td>
+    <td>Uptime monitoring, incident management, and hosted status pages</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://betterstack.com/better-uptime" target="_blank" rel="noopener noreferrer">betterstack.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/monitoring-errors/instatus.md">Instatus</a></td>
+    <td>Fast, static-friendly public status pages with unlimited free subscribers</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://instatus.com/" target="_blank" rel="noopener noreferrer">instatus.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/monitoring-errors/linkok.md">Linkok</a></td>
+    <td>Online broken link checker (free up to 100 pages and open-source projects)</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://linkok.com/" target="_blank" rel="noopener noreferrer">linkok.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/monitoring-errors/pulsetic.md">Pulsetic</a></td>
+    <td>Free uptime monitoring and customizable status pages with custom domains</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://pulsetic.com/" target="_blank" rel="noopener noreferrer">pulsetic.com</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -1307,6 +1626,18 @@ Collect subscribers, send newsletters, and handle email delivery from static web
     <td>Scalable transactional email service and REST API with real-time analytics</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://www.smtp2go.com/" target="_blank" rel="noopener noreferrer">smtp2go.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/newsletters-email/ahasend.md">AhaSend</a></td>
+    <td>Transactional email service with 1,000 free emails/month and unlimited domains</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://ahasend.com/" target="_blank" rel="noopener noreferrer">ahasend.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/newsletters-email/resend.md">Resend</a></td>
+    <td>Transactional email API for developers with 3,000 free emails/month</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://resend.com/" target="_blank" rel="noopener noreferrer">resend.com</a></td>
   </tr>
 </tbody>
 </table>
@@ -1408,6 +1739,41 @@ Sell digital downloads, services, memberships, and other products from static we
     <td>Headless e-commerce platform with hosted checkout links and subscriptions</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://surecart.com/" target="_blank" rel="noopener noreferrer">surecart.com</a></td>
+  </tr>
+</tbody>
+</table>
+
+## Privacy & Cookie Consent
+
+Manage cookie banners, privacy policies, and GDPR/CCPA consent on static websites.
+
+<table width="100%">
+<thead>
+  <tr>
+    <th width="20%" align="left">Tool</th>
+    <th width="45%" align="left">Description</th>
+    <th width="20%" align="left">Pricing / License</th>
+    <th width="15%" align="left">Website</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><a href="tools/privacy-cookie-consent/concord.md">Concord</a></td>
+    <td>Data privacy and consent management platform with free core tier</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.concord.tech/" target="_blank" rel="noopener noreferrer">concord.tech</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/privacy-cookie-consent/cookiefirst.md">CookieFirst</a></td>
+    <td>Cookie banners, auditing, and multi-language GDPR/CCPA consent management</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://cookiefirst.com/" target="_blank" rel="noopener noreferrer">cookiefirst.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/privacy-cookie-consent/iubenda.md">Iubenda</a></td>
+    <td>Privacy/cookie policies and consent management with a limited free tier</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.iubenda.com/" target="_blank" rel="noopener noreferrer">iubenda.com</a></td>
   </tr>
 </tbody>
 </table>
@@ -1839,6 +2205,24 @@ Self-host open-source web fonts or use privacy-first, GDPR-compliant CDN font se
     <td>Extensive library of open-source fonts and icons delivered via global CDN</td>
     <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"> <img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">fonts.google.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/typography-fonts/font-squirrel.md">Font Squirrel</a></td>
+    <td>Hand-selected freeware fonts licensed for commercial use and Webfont Generator</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.fontsquirrel.com/" target="_blank" rel="noopener noreferrer">fontsquirrel.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/typography-fonts/fonts-xz-style.md">fonts.xz.style</a></td>
+    <td>Free, open-source CSS service for delivering clean webfont families</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://fonts.xz.style/" target="_blank" rel="noopener noreferrer">fonts.xz.style</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/typography-fonts/fontshare.md">Fontshare</a></td>
+    <td>Professional-grade webfonts, 100% free for personal and commercial use</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.fontshare.com/" target="_blank" rel="noopener noreferrer">fontshare.com</a></td>
   </tr>
 </tbody>
 </table>
