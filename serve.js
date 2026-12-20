@@ -8,6 +8,22 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
+// 301 redirects for tools moved during catalog reorganization
+const TOOL_REDIRECTS = Object.freeze({
+  '/tools/css-components/lucide-icons': '/tools/icons-svg-libraries/lucide-icons.html',
+  '/tools/css-components/lucide-icons.html': '/tools/icons-svg-libraries/lucide-icons.html',
+  '/tools/images-optimization/svg-repo': '/tools/icons-svg-libraries/svg-repo.html',
+  '/tools/images-optimization/svg-repo.html': '/tools/icons-svg-libraries/svg-repo.html',
+  '/tools/site-builder/astro': '/tools/static-site-generators/astro.html',
+  '/tools/site-builder/astro.html': '/tools/static-site-generators/astro.html',
+  '/tools/site-builder/emdash': '/tools/development-tools/emdash.html',
+  '/tools/site-builder/emdash.html': '/tools/development-tools/emdash.html',
+  '/tools/site-builder/emdash-cms': '/tools/content-management/emdash-cms.html',
+  '/tools/site-builder/emdash-cms.html': '/tools/content-management/emdash-cms.html',
+  '/tools/images-optimization/unsplash': '/tools/stock-photos-illustrations/unsplash.html',
+  '/tools/images-optimization/unsplash.html': '/tools/stock-photos-illustrations/unsplash.html',
+});
+
 // Load local .env if present (without overriding existing process.env vars)
 const localEnvPath = path.join(__dirname, '.env');
 if (fs.existsSync(localEnvPath)) {
@@ -309,20 +325,6 @@ const server = http.createServer((req, res) => {
   }
 
   // 301 redirects for tools moved during catalog reorganization
-  const TOOL_REDIRECTS = {
-    '/tools/css-components/lucide-icons': '/tools/icons-svg-libraries/lucide-icons.html',
-    '/tools/css-components/lucide-icons.html': '/tools/icons-svg-libraries/lucide-icons.html',
-    '/tools/images-optimization/svg-repo': '/tools/icons-svg-libraries/svg-repo.html',
-    '/tools/images-optimization/svg-repo.html': '/tools/icons-svg-libraries/svg-repo.html',
-    '/tools/site-builder/astro': '/tools/static-site-generators/astro.html',
-    '/tools/site-builder/astro.html': '/tools/static-site-generators/astro.html',
-    '/tools/site-builder/emdash': '/tools/development-tools/emdash.html',
-    '/tools/site-builder/emdash.html': '/tools/development-tools/emdash.html',
-    '/tools/site-builder/emdash-cms': '/tools/content-management/emdash-cms.html',
-    '/tools/site-builder/emdash-cms.html': '/tools/content-management/emdash-cms.html',
-    '/tools/images-optimization/unsplash': '/tools/stock-photos-illustrations/unsplash.html',
-    '/tools/images-optimization/unsplash.html': '/tools/stock-photos-illustrations/unsplash.html',
-  };
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (TOOL_REDIRECTS[normalizedPath]) {
     res.writeHead(301, { Location: TOOL_REDIRECTS[normalizedPath] + (reqUrl.search || '') });

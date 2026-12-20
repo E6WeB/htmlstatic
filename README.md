@@ -1242,6 +1242,12 @@ Services for publishing static HTML, CSS, and JavaScript websites online.
     <td><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer">pages.cloudflare.com</a></td>
   </tr>
   <tr>
+    <td><a href="tools/hosting-deployment/codeberg-pages.md">Codeberg Pages</a></td>
+    <td>Community-driven, privacy-respecting, and free static website hosting</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://codeberg.page/" target="_blank" rel="noopener noreferrer">codeberg.page</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/hosting-deployment/deno-deploy.md">Deno Deploy</a></td>
     <td>Distributed edge hosting platform serving static assets and edge logic globally</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>

@@ -783,13 +783,6 @@ const initialArchiveTopTools = [
     categorySlug: 'analytics-privacy',
     tagline: 'Simple, privacy-focused open-source analytics alternative.',
     views: 2
-  },
-  {
-    name: 'Codeberg Pages',
-    slug: 'codeberg-pages',
-    categorySlug: 'hosting-deployment',
-    tagline: 'Community-driven, privacy-respecting, and free static website hosting.',
-    views: 2
   }
 ];
 

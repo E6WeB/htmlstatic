@@ -23,6 +23,19 @@ function getLinkHealthMap(rootDir) {
   return linkHealthCache;
 }
 
+let addedDatesCache = null;
+function getAddedDatesMap(rootDir) {
+  if (addedDatesCache) return addedDatesCache;
+  const manifestPath = path.join(rootDir, 'asset', 'json', 'tool-added-dates.json');
+  try {
+    if (fs.existsSync(manifestPath)) {
+      addedDatesCache = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    }
+  } catch {}
+  if (!addedDatesCache) addedDatesCache = {};
+  return addedDatesCache;
+}
+
 function renderToolSupplementalHtml({ tool, allCategories, cleanMd, isOnline, health }) {
   // Skip auto-generating if the tool's Markdown already includes these sections (e.g., muse-ai.md)
   if (/^##\s+(?:Quick Comparison|FAQ|Verdict)\b/im.test(cleanMd || '')) {
@@ -358,23 +371,18 @@ function renderToolPage({
     ? Number(cachedLikesMap[toolSlugPath])
     : 0;
   let dateAddedFormatted = '';
-  try {
-    const manifestPath = path.join(rootDir, 'asset', 'json', 'tool-added-dates.json');
-    if (fs.existsSync(manifestPath)) {
-      const addedDates = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      const normRel = String(tool.relPath || '').replace(/\\/g, '/');
-      const iso = addedDates[normRel];
-      if (iso) {
-        const dt = new Date(iso);
-        if (!Number.isNaN(dt.getTime())) {
-          const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
-          const dd = String(dt.getUTCDate()).padStart(2, '0');
-          const yy = String(dt.getUTCFullYear()).slice(-2);
-          dateAddedFormatted = `${mm}.${dd}.${yy}`;
-        }
-      }
+  const addedDates = getAddedDatesMap(rootDir);
+  const normRel = String(tool.relPath || '').replace(/\\/g, '/');
+  const iso = addedDates[normRel];
+  if (iso) {
+    const dt = new Date(iso);
+    if (!Number.isNaN(dt.getTime())) {
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getUTCDate()).padStart(2, '0');
+      const yy = String(dt.getUTCFullYear()).slice(-2);
+      dateAddedFormatted = `${mm}.${dd}.${yy}`;
     }
-  } catch (_) {}
+  }
   let cleanMd = tool.rawMd || `# ${tool.name}\n\n> ${tool.description}\n\n- **Website**: ${tool.websiteUrl}`;
   // Strip trailing markdown navigation links
   cleanMd = cleanMd.replace(/\n+---\s*\n+\[.*?Back to[\s\S]*$/i, '').trimEnd();

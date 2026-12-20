@@ -1,0 +1,14 @@
+# StaticStack Removed & Skipped Tools Log
+# Track tools removed or skipped (dead links, DNS blocks, timeouts) so they can be
+# re-checked later and restored if they come back online.
+#
+# Format:
+# YYYY-MM-DD | Name | Category | URL | Reason | Status
+# ------------------------------------------------------------------------------
+
+2026-12-20 | Fetch Forms | Contact Forms | https://www.fetchforms.io/ | Domain did not resolve (ENOTFOUND) during link check | Skipped (not added)
+2026-12-20 | DrawKit | Stock Photos & Illustrations | https://www.drawkit.io/ | Timed out (8s) during link check | Skipped (not added)
+2026-12-20 | Cabin | Analytics & Privacy | https://withcabin.com/ | Excluded by request; local DNS block (ENOENT) prevented cover capture | Removed
+2026-11-11 | Codeberg Pages | Hosting & Deployment | https://pages.codeberg.org/ -> https://codeberg.page/ | Old domain ENOTFOUND; updated to https://codeberg.page/ and restored 2026-12-20 | Restored
+2026-11-11 | Free CSS | HTML Templates | https://www.free-css.com/free-css-templates | Previously flagged offline (SSL alert 80) in link-health.json | Offline / Archived
+
