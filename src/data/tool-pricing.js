@@ -365,6 +365,503 @@ const TOOL_PRICING = {
     freeTier: '$0/mo forever (unlimited forms & submissions, Stripe payments, conditional logic, 10 MB/file uploads)',
     paidFrom: 'Pro $29/mo ($24/mo or $290/yr; removes Tally branding, custom domains, partial submissions, custom CSS)',
     limits: 'Free tier includes "Made with Tally" badge and 10 MB per-file upload cap (~50K/mo fair-use policy)'
+  },
+
+  // === Scanned & Verified Pricing Update (2026-12-20) ===
+  'deepseek': {
+    freeTier: 'Free consumer web chat; API is pay-as-you-go (no free recurring API quota)',
+    paidFrom: 'API: DeepSeek-Flash $0.15–$0.30/1M in & $0.60–$1.20/1M out; V4 Pro $0.66–$1.32/1M in & $1.98–$3.96/1M out (50% off-peak)',
+    limits: 'Peak hours billed at 2x off-peak; automatic context caching reduces input hits substantially'
+  },
+  'mistral-ai': {
+    freeTier: 'Limited free Le Chat access; API billed per token',
+    paidFrom: 'Pro $14.99/mo; Team $24.99/user/mo; API e.g. Mistral Large $0.50/1M in & $1.50/1M out',
+    limits: 'Fair usage limits apply to chat plans; batch API and taxes billed separately'
+  },
+  'fathom-analytics': {
+    freeTier: 'No free tier (7-day free trial)',
+    paidFrom: '$15/mo (up to 100K monthly pageviews); $25/mo (200K); $45/mo (500K); $60/mo (1M)',
+    limits: 'Paid subscription required after 7-day trial; unlimited team members included'
+  },
+  'plausible': {
+    freeTier: 'No free cloud tier (free trial available; free if self-hosted Community Edition)',
+    paidFrom: 'Starter $9/mo (1 site, 10K pageviews); Growth $14/mo (3 sites); Business $19/mo (10 sites)',
+    limits: 'Hosted plans scale steeply with monthly pageview volume'
+  },
+  'simple-analytics': {
+    freeTier: '$0/mo Free for hobby sites (1 user, 5 websites, 1-month retention)',
+    paidFrom: 'From $20/mo (100K monthly pageviews; +$20/mo per extra user; 2 months free annually)',
+    limits: 'Free tier restricted to hobby/non-commercial sites with 1-month data retention'
+  },
+  'swetrix': {
+    freeTier: 'Free trial available; free if self-hosted (open source)',
+    paidFrom: 'Standard $19/mo (10 websites, 10 members); Pro $39/mo (+VAT if applicable)',
+    limits: 'Cloud plans require paid subscription after trial'
+  },
+  'beampipe': {
+    freeTier: '$0/mo (5 domains, 10K pageviews/mo)',
+    paidFrom: '$10/mo (10 domains, 100K pageviews/mo, free trial)',
+    limits: 'Free plan caps at 10K monthly pageviews across 5 domains'
+  },
+  'goatcounter': {
+    freeTier: '$0/mo free for personal/non-commercial hosted use & 100% free self-hosted (open source)',
+    paidFrom: 'Donation/sponsor-funded (heavy commercial users expected to self-host)',
+    limits: 'Hosted service is intended for reasonable personal/small-site traffic'
+  },
+  'posthog': {
+    freeTier: '$0/mo generous monthly allowance (1M analytics events, 5K session replays, feature flags)',
+    paidFrom: 'Pay-as-you-go above monthly free quotas (credit card optional until overage)',
+    limits: 'Separate usage meters for events, replays, flags, and AI credits'
+  },
+  'auth0': {
+    freeTier: '$0/mo (free starter allowance; no credit card required)',
+    paidFrom: 'Essentials $35/mo; Professional $240/mo',
+    limits: 'System limitations on Free; SSO/SCIM and higher security controls on paid plans'
+  },
+  'firebase-auth': {
+    freeTier: '$0/mo Spark (50,000 MAUs/mo for email, social & anonymous auth; 50 MAUs SAML/OIDC)',
+    paidFrom: 'Blaze pay-as-you-go above 50K MAUs (~$0.0055/MAU for 50K–100K, scaling down); SAML/OIDC $0.015/MAU',
+    limits: 'Phone/SMS auth requires Blaze and is billed per SMS (first 10/day free for testing)'
+  },
+  'supabase-auth': {
+    freeTier: '$0/mo (included in Supabase Free project; pauses after 1 week of inactivity)',
+    paidFrom: 'Pro from $25/mo (100K MAUs included, then $0.00325/MAU; extra projects from $10/mo)',
+    limits: 'Free projects pause after 7 days of inactivity'
+  },
+  'kinde': {
+    freeTier: '$0/mo forever (10,500 monthly active users, no credit card required)',
+    paidFrom: '$25/mo (10.5K MAU included); Scale $75/mo; Enterprise $250/mo',
+    limits: 'Advanced org/enterprise features and higher quotas require paid tiers'
+  },
+  'logto': {
+    freeTier: '$0/mo Cloud Free (or free self-hosted open source)',
+    paidFrom: 'Pro from $24/mo (50K tokens included; $0.08 per 100 extra tokens)',
+    limits: 'MAU, app count, and token usage metered on Cloud Pro'
+  },
+  'stytch': {
+    freeTier: '$0/mo Consumer (10,000 monthly active users always free)',
+    paidFrom: 'Pay-as-you-go beyond 10K MAUs; add-ons like custom email branding $99/mo',
+    limits: 'Branding removal and enterprise SSO/SCIM connections billed as add-ons'
+  },
+  'cal-com': {
+    freeTier: '$0/mo Individuals forever',
+    paidFrom: 'Teams $12/user/mo (billed yearly); Organizations $28/user/mo (billed yearly)',
+    limits: 'Shared team scheduling, routing analytics, and custom APIs require Teams+'
+  },
+  'coolors': {
+    freeTier: '$0/mo ad-supported palette generator & basic tools',
+    paidFrom: 'Pro $3/mo (removes ads & unlocks extra palettes/features)',
+    limits: 'Free web app displays ads and limits saved palettes/advanced exports'
+  },
+  'remarkbox': {
+    freeTier: '$0/mo pay-what-you-can (1 moderator on a few domains)',
+    paidFrom: 'Optional pay-what-you-can monthly/yearly contribution',
+    limits: 'Free/minimal tier intended for single moderator across a few domains'
+  },
+  'formspark': {
+    freeTier: '$0/mo (250 total submissions, 10 forms, 5 team members)',
+    paidFrom: 'One-time Upgrade pack $25–$50 (50,000 submissions; promotional pricing varies)',
+    limits: 'Free plan caps at 250 lifetime submissions'
+  },
+  'herotofu': {
+    freeTier: '$0/mo Free plan (spam protection & email notifications)',
+    paidFrom: 'Pro $8.33/mo billed annually ($99.90/yr, 14-day trial); Business $20.83/mo billed annually',
+    limits: 'Integrations and API access require Pro or higher'
+  },
+  'kwesforms': {
+    freeTier: 'Free trial available',
+    paidFrom: 'Bronze $19/mo (5 forms); Silver $39/mo (20 forms); Gold $99/mo (100 forms); Platinum $249/mo',
+    limits: 'Paid subscription required after trial; forms and submissions capped by tier'
+  },
+  'pageclip': {
+    freeTier: '$0/mo (1 site, 1 form, 1,000 submissions)',
+    paidFrom: 'Basic $9/mo (1 site, 20K submissions); Pro $19/mo (unlimited sites, 100K); Agency $49/mo',
+    limits: 'Free tier restricted to 1 site and 1 form'
+  },
+  'staticforms': {
+    freeTier: '$0/mo forever (250 submissions every 30 days)',
+    paidFrom: 'Starter $6/mo (3,000 submissions, file uploads, integrations); Pro $9/mo (25,000 submissions)',
+    limits: 'Free tier caps at 250 submissions/30 days and excludes file uploads'
+  },
+  'form-taxi': {
+    freeTier: '$0/mo (3 registered forms)',
+    paidFrom: 'Standard $15/mo annual ($18.50/mo monthly); Premium $57/mo annual ($69/mo monthly)',
+    limits: 'Free tier limited to 3 forms; webhooks/API/autoresponders require paid plans'
+  },
+  'formcake': {
+    freeTier: 'No permanent free tier shown',
+    paidFrom: 'Personal $25/yr (5 forms, 100 submissions/mo); Developer $59/yr (unlimited forms, 1,000/mo)',
+    limits: 'Annual billing saves vs monthly; submission volume scales by plan'
+  },
+  'formcarry': {
+    freeTier: '$0/mo Baby (1 form, 50 submissions/mo, 1 team member)',
+    paidFrom: 'Starter $5/mo billed annually (unlimited forms, 500/mo); Basic $15/mo annually (2,000/mo)',
+    limits: 'Free plan limited to 1 form and 50 submissions/mo'
+  },
+  'getform': {
+    freeTier: '$0/mo Free (250 submissions/mo)',
+    paidFrom: 'Pro $16/mo annual ($190/yr, or $19/mo monthly; 5,000/mo); Business $50/mo annual ($594/yr; 50,000/mo)',
+    limits: 'Free plan caps at 250 submissions/mo (rebranded to Forminit)'
+  },
+  'contentful': {
+    freeTier: '$0/mo forever (1 space, 10 users, 2 roles, 2 locales, 100K API calls/mo, 50 GB bandwidth, 10K records)',
+    paidFrom: 'Lite from ~$300/mo (20 users, 3 roles, 3 locales, 1M API calls/mo, 100 GB bandwidth)',
+    limits: 'Large pricing jump between Free sandbox and entry paid Lite tier'
+  },
+  'datocms': {
+    freeTier: 'Free Developer/sandbox tier available',
+    paidFrom: 'Professional €149/mo billed yearly (€199/mo monthly; 10 collaborators); extra projects €39/mo',
+    limits: 'Soft limits and commercial quotas scale steeply beyond starter usage'
+  },
+  'hygraph': {
+    freeTier: '$0/mo Hobby forever (hard limit)',
+    paidFrom: 'Growth from $199/mo (with overages); Enterprise custom',
+    limits: 'Hobby enforces hard usage limits; big jump to Growth tier'
+  },
+  'prismic': {
+    freeTier: '$0/mo per repository (1 user)',
+    paidFrom: 'Starter $10/mo per repo (billed annually); Small $25/mo per repo (annually); overages $0.30/GB',
+    limits: 'Free tier restricted to 1 user per repository'
+  },
+  'sanity': {
+    freeTier: '$0/mo forever (up to 20 user seats, 2 permission roles)',
+    paidFrom: 'Growth $15/seat/mo (up to 50 seats, 5 roles); add-ons e.g. extra datasets or quota packs',
+    limits: 'Higher API/bandwidth quotas, extra datasets, and enterprise support cost extra'
+  },
+  'storyblok': {
+    freeTier: 'Free trial / starter options vary',
+    paidFrom: 'Growth $90.75/mo billed annually ($99/mo monthly); Growth Plus $319.91/mo annual ($349/mo monthly)',
+    limits: 'Optional add-ons increase monthly cost beyond base plan'
+  },
+  'tinacms': {
+    freeTier: '$0/mo forever (visual editing, 100 GB bandwidth/mo, community support)',
+    paidFrom: 'Team $24/project/mo ($290/yr; 3 users included, up to 10; extra seats $90/yr)',
+    limits: 'Editorial workflow, AI features, and multi-user roles require Team plan'
+  },
+  'buttercms': {
+    freeTier: '$0/mo (50K API calls/mo, 100 GB bandwidth, 2 roles, 2 templates)',
+    paidFrom: 'Basic $71/mo (100K API calls, 250 GB); Advanced $224/mo (500K calls); higher tiers $359+/mo',
+    limits: 'API call and bandwidth limits scale by plan (10% off yearly)'
+  },
+  'cosmic': {
+    freeTier: '$0/mo forever (hard stop at free limits)',
+    paidFrom: 'Builder $99/mo ($1,069/yr; 5,000 objects); Team $299/mo ($3,229/yr)',
+    limits: 'API requests, media storage, and AI tokens are metered on paid plans'
+  },
+  'siteleaf': {
+    freeTier: 'Free Developer tier for public repos (14-day trial on paid plans)',
+    paidFrom: 'Starter/Personal from ~$9/mo; Team ~$39/mo (1 GB storage); Business ~$99/mo (10 GB storage)',
+    limits: 'Private repos, user roles, and third-party Jekyll plugins require paid plans'
+  },
+  'appwrite': {
+    freeTier: '$0 fixed serverless fee (plan quota included)',
+    paidFrom: 'Dedicated compute from $10/mo (1 vCPU, 1 GB RAM); Standard $20/mo; Standard Plus $49/mo',
+    limits: 'Reads, writes, and dedicated compute scale by tier'
+  },
+  'convex': {
+    freeTier: '$0/mo Free & Starter (1–6 devs, 1M function calls/mo)',
+    paidFrom: 'Professional $25/dev/mo ($2.20 per extra 1M function calls); Enterprise $2,500/mo min',
+    limits: 'Developer seats and function calls metered above included quota'
+  },
+  'supabase': {
+    freeTier: '$0/mo (projects pause after 1 week of inactivity)',
+    paidFrom: 'Pro from $25/mo (first project included, extra from $10/mo; 8 GB disk, 250 GB egress)',
+    limits: 'Free projects pause on inactivity; extra MAUs $0.00325 & disk $0.125/GB on Pro'
+  },
+  'turso': {
+    freeTier: '$0/mo (100 databases, 5 GB storage, 500M row reads, 10M writes, 3 GB egress)',
+    paidFrom: 'Developer $4.99/mo billed yearly (unlimited DBs, 9 GB storage, 2.5B reads, 25M writes)',
+    limits: 'Overages billed per extra GB ($0.75) and per billion reads ($1) / million writes ($1)'
+  },
+  'neon': {
+    freeTier: '$0/mo forever (no time limits, no credit card required)',
+    paidFrom: 'Launch usage-based (est. ~$16/mo for side project; $0.106/CU-hr, $0.35/GB-mo, 500 GB egress)',
+    limits: 'Compute hours and storage scale dynamically with usage'
+  },
+  'upstash': {
+    freeTier: '$0/mo (250 MB data size, 500K commands/mo)',
+    paidFrom: 'Pay-as-you-go $0.20 per 100K commands; Fixed tiers from $10/mo',
+    limits: 'Free tier caps at 250 MB and 500K monthly Redis commands'
+  },
+  'antigravity-cli': {
+    freeTier: '$0/mo for individuals (no subscription required)',
+    paidFrom: 'Google AI Pro $19.99/mo; Google AI Ultra from $99.99/mo; Team from $20/seat/mo (annual)',
+    limits: 'Higher usage allowances and multi-workspace features require paid AI plans'
+  },
+  'antigravity-ide': {
+    freeTier: '$0/mo for individuals (no subscription required)',
+    paidFrom: 'Google AI Pro $19.99/mo; Google AI Ultra from $99.99/mo; Team from $20/seat/mo (annual)',
+    limits: 'Higher usage allowances and multi-workspace features require paid AI plans'
+  },
+  'cloudns': {
+    freeTier: '$0/mo Free DNS (basic zones & records)',
+    paidFrom: 'Premium DNS from $2.95/mo (DNS failover, DNSSEC, 4 Anycast servers); DDoS Protected from $5.95/mo',
+    limits: 'Advanced failover, Anycast servers, and DDoS protection require paid tiers'
+  },
+  'luadns': {
+    freeTier: '$0/mo Free plan',
+    paidFrom: '$29/yr (entry); $39/yr (mid); $50/yr (Bulk)',
+    limits: 'Health checks and zone limits scale by annual tier'
+  },
+  'gitlab-pages': {
+    freeTier: '$0/user/mo Free (individuals & open source, no credit card)',
+    paidFrom: 'Premium $29/user/mo billed annually (includes $8/user/mo GitLab AI credits)',
+    limits: 'Enterprise compliance, advanced CI/CD minutes, and AI credits require paid plans'
+  },
+  'kinsta': {
+    freeTier: '$0/mo Static Site Hosting available (WordPress hosting starts at $35/mo)',
+    paidFrom: 'Managed WordPress from $35/mo (Single 20 GB; annual saves 2 months)',
+    limits: 'Static hosting is free within platform limits; dynamic WP/app hosting is paid'
+  },
+  'digitalocean-app-platform': {
+    freeTier: 'Free static site tier (up to 3 static sites)',
+    paidFrom: 'Pay-as-you-go dynamic apps, inference from $0.05/1M tokens, runtimes from $0.0535/hr',
+    limits: 'Dynamic containers, databases, and extra bandwidth billed by resource usage'
+  },
+  'harvis-dev': {
+    freeTier: '$0/mo forever for small sites (1 GB storage/mo)',
+    paidFrom: '$5/mo (20 GB); $15/mo (100 GB); $40/mo (300 GB); $100/mo (800 GB)',
+    limits: 'Automatic tier scaling across 4 usage meters'
+  },
+  'neocities': {
+    freeTier: '$0/mo (1 GB storage, 200 GB bandwidth/mo, ad-free subdomain + SSL, 90-day stats)',
+    paidFrom: 'Supporter $5/mo (50 GB storage, 3 TB bandwidth/mo, custom domains, multiple sites, WebDAV/SFTP)',
+    limits: 'Free tier restricts file types and excludes custom domains'
+  },
+  'shipstatic': {
+    freeTier: '$0/mo forever (1 ShipStatic domain, no credit card)',
+    paidFrom: 'Pro $4.99/mo ($49.90/yr, custom domains); Team $19.99/mo ($199.90/yr)',
+    limits: 'Custom domains require Pro; team collaboration requires Team'
+  },
+  'start-bootstrap': {
+    freeTier: '$0/mo for free open-source Bootstrap templates (MIT)',
+    paidFrom: 'Pro themes ~$29–$69 each; Bundles ~$39–$99; Commercial Dev $99 / Startup $249 / Enterprise $1,049',
+    limits: 'Pro source files, UI kits, and multi-member licenses require one-time purchase'
+  },
+  'cloudinary': {
+    freeTier: '$0/mo forever (3 users, 1 account, no credit card)',
+    paidFrom: 'Plus $89/mo billed yearly ($99/mo monthly; 225 monthly credits, 3 users/2 accounts)',
+    limits: 'Monthly transformation/bandwidth credits cap usage on Free'
+  },
+  'imagekit': {
+    freeTier: '$0/mo forever for low-traffic sites',
+    paidFrom: 'Lite $9/mo + PAYG (40 GB bandwidth then $0.50/GB; 10 GB storage then $0.10/GB)',
+    limits: 'Bandwidth, storage, and video processing units metered above free/Lite allowances'
+  },
+  'microlink': {
+    freeTier: '$0/mo (25 API requests/day, no card required)',
+    paidFrom: 'Pro from $49/mo (46,000 requests/mo ≈ $1.07/1K)',
+    limits: 'Free plan strictly capped at 25 requests/day'
+  },
+  'chatwoot': {
+    freeTier: '$0/agent/mo Hacker (up to 2 agents, 500 conversations/mo, 30-day retention; or free self-hosted)',
+    paidFrom: 'Startups $19/agent/mo (1-yr retention); Business $39/agent/mo; Enterprise $99/agent/mo',
+    limits: 'Cloud Hacker caps at 2 agents and 500 conversations/mo'
+  },
+  'jivochat': {
+    freeTier: '$0/mo Free (up to 5 agents, basic widget & messaging)',
+    paidFrom: 'Basic ~$28/agent/mo (annual); Professional ~$42/agent/mo; Enterprise ~$56/agent/mo',
+    limits: 'AI assistant and advanced integrations require paid plans or add-ons'
+  },
+  'tawk-to': {
+    freeTier: '$0/mo forever (live chat widget with "Powered by tawk.to" branding)',
+    paidFrom: 'Remove branding $29/mo; hired live chat agents from $1/hr',
+    limits: 'Free tier keeps visible tawk.to branding on the widget'
+  },
+  'glitchtip': {
+    freeTier: '$0/mo Free (or free self-hosted open source)',
+    paidFrom: 'Small $15/mo; Medium $50/mo; Large $250/mo',
+    limits: 'Higher event quotas, priority support, and BAA require paid plans'
+  },
+  'sentry': {
+    freeTier: '$0/mo Developer tier (limited error/event quota)',
+    paidFrom: 'Team $29/mo (unlimited users, $5/mo AI Seer credit); Business $89/mo',
+    limits: 'Monthly event volume and retention scale by plan'
+  },
+  'instatus': {
+    freeTier: '$0/mo (1 status page, 15 monitors, 2 people on call)',
+    paidFrom: 'Pro $20/mo (custom domain, 50 monitors, 20 on-call); Business $300/mo (SSO, 3 pages)',
+    limits: 'Custom domains and higher check frequency require Pro'
+  },
+  'linkok': {
+    freeTier: 'Limited free check/trial',
+    paidFrom: '$5–$10/mo (up to 100 pages); $10–$20/mo (up to 500 pages)',
+    limits: 'Pricing scales by max crawled pages and report frequency'
+  },
+  'pulsetic': {
+    freeTier: '$0/mo (10 monitors/heartbeats/domains)',
+    paidFrom: 'Solo $9/mo ($90/yr); Team $19/mo ($190/yr); Organization $49/mo ($490/yr)',
+    limits: 'Extra monitors $0.20 each; RUM pageviews $5 per 100K'
+  },
+  'ahasend': {
+    freeTier: '€0/mo (1,000 emails/mo, 1–7 day retention, no card)',
+    paidFrom: 'Pro €9/mo (25,000 emails/mo); Max €72/mo (100,000 emails/mo)',
+    limits: 'EU-hosted; retention windows and sending quotas scale by tier'
+  },
+  'resend': {
+    freeTier: '$0/mo Free tier (includes 3 inboxes)',
+    paidFrom: 'Pro/Scale plans available; add-ons: extra domains $20/mo, dedicated IP $30/mo, SSO $150/mo',
+    limits: 'Extra inboxes ($1/mo), domains, and dedicated IPs billed as add-ons'
+  },
+  'fluentcart': {
+    freeTier: 'No free Pro license shown (WordPress plugin)',
+    paidFrom: '1 Site $159/yr (reg. $199); 5 Sites $399/yr (reg. $499); 15 Sites $559/yr (reg. $699)',
+    limits: 'Annual licensing scaled by active site count'
+  },
+  'gumroad': {
+    freeTier: '$0/mo subscription (pay per sale only)',
+    paidFrom: 'Direct sales 10% + $0.50 (drops to 5% + $0.50 above $20K/mo); Discover marketplace 30% flat',
+    limits: 'Stripe/PayPal processing (~2.9% + $0.30) applies on top of direct sales'
+  },
+  'ko-fi': {
+    freeTier: '$0/mo (0% fee on one-time tips; 5% fee on shop, memberships & commissions)',
+    paidFrom: 'Ko-fi Gold $12/mo (0% platform fee across all payment types)',
+    limits: 'Standard Stripe/PayPal processing (~3% + $0.30) applies on top'
+  },
+  'paddle': {
+    freeTier: '$0/mo subscription (Merchant of Record pay-as-you-go)',
+    paidFrom: '5% + $0.50 per transaction (all-inclusive global tax/VAT & fraud protection)',
+    limits: 'Custom enterprise rates for high-volume or low-ticket (<$10) items'
+  },
+  'payhip': {
+    freeTier: '$0/mo Free Forever + 5% transaction fee',
+    paidFrom: 'Plus $29/mo (+2% fee); Pro $99/mo (0% platform fee)',
+    limits: 'Stripe/PayPal gateway processing (~2.9% + $0.30) applies on all plans'
+  },
+  'polar': {
+    freeTier: '$0/mo Starter + 5% + $0.50 per transaction',
+    paidFrom: 'Pro $20/mo (3.8% + $0.40); Growth $100/mo (3.6% + $0.35); Scale $400/mo (3.4% + $0.30)',
+    limits: '+1.5% on international cards; $15 dispute fee & standard Stripe payout fees apply'
+  },
+  'snipcart': {
+    freeTier: 'Free test mode only',
+    paidFrom: '2% of monthly sales (min $20/mo when sales are under $1,000/mo)',
+    limits: 'Minimum $20/mo fee applies below $1,000 in monthly sales'
+  },
+  'square': {
+    freeTier: '$0/mo per location (pay per transaction only)',
+    paidFrom: 'Plus $49/mo per location (30-day trial); Premium $149/mo per location',
+    limits: 'Standard card processing fees apply (e.g., 2.6%+ in-person)'
+  },
+  'stripe-payment-links': {
+    freeTier: '$0/mo subscription (pay per transaction only)',
+    paidFrom: '2.9% + $0.30 per successful domestic card transaction',
+    limits: 'Extra fees for international cards, currency conversion, and disputes'
+  },
+  'surecart': {
+    freeTier: '$0/mo (+2.9% platform transaction fee)',
+    paidFrom: 'Pro $199/yr (0% platform transaction fee); Lifetime one-time option available',
+    limits: 'Free plan charges a 2.9% transaction fee on top of payment processor fees'
+  },
+  'cartql': {
+    freeTier: '$0/mo forever (GraphQL & MCP APIs)',
+    paidFrom: 'Pro $29/mo (webhooks, analytics, priority support)',
+    limits: 'Webhooks and analytics require Pro'
+  },
+  'saleor': {
+    freeTier: 'Free sandbox / free open-source self-hosting',
+    paidFrom: 'Cloud Select $1,599/mo ($15,990/yr, up to $200K GMV/mo); Volume $3,999/mo ($39,990/yr)',
+    limits: '0.8% overage fee on orders exceeding monthly GMV cap'
+  },
+  'concord': {
+    freeTier: '$0/mo (up to 5K sessions/mo, 1 domain, 1 user, 1,000 actions/mo)',
+    paidFrom: 'Essentials $7/mo annual ($9/mo monthly, 5K sessions); Pro $29/mo annual ($35/mo monthly, 20K sessions)',
+    limits: 'Free plan excludes automated monthly cookie scans'
+  },
+  'cookiefirst': {
+    freeTier: '€0/mo Free (2-week trial on paid plans)',
+    paidFrom: 'Basic €9/mo (€99/yr, ~250K–300K pageviews soft limit); Plus €19/mo (€209/yr)',
+    limits: 'Pricing is per domain with pageview soft limits'
+  },
+  'iubenda': {
+    freeTier: 'Free starter/limited policy options',
+    paidFrom: 'Essentials €4.99–$5.99/site/mo (billed yearly); higher tiers up to €19.99–$24.99/site/mo',
+    limits: 'Overages charged at €0.05 per 1,000 pageviews past plan quota'
+  },
+  'meilisearch': {
+    freeTier: 'Free open-source self-hosted; 14-day Cloud trial',
+    paidFrom: 'Cloud from $14.88–$20/mo (XS instance, varies by region)',
+    limits: 'Managed Cloud scales by RAM, vCPU, and region'
+  },
+  'typesense': {
+    freeTier: 'Free open-source self-hosted',
+    paidFrom: 'Managed Cloud clusters from ~$21.60/mo (scales by RAM, vCPU, bandwidth & nodes)',
+    limits: 'Production HA clusters cost substantially more (~$120+/mo)'
+  },
+  'cloudflare-turnstile': {
+    freeTier: '$0/mo forever (unlimited challenges/verifications, 20 widgets, 10 hostnames/widget, 7-day analytics)',
+    paidFrom: 'Enterprise custom pricing (removes branding, adds Ephemeral IDs & any-hostname widgets)',
+    limits: 'Free tier retains Cloudflare branding and 7-day analytics history'
+  },
+  'blocs': {
+    freeTier: 'No free tier',
+    paidFrom: 'One-time: Standard $112.99 (1 Mac); Plus $179.99 (2 Macs); Pro $249.99 (3 Macs)',
+    limits: 'Mac desktop app; license count scales by edition'
+  },
+  'carrd': {
+    freeTier: '$0/mo (up to 3 basic sites on .carrd.co)',
+    paidFrom: 'Pro from $19/yr (custom domains, forms, embeds, more sites)',
+    limits: 'Custom domains, forms, and Google Analytics require Pro'
+  },
+  'dorik': {
+    freeTier: 'Free preview / trial options',
+    paidFrom: 'Essential $20.75/mo billed annually ($249/yr, 1 custom domain, 25 pages); Plus $41.50/mo ($498/yr)',
+    limits: 'Lifetime deal options appear periodically; pages/domains capped by tier'
+  },
+  'mobirise': {
+    freeTier: '$0/mo core desktop builder',
+    paidFrom: 'All-in-One KIT $149/yr (220+ premium themes & extensions)',
+    limits: 'Free version shows Mobirise branding unless removed with paid extensions'
+  },
+  'nicepage': {
+    freeTier: '$0/mo Starter',
+    paidFrom: 'Personal $6.75/mo; Business $12.75/mo; Pro $18.75/mo; Ultimate $31.75/mo (all billed annually)',
+    limits: 'Export formats, themes, and client features require paid tiers'
+  },
+  'pinegrow': {
+    freeTier: 'Free trial available',
+    paidFrom: 'Perpetual one-time license (1 yr updates) or monthly/annual subscription (includes Interactions/AI)',
+    limits: 'Exact pricing varies by edition (PRO, WP Builder) and seasonal promotions'
+  },
+  'rapidweaver': {
+    freeTier: 'Free trial available',
+    paidFrom: 'Elements Base / Classic from $99 (includes 1 year of updates)',
+    limits: 'macOS desktop app; annual update renewal optional'
+  },
+  'sitely': {
+    freeTier: 'Free limited preview',
+    paidFrom: 'One-time: Personal $79.99; Pro $119.99 (v8 updates, commercial/e-commerce/bookings)',
+    limits: 'macOS desktop app (formerly Sparkle); major version upgrades priced separately'
+  },
+  'siter-io': {
+    freeTier: '7-day free trial',
+    paidFrom: 'Solo $7/mo billed yearly ($8/mo monthly; 1 website, 2 seats; extra sites $4/mo)',
+    limits: 'Seats and additional websites billed separately'
+  },
+  'teleporthq': {
+    freeTier: '$0/mo Free (7-day Pro trial, no card required)',
+    paidFrom: 'Pro $14/mo; Premium $28/mo (billed yearly, 33% savings)',
+    limits: 'E-commerce and web app slots require Premium'
+  },
+  'tilda': {
+    freeTier: '$0/mo Free (1 website)',
+    paidFrom: 'Personal $10/mo annual ($15/mo monthly); Business $20/mo annual ($25/mo monthly; 5 sites + code export)',
+    limits: 'Static HTML code export requires the Business plan'
+  },
+  'webflow': {
+    freeTier: '$0/mo Starter workspace (webflow.io staging)',
+    paidFrom: 'Basic $15/mo billed yearly (300 static pages, 10 GB); CMS $25/mo billed yearly',
+    limits: 'Custom domains, CMS items, and bandwidth scale steeply by plan'
+  },
+  'plasmic': {
+    freeTier: '$0/mo forever (3 collaborators)',
+    paidFrom: 'Starter $39/mo billed yearly; Pro $103/mo yearly (4–10 collabs); Scale $399/mo yearly',
+    limits: 'Collaborator counts and production features scale by tier'
+  },
+  'formbricks': {
+    freeTier: '$0/mo forever (1 workspace, 100–250 responses/mo, unlimited seats; or free self-hosted)',
+    paidFrom: 'Pro $59/mo billed annually ($79/mo monthly; 1,000 responses/mo, ~$49/1K extra)',
+    limits: 'Branding removal, email follow-ups, and extra workspaces require Pro'
   }
 };
 
