@@ -13,6 +13,48 @@ const BLOG_CATEGORIES = [
 
 const BLOG_POSTS = [
   {
+    slug: '55-new-tools-3-new-categories-on-staticstack',
+    title: '55 New Tools and 3 New Categories Added to StaticStack',
+    description: 'StaticStack just added 55 new tools and 3 new categories—CDNs & Asset Libraries, Free DNS & SSL, and Privacy & Cookie Consent—bringing the directory to 265 static HTML tools.',
+    excerpt: 'Our biggest catalog update yet: 55 new static web tools and 3 brand-new categories, bringing StaticStack from 210 to 265 curated tools across 32 active categories.',
+    category: 'Updates & Community',
+    categorySlug: 'tutorials',
+    blogCategory: 'Updates & Community',
+    blogCategorySlug: 'updates',
+    date: '2026-12-20',
+    dateFormatted: 'December 20, 2026',
+    readTime: '4 min read',
+    author: 'StaticStack',
+    authorRole: 'Static Web Architecture',
+    coverAlt: 'StaticStack update adding 55 new static HTML tools and 3 new categories.',
+    tags: [
+      'StaticStack',
+      'update',
+      'new-tools',
+      'static-html-tools',
+      'cdns',
+      'contact-forms',
+      'headless-cms',
+      'analytics',
+      'free-dns',
+      'privacy'
+    ],
+    featuredToolSlugs: [
+      'jsdelivr',
+      'cdnjs',
+      'formsubmit',
+      'tinacms',
+      'umami',
+      'better-stack'
+    ],
+    toc: [
+      { id: '3-brand-new-categories', title: '3 Brand-New Categories' },
+      { id: 'highlights-across-existing-categories', title: 'Highlights Across Existing Categories' },
+      { id: 'why-this-matters-for-static-builders', title: 'Why This Matters for Static Builders' },
+      { id: 'help-shape-what-comes-next', title: 'Help Shape What Comes Next' }
+    ]
+  },
+  {
     slug: 'from-simple-idea-to-200-static-html-tools',
     title: 'From a Simple Idea to Over 200 Static HTML Tools',
     description: 'StaticStack started as a simple concept and has grown to over 200 static HTML tools helping builders create better websites with less CMS dependency.',

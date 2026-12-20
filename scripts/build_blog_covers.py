@@ -27,6 +27,14 @@ if os.path.exists(logo_path):
 
 ARTICLES = [
     {
+        'slug': '55-new-tools-3-new-categories-on-staticstack',
+        'category': 'Catalog Update',
+        'eyebrow': 'Now 265 Curated Static Tools',
+        'title': '55 New Tools &amp; 3 New Categories on <span class="accent-text">StaticStack</span>',
+        'desc': 'Introducing CDNs & Asset Libraries, Free DNS & SSL, and Privacy & Cookie Consent—plus 41 additions across existing categories.',
+        'pills': ['CDNs & Assets', 'Contact Forms', 'Headless CMS', 'Analytics', 'Free DNS']
+    },
+    {
         'slug': 'a-blueprint-for-beginners-on-static-html-websites',
         'category': 'Beginner Blueprint',
         'eyebrow': 'Step-by-Step Starter Guide',
