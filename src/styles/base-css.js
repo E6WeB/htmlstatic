@@ -3778,11 +3778,6 @@ const BASE_CSS = `
       padding: 1.25rem 1rem !important;
       gap: 0.85rem !important;
     }
-    .hero-stats-grid > div:last-child {
-      grid-column: 1 / -1;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border-color);
-    }
 
     /* Archive Filter Chips (Swipeable horizontally on touch) */
     .archive-filter-chips {

@@ -255,7 +255,7 @@ const homeContent = `
       </div>
     </div>
 
-    <div class="hero-stats-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:1.25rem; max-width:1040px; margin:0 auto; padding:1.75rem 2rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); text-align:center;">
+    <div class="hero-stats-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:1.25rem; max-width:1080px; margin:0 auto; padding:1.75rem 2rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); text-align:center;">
       <div>
         <div style="font-size:2rem; font-weight:800; color:var(--accent); margin-bottom:0.25rem;">${categories.length}</div>
         <div style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">Curated Categories</div>
@@ -276,8 +276,12 @@ const homeContent = `
         <div style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">Server Maintenance</div>
       </div>
       <div>
-        <div style="font-size:2rem; font-weight:800; color:var(--accent); margin-bottom:0.25rem;">100%</div>
-        <div style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">Free &amp; Open Source</div>
+        <div style="font-size:2rem; font-weight:800; color:var(--accent); margin-bottom:0.25rem;">${Math.round((allTools.filter(t => (t.badges || []).some(b => /free|open\s*source/i.test(b))).length / Math.max(allTools.length, 1)) * 100)}%</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">With a Free Tier</div>
+      </div>
+      <div>
+        <div style="font-size:2rem; font-weight:800; color:var(--accent); margin-bottom:0.25rem;">${blogPosts.length}</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">Blog Posts</div>
       </div>
     </div>
   </section>
