@@ -4693,6 +4693,61 @@ const BASE_CSS = `
       margin-top: 0.15rem;
     }
   }
+
+  /* Pure CSS FAQ Accordion on Tool Pages */
+  .tool-faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .tool-faq-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tool-faq-item[open] {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm, 0 1px 4px rgba(0, 0, 0, 0.05));
+  }
+  .tool-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.9rem 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    user-select: none;
+  }
+  .tool-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .tool-faq-item summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .tool-faq-item[open] summary::after {
+    content: '−';
+  }
+  .tool-faq-answer {
+    padding: 0 1.1rem 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--border-color);
+  }
+  .tool-faq-answer p {
+    margin: 0.75rem 0 0;
+  }
 `;
 
 function getMinifiedBaseCss() {

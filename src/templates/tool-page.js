@@ -66,7 +66,7 @@ function renderToolSupplementalHtml({ tool, allCategories, cleanMd, isOnline, he
       <thead>
         <tr>
           <th>Tool</th>
-          <th>Pricing / License</th>
+          <th>Terms</th>
           <th>Summary</th>
         </tr>
       </thead>
@@ -81,17 +81,181 @@ function renderToolSupplementalHtml({ tool, allCategories, cleanMd, isOnline, he
     ? `Popular alternatives in <a href="../../category/${escapeHtml(tool.categorySlug)}/">${escapeHtml(tool.categoryTitle)}</a> include ${altNames}.`
     : `Browse the <a href="../../category/${escapeHtml(tool.categorySlug)}/">${escapeHtml(tool.categoryTitle)}</a> category for related tools.`;
 
+  const CATEGORY_CONS = {
+    'ai-content-creation': [
+      'Generated copy usually needs human editing for accuracy and brand voice',
+      'Usage quotas and rate limits apply on free or starter tiers'
+    ],
+    'ai-models': [
+      'API costs scale quickly with large prompts or high traffic',
+      'Responses can still hallucinate and need validation for critical content'
+    ],
+    'analytics-privacy': [
+      'Ad blockers may still filter client-side analytics scripts',
+      'Privacy-first tools intentionally skip detailed user-level tracking'
+    ],
+    'authentication-users': [
+      'Adds an external identity dependency to an otherwise static site',
+      'MAU caps and SSO/enterprise features often trigger paid tiers'
+    ],
+    'booking-scheduling': [
+      'Embedded booking widgets can add noticeable third-party JS weight',
+      'Custom branding and team routing usually require paid plans'
+    ],
+    'browser-extensions': [
+      'Limited to supported desktop browsers rather than universal web embeds',
+      'Requires installing and keeping an extension up to date'
+    ],
+    'cdns-asset-libraries': [
+      'Relies on an external CDN—assets fail if blocked or offline',
+      'Unpinned URLs can introduce unexpected breaking changes'
+    ],
+    'colors-accessibility': [
+      'Palettes still need real-world testing across light and dark themes',
+      'Automated contrast checks do not replace full accessibility audits'
+    ],
+    'comments-community': [
+      'Comment embeds add moderation overhead and spam management',
+      'GitHub-based widgets require visitors to have a GitHub account'
+    ],
+    'contact-forms': [
+      'Monthly submission caps apply on most free plans',
+      'Still needs spam filtering (honeypot, Turnstile, or CAPTCHA) for public forms'
+    ],
+    'content-management': [
+      'Git-based or API CMS setups require initial schema and build-hook setup',
+      'Headless platforms add an external service to monitor during builds'
+    ],
+    'css-components': [
+      'Prebuilt styles can look generic without custom theme overrides',
+      'Loading the full stylesheet may include unused CSS on simple pages'
+    ],
+    'database-storage': [
+      'Moves beyond pure static hosting by introducing data state and API keys',
+      'Row/storage limits and cold starts apply on free serverless tiers'
+    ],
+    'development-tools': [
+      'Learning curve and setup time vary across local toolchains',
+      'Desktop apps and editors require periodic updates to stay current'
+    ],
+    'favicons-app-icons': [
+      'Low-resolution source logos will look blurry across larger touch icons',
+      'Browser caching can delay seeing newly updated favicons immediately'
+    ],
+    'free-dns-ssl': [
+      'DNS misconfigurations can temporarily take your site or email offline',
+      'Free DNS plans generally offer fewer SLAs or advanced routing rules'
+    ],
+    'hosting-deployment': [
+      'Build minutes, bandwidth, and commercial-use caps apply on free tiers',
+      'Platform-specific config files can add minor lock-in when migrating'
+    ],
+    'html-templates': [
+      'Popular templates need customization so your site does not look cookie-cutter',
+      'Older templates may rely on outdated CSS/JS libraries worth trimming'
+    ],
+    'icons-svg-libraries': [
+      'Mixing icons from different packs can break visual consistency',
+      'Large icon font bundles hurt load times compared to cherry-picked inline SVGs'
+    ],
+    'images-optimization': [
+      'External image proxies depend on third-party uptime and rate limits',
+      'Aggressive compression can degrade fine detail or gradients if overdone'
+    ],
+    'interactive-scripts': [
+      'Extra animation or widget scripts can hurt Core Web Vitals if not lazy-loaded',
+      'Heavy motion effects need `prefers-reduced-motion` fallbacks'
+    ],
+    'live-chat': [
+      'Third-party chat widgets add noticeable JavaScript and network requests',
+      'Requires someone monitoring incoming chats to be effective'
+    ],
+    'maps-geolocation': [
+      'Map tile quotas and API keys must be managed carefully on busy sites',
+      'Interactive map bundles can be heavy on low-powered mobile devices'
+    ],
+    'media-players': [
+      'Self-hosted video files quickly consume bandwidth on static hosts',
+      'Custom players add extra JavaScript compared to native `<video>`/`<audio>`'
+    ],
+    'monitoring-errors': [
+      'Client-side SDKs can be blocked by privacy extensions or ad blockers',
+      'Alert limits, check intervals, or log retention are capped on free plans'
+    ],
+    'newsletters-email': [
+      'Custom sending domains require SPF/DKIM/DMARC DNS configuration',
+      'Strict deliverability rules and monthly send caps apply on free tiers'
+    ],
+    'payments-ecommerce': [
+      'Payment processors charge per-transaction fees even with zero monthly cost',
+      'Full checkout flows still rely on hosted redirects or third-party scripts'
+    ],
+    'privacy-cookie-consent': [
+      'Cookie banners add visual friction if your site does not actually track users',
+      'Compliance templates do not replace legal advice for regulated industries'
+    ],
+    'search': [
+      'Client-side search indexes can grow large on sites with thousands of pages',
+      'Hosted search tiers charge quickly as record counts and queries scale'
+    ],
+    'security-spam-protection': [
+      'Visible challenges can add friction for legitimate visitors if misconfigured',
+      'Server-side token verification requires a serverless function or form backend'
+    ],
+    'site-builder': [
+      'Visual exports can produce heavier markup than hand-coded HTML',
+      'Hosted builders may restrict portability or custom code on lower tiers'
+    ],
+    'static-site-generators': [
+      'Adds a local build step and dependency maintenance compared to plain HTML',
+      'Templating syntax and plugin ecosystems have an initial learning curve'
+    ],
+    'stock-photos-illustrations': [
+      'Widely used free assets can appear on many other websites',
+      'Large source files should be resized and converted to WebP before publishing'
+    ],
+    'surveys-feedback': [
+      'Response caps or branding badges typically apply on free tiers',
+      'Embedded widgets rely on external scripts loading cleanly'
+    ],
+    'tutorials': [
+      'External guides and videos can become outdated as tools evolve',
+      'Requires hands-on follow-through to adapt examples to your own stack'
+    ],
+    'typography-fonts': [
+      'Custom webfonts add payload and can cause layout shift without `font-display: swap`',
+      'External font CDNs add a third-party request unless you self-host `.woff2` files'
+    ]
+  };
+
+  // Extract up to 2 real highlights from the tool's own markdown
+  const extractedPros = [];
+  const hlMatch = (cleanMd || '').match(/##\s+Key Highlights(?:\s*&\s*Features)?\s*\n+([\s\S]*?)(?=\n+---|\n+##|$)/i);
+  if (hlMatch) {
+    for (const line of hlMatch[1].split(/\r?\n/)) {
+      const bm = line.match(/^[-*]\s+(.+)/);
+      if (!bm) continue;
+      const plain = bm[1]
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .trim();
+      if (plain) extractedPros.push(plain);
+      if (extractedPros.length >= 2) break;
+    }
+  }
+
   let pricingPro = 'Free to get started for static site builds';
-  let pricingCon = 'Advanced features or higher usage may require configuration';
+  let pricingCon = 'Advanced features or higher usage may require extra setup';
   if (/open source/i.test(pricingLabel)) {
-    pricingPro = 'Open source license—free to inspect, customize, or self-host';
-    pricingCon = 'Self-hosting or custom builds require basic setup';
+    pricingPro = 'Open-source license—free to inspect, customize, or self-host';
+    pricingCon = 'Self-hosting or custom builds require basic setup and upkeep';
   } else if (/^free$/i.test(pricingLabel)) {
-    pricingPro = '100% free to use with no paid-tier lock-in';
+    pricingPro = 'Free to use with no paid-tier lock-in';
     pricingCon = 'Fewer enterprise SLAs or dedicated support guarantees';
   } else if (/freemium/i.test(pricingLabel)) {
-    pricingPro = 'Generous free tier for testing and small static sites';
-    pricingCon = 'Higher traffic, seats, or limits require a paid upgrade';
+    pricingPro = 'Free starter tier for testing and small static sites';
+    pricingCon = 'Higher traffic, seats, or usage limits require a paid upgrade';
   } else if (/paid/i.test(pricingLabel)) {
     pricingPro = 'Dedicated commercial hosting, support, and reliability';
     pricingCon = 'Paid plans only—no permanent free tier for ongoing use';
@@ -107,6 +271,25 @@ function renderToolSupplementalHtml({ tool, allCategories, cleanMd, isOnline, he
       <li><strong>Paid Plans:</strong> ${escapeHtml(pricingDetails.paidFrom)}</li>
       <li><strong>Key Limits:</strong> ${escapeHtml(pricingDetails.limits)}</li>`
     : '';
+
+  // Build unique Pros (tool highlights + pricing pro) and honest Cons (pricing limits + category trade-offs)
+  const prosList = [...extractedPros, pricingPro].slice(0, 3);
+  const catCons = CATEGORY_CONS[tool.categorySlug] || [
+    'May need configuration to match your exact static workflow',
+    'Relies on external docs or updates as web standards evolve'
+  ];
+  const consList = [];
+  if (pricingDetails && pricingDetails.limits) {
+    consList.push(pricingDetails.limits);
+  }
+  consList.push(pricingCon, ...catCons);
+  const finalCons = consList.slice(0, 3);
+
+  const proConRows = [0, 1, 2].map(i => `
+        <tr>
+          <td>${escapeHtml(prosList[i] || '')}</td>
+          <td>${escapeHtml(finalCons[i] || '')}</td>
+        </tr>`).join('');
 
   return `
     <hr>
@@ -125,28 +308,30 @@ function renderToolSupplementalHtml({ tool, allCategories, cleanMd, isOnline, he
           <th>Cons</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td>${escapeHtml(pricingPro)}</td>
-          <td>${escapeHtml(pricingCon)}</td>
-        </tr>
-        <tr>
-          <td>Works cleanly with static HTML &amp; Jamstack sites with zero backend bloat</td>
-          <td>External services or scripts still depend on third-party uptime</td>
-        </tr>
-        <tr>
-          <td>Curated under ${escapeHtml(tool.categoryTitle)} for easy discovery</td>
-          <td>May require comparing ${siblings.length > 0 ? 'sibling tools' : 'alternatives'} to match exact project limits</td>
-        </tr>
+      <tbody>${proConRows}
       </tbody>
     </table>
     ${comparisonHtml}
     <hr>
     <h2>FAQ</h2>
-    <p><strong>Is ${escapeHtml(tool.name)} free to use?</strong><br>${pricingAnswer}</p>
-    <p><strong>Does ${escapeHtml(tool.name)} work with static HTML websites?</strong><br>Yes. ${escapeHtml(tool.name)} is curated specifically for static HTML and Jamstack builds without server maintenance.</p>
-    <p><strong>What category does ${escapeHtml(tool.name)} belong to?</strong><br>It is listed under <a href="../../category/${escapeHtml(tool.categorySlug)}/">${escapeHtml(tool.categoryTitle)}</a>.</p>
-    <p><strong>What are good alternatives to ${escapeHtml(tool.name)}?</strong><br>${altAnswer}</p>
+    <div class="tool-faq-accordion">
+      <details class="tool-faq-item">
+        <summary>Is ${escapeHtml(tool.name)} free to use?</summary>
+        <div class="tool-faq-answer"><p>${pricingAnswer}</p></div>
+      </details>
+      <details class="tool-faq-item">
+        <summary>Does ${escapeHtml(tool.name)} work with static HTML websites?</summary>
+        <div class="tool-faq-answer"><p>Yes. ${escapeHtml(tool.name)} is curated specifically for static HTML and Jamstack builds without server maintenance.</p></div>
+      </details>
+      <details class="tool-faq-item">
+        <summary>What category does ${escapeHtml(tool.name)} belong to?</summary>
+        <div class="tool-faq-answer"><p>It is listed under <a href="../../category/${escapeHtml(tool.categorySlug)}/">${escapeHtml(tool.categoryTitle)}</a>.</p></div>
+      </details>
+      <details class="tool-faq-item">
+        <summary>What are good alternatives to ${escapeHtml(tool.name)}?</summary>
+        <div class="tool-faq-answer"><p>${altAnswer}</p></div>
+      </details>
+    </div>
     <hr>
     <h2>Verdict</h2>
     <p><strong>${escapeHtml(tool.name)}</strong> is a solid fit for static site builders looking for ${escapeHtml((tool.description || 'a lightweight static web tool').replace(/\.$/, '').toLowerCase())} under a <strong>${escapeHtml(pricingLabel)}</strong> model. Compare it against other <a href="../../category/${escapeHtml(tool.categorySlug)}/">${escapeHtml(tool.categoryTitle)}</a> options before locking in your stack.</p>
