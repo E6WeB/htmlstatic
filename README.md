@@ -2189,8 +2189,8 @@ Visual website builders, desktop editors, and static-first frameworks for buildi
   </tr>
   <tr>
     <td><a href="tools/site-builder/instatic.md">Instatic</a></td>
-    <td>Free, browser-based visual website builder created by Core Framework developers</td>
-    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td>Visual website builder with free MIT core and costly Pro tier (Pro not recommended)</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://instatic.com/" target="_blank" rel="noopener noreferrer">instatic.com</a></td>
   </tr>
   <tr>

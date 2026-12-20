@@ -151,6 +151,11 @@ const TOOL_PRICING = {
     paidFrom: 'None (no paid tiers or SaaS fees)',
     limits: 'Runs locally on your machine against your own Git/Astro repo'
   },
+  'instatic': {
+    freeTier: '$0 (MIT-licensed web editor, unlimited sites & users, collaboration, CLI)',
+    paidFrom: 'Pro $19/mo ($190/yr or $570 one-time); Team starts at 3 seats ($156/seat/yr or $468/seat one-time)',
+    limits: 'Pro tier (Desktop app, templates, support, premium plugins) is very expensive — not recommended'
+  },
   'firebase-firestore': {
     freeTier: '$0/mo Spark (1 GiB storage, 50K reads/day, 20K writes/day, 20K deletes/day, 10 GiB/mo egress)',
     paidFrom: 'Blaze pay-as-you-go above free daily quotas',
