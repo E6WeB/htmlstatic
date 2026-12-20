@@ -2574,17 +2574,25 @@ function getNewToolsHtml(ctx) {
 }
 
 function getPrivacyHtml(ctx) {
-  const { renderLayout, ICONS } = ctx;
+  const { renderLayout, ICONS, allTools, cachedViewsMap, getToolSiteIcon } = ctx;
 
   const privacyContent = `
-  <section class="legal-page-section">
-    <div class="legal-cards-grid">
-      <article class="legal-card markdown-body">
+  <div class="tool-page-layout" style="padding: 0 0 2.5rem;">
+    <div class="tool-page-main">
+      <section class="legal-page-section">
+    <div class="legal-filter-bar" role="tablist" aria-label="Privacy Policy Section Filters">
+      <button type="button" class="legal-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Sections (6)</button>
+      <button type="button" class="legal-filter-btn" data-filter="data" role="tab" aria-selected="false">Data &amp; Cookies</button>
+      <button type="button" class="legal-filter-btn" data-filter="third-party" role="tab" aria-selected="false">Third Parties</button>
+      <button type="button" class="legal-filter-btn" data-filter="rights" role="tab" aria-selected="false">Deletion &amp; Contact</button>
+    </div>
+    <div class="legal-cards-grid" data-legal-filter-grid>
+      <article class="legal-card markdown-body" data-category="data">
         <div class="legal-card-header"><span class="legal-card-num">1</span><h2>Overview</h2></div>
         <p>StaticStack (<strong>staticstack.app</strong>) is a curated directory and community resource for static HTML and Jamstack web development. We respect your privacy and collect only the minimum information required to operate community features.</p>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="data">
         <div class="legal-card-header"><span class="legal-card-num">2</span><h2>Information We Collect</h2></div>
         <ul>
           <li><strong>OAuth Account Information:</strong> If you choose to sign in with GitHub or Facebook, we receive your public profile identifier, display name, username/handle (if provided), and profile avatar URL. We do not receive or store your third-party password.</li>
@@ -2594,7 +2602,7 @@ function getPrivacyHtml(ctx) {
         </ul>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="data">
         <div class="legal-card-header"><span class="legal-card-num">3</span><h2>How We Use Information</h2></div>
         <ul>
           <li>To authenticate your session for the Community Forum, Tool Comments, and My Static Stack.</li>
@@ -2603,12 +2611,12 @@ function getPrivacyHtml(ctx) {
         </ul>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="third-party">
         <div class="legal-card-header"><span class="legal-card-num">4</span><h2>Third-Party Services</h2></div>
         <p>StaticStack integrates with third-party authentication providers (such as GitHub and Meta/Facebook Login) when you explicitly click a sign-in button. External tool websites linked from directory listings are governed by their own privacy policies.</p>
       </article>
 
-      <article class="legal-card markdown-body" id="data-deletion">
+      <article class="legal-card markdown-body" id="data-deletion" data-category="rights">
         <div class="legal-card-header"><span class="legal-card-num">5</span><h2>User Data Deletion Instructions</h2></div>
         <p>You can remove your data or disconnect StaticStack at any time:</p>
         <ol>
@@ -2618,13 +2626,37 @@ function getPrivacyHtml(ctx) {
         </ol>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="rights">
         <div class="legal-card-header"><span class="legal-card-num">6</span><h2>Contact</h2></div>
         <p>If you have questions about this Privacy Policy or data deletion, please reach out through our <a href="/contact">Contact Page</a>.</p>
       </article>
     </div>
     <p class="legal-updated">Last Updated: <strong>11.20.26</strong></p>
-  </section>
+      </section>
+    </div>
+
+    ${renderPostSidebar({ allTools, cachedViewsMap, getToolSiteIcon, rootPath: '/' })}
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.legal-filter-btn');
+      var cards = document.querySelectorAll('[data-legal-filter-grid] .legal-card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
   `;
 
   return renderLayout({
@@ -2651,22 +2683,30 @@ function getPrivacyHtml(ctx) {
 }
 
 function getTosHtml(ctx) {
-  const { renderLayout, ICONS } = ctx;
+  const { renderLayout, ICONS, allTools, cachedViewsMap, getToolSiteIcon } = ctx;
 
   const tosContent = `
-  <section class="legal-page-section">
-    <div class="legal-cards-grid">
-      <article class="legal-card markdown-body">
+  <div class="tool-page-layout" style="padding: 0 0 2.5rem;">
+    <div class="tool-page-main">
+      <section class="legal-page-section">
+    <div class="legal-filter-bar" role="tablist" aria-label="Terms of Service Section Filters">
+      <button type="button" class="legal-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Sections (6)</button>
+      <button type="button" class="legal-filter-btn" data-filter="terms" role="tab" aria-selected="false">Terms &amp; Content</button>
+      <button type="button" class="legal-filter-btn" data-filter="community" role="tab" aria-selected="false">Community</button>
+      <button type="button" class="legal-filter-btn" data-filter="liability" role="tab" aria-selected="false">Liability &amp; Contact</button>
+    </div>
+    <div class="legal-cards-grid" data-legal-filter-grid>
+      <article class="legal-card markdown-body" data-category="terms">
         <div class="legal-card-header"><span class="legal-card-num">1</span><h2>Acceptance of Terms</h2></div>
         <p>By accessing or using StaticStack (<strong>staticstack.app</strong>), you agree to be bound by these Terms of Service and our <a href="/privacy">Privacy Policy</a>.</p>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="terms">
         <div class="legal-card-header"><span class="legal-card-num">2</span><h2>Directory &amp; Third-Party Tools</h2></div>
         <p>StaticStack is a curated directory of static HTML tools, templates, APIs, and resources. External tools and services linked on StaticStack are operated by independent third parties and are subject to their own terms, pricing, and availability.</p>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="community">
         <div class="legal-card-header"><span class="legal-card-num">3</span><h2>User Accounts &amp; Community Conduct</h2></div>
         <ul>
           <li>You may sign in using supported OAuth providers (such as GitHub or Facebook) to save tools to <em>My Static Stack</em>, comment on tool pages, and participate in the Community Forum.</li>
@@ -2675,23 +2715,47 @@ function getTosHtml(ctx) {
         </ul>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="terms">
         <div class="legal-card-header"><span class="legal-card-num">4</span><h2>Intellectual Property</h2></div>
         <p>Original StaticStack guides, curation, and site design remain the property of StaticStack / E6WeB unless otherwise noted under open-source licensing. Third-party trademarks, logos, and product names belong to their respective owners.</p>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="liability">
         <div class="legal-card-header"><span class="legal-card-num">5</span><h2>Disclaimer &amp; Limitation of Liability</h2></div>
         <p>StaticStack is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind. We are not liable for any damages arising from your use of StaticStack or third-party tools listed in the directory.</p>
       </article>
 
-      <article class="legal-card markdown-body">
+      <article class="legal-card markdown-body" data-category="liability">
         <div class="legal-card-header"><span class="legal-card-num">6</span><h2>Changes &amp; Contact</h2></div>
         <p>We may update these Terms of Service from time to time. Questions can be sent via our <a href="/contact">Contact Page</a>.</p>
       </article>
     </div>
     <p class="legal-updated">Last Updated: <strong>11.20.26</strong></p>
-  </section>
+      </section>
+    </div>
+
+    ${renderPostSidebar({ allTools, cachedViewsMap, getToolSiteIcon, rootPath: '/' })}
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.legal-filter-btn');
+      var cards = document.querySelectorAll('[data-legal-filter-grid] .legal-card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
   `;
 
   return renderLayout({

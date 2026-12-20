@@ -4751,9 +4751,7 @@ const BASE_CSS = `
 
   /* Legal Pages (Privacy & Terms) Card Layout */
   .legal-page-section {
-    padding: 1rem 0 4rem;
-    max-width: 960px;
-    margin: 0 auto;
+    padding: 0;
   }
   .legal-updated {
     font-size: 0.85rem;
@@ -4761,10 +4759,38 @@ const BASE_CSS = `
     text-align: right;
     margin: 1.25rem 0 0;
   }
+  .legal-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+  }
+  .legal-filter-btn {
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.825rem;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .legal-filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-main);
+  }
+  .legal-filter-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+  }
   .legal-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.15rem;
   }
   .legal-card {
     background: var(--bg-surface);
@@ -4811,6 +4837,37 @@ const BASE_CSS = `
     .legal-card {
       padding: 1.25rem;
     }
+  }
+
+  /* Sidebar Resources 2-Column Widget */
+  .sidebar-resources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.75rem;
+  }
+  .sidebar-resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.2rem 0;
+    transition: color 0.15s ease;
+  }
+  .sidebar-resource-link svg {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+  .sidebar-resource-link:hover {
+    color: var(--accent);
+  }
+  .sidebar-resource-link:hover svg {
+    color: var(--accent);
   }
 `;
 

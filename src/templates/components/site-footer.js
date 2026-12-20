@@ -53,11 +53,11 @@ function renderSiteFooter({ allTools = null, categories = null, rootPath = '', s
           <p class="footer-desc">
             Community-curated tools, APIs, and services for building modern static websites with zero backend bloat.
           </p>
-          <div class="footer-pill-badge">
-            <span class="status-dot"></span>
-            <span>${toolCount} Tools &bull; ${catCount} Categories</span>
-          </div>
-          <div style="margin-top:0.75rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin-top:0.75rem;">
+            <div class="footer-pill-badge" style="margin:0;">
+              <span class="status-dot"></span>
+              <span>${toolCount} Tools &bull; ${catCount} Categories</span>
+            </div>
             <a href="https://github.com/E6WeB/htmlstatic" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="display:inline-flex; align-items:center; gap:0.4rem;">
               ${ICONS.github}
               <span>Star on GitHub</span>
@@ -92,13 +92,10 @@ function renderSiteFooter({ allTools = null, categories = null, rootPath = '', s
           <h4>Community &amp; Info</h4>
           <ul class="footer-links">
             <li><a href="https://github.com/E6WeB/htmlstatic" target="_blank" rel="noopener noreferrer">GitHub Repository ${ICONS.external}</a></li>
-            <li><a href="https://www.facebook.com/groups/dynamicwebsites" target="_blank" rel="noopener noreferrer">Dynamic Websites Group ${ICONS.external}</a></li>
             <li><a href="https://www.facebook.com/groups/staticshark" target="_blank" rel="noopener noreferrer">StaticStack Official Group ${ICONS.external}</a></li>
-            <li><a href="${rootPath}thankyou">Thank You &amp; Credits</a></li>
             <li><a href="${rootPath}contact">Contact</a></li>
             <li><a href="${rootPath}privacy">Privacy Policy</a></li>
             <li><a href="${rootPath}tos">Terms of Service</a></li>
-            <li><a href="${rootPath}stats" rel="nofollow">Site Stats</a></li>
           </ul>
         </div>
       </div>

@@ -136,6 +136,35 @@ function renderFacebookCommunityWidget() {
   `.trim();
 }
 
+function renderResourcesSidebarWidget(rootPath = '/') {
+  return `
+  <div class="sidebar-widget">
+    <div class="sidebar-widget-header">
+      <span style="color:var(--accent); display:inline-flex; align-items:center;">${ICONS.compass || ICONS.globe}</span>
+      <h4 class="sidebar-widget-title">Resources</h4>
+    </div>
+    <div class="sidebar-widget-body">
+      <div class="sidebar-resources-grid">
+        <a href="${rootPath}archive" class="sidebar-resource-link">${ICONS.archive}<span>Archive</span></a>
+        <a href="${rootPath}blog" class="sidebar-resource-link">${ICONS.bookOpen || ICONS.book}<span>Blog</span></a>
+        <a href="${rootPath}community/" class="sidebar-resource-link">${ICONS.users}<span>Community</span></a>
+        <a href="${rootPath}contact" class="sidebar-resource-link">${ICONS.mail}<span>Contact Us</span></a>
+        <a href="${rootPath}submit" class="sidebar-resource-link">${ICONS.plusCircle}<span>Submit Tool</span></a>
+        <a href="${rootPath}contribute" class="sidebar-resource-link">${ICONS.gitPullRequest}<span>Contribute</span></a>
+        <a href="${rootPath}tos" class="sidebar-resource-link">${ICONS.info}<span>TOS</span></a>
+        <a href="${rootPath}privacy" class="sidebar-resource-link">${ICONS.shield}<span>Privacy</span></a>
+        <a href="${rootPath}thankyou" class="sidebar-resource-link">${ICONS.heart}<span>Credits</span></a>
+        <a href="${rootPath}stats" class="sidebar-resource-link">${ICONS.poll || ICONS.zap}<span>Site Stats</span></a>
+        <a href="https://github.com/E6WeB/htmlstatic" target="_blank" rel="noopener noreferrer" class="sidebar-resource-link">${ICONS.github}<span>GitHub</span></a>
+        <a href="${rootPath}sitemap.xml" class="sidebar-resource-link">${ICONS.globe}<span>Sitemap</span></a>
+        <a href="https://www.facebook.com/groups/staticshark" target="_blank" rel="noopener noreferrer" class="sidebar-resource-link">${ICONS.facebook}<span>Official Group</span></a>
+        <a href="https://www.facebook.com/groups/dynamicwebsites" target="_blank" rel="noopener noreferrer" class="sidebar-resource-link">${ICONS.facebook}<span>Dynamic Web</span></a>
+      </div>
+    </div>
+  </div>
+  `.trim();
+}
+
 function renderPostSidebar({ allTools = [], cachedViewsMap = {}, getToolSiteIcon = null, rootPath = '/' } = {}) {
   const featuredTools = [...allTools]
     .map(tool => {
@@ -204,6 +233,8 @@ function renderPostSidebar({ allTools = [], cachedViewsMap = {}, getToolSiteIcon
         ${renderKnowGreatToolWidget(`${rootPath}submit`)}
 
         ${renderFacebookCommunityWidget()}
+
+        ${renderResourcesSidebarWidget(rootPath)}
       </aside>
   `.trim();
 }
@@ -213,6 +244,7 @@ module.exports = {
   renderEmbedBadgeWidget,
   renderKnowGreatToolWidget,
   renderFacebookCommunityWidget,
+  renderResourcesSidebarWidget,
   renderPostSidebar
 };
 
