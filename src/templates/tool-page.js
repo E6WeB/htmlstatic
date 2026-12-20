@@ -8,7 +8,7 @@ const { marked } = require('marked');
 const { ICONS, CATEGORY_ICONS, escapeHtml, renderStackSaveBtn } = require('../data/icons');
 const { TOOL_PRICING } = require('../data/tool-pricing');
 const { renderSidebarDonationWidget } = require('./sidebar-donation');
-const { renderBlogPostsSidebarWidget, renderEmbedBadgeWidget, renderKnowGreatToolWidget, renderFacebookCommunityWidget } = require('./components/sidebar-shared');
+const { renderBlogPostsSidebarWidget, renderEmbedBadgeWidget, renderKnowGreatToolWidget, renderFacebookCommunityWidget, renderResourcesSidebarWidget } = require('./components/sidebar-shared');
 
 let linkHealthCache = null;
 function getLinkHealthMap(rootDir) {
@@ -907,6 +907,8 @@ function renderToolPage({
           ${renderKnowGreatToolWidget('../../submit')}
 
           ${renderFacebookCommunityWidget()}
+
+        ${renderResourcesSidebarWidget('../../')}
         </aside>
       </div>
     `

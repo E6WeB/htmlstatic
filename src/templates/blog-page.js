@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { ICONS, CATEGORY_ICONS, escapeHtml } = require('../data/icons');
 const { renderSidebarDonationWidget } = require('./sidebar-donation');
-const { renderEmbedBadgeWidget, renderKnowGreatToolWidget, renderFacebookCommunityWidget } = require('./components/sidebar-shared');
+const { renderEmbedBadgeWidget, renderKnowGreatToolWidget, renderFacebookCommunityWidget, renderResourcesSidebarWidget } = require('./components/sidebar-shared');
 
 function loadBlogViewsMap() {
   try {
@@ -355,6 +355,8 @@ function renderBlogArticlePage({
         ${renderKnowGreatToolWidget(`${rootPath}submit`)}
 
         ${renderFacebookCommunityWidget()}
+
+        ${renderResourcesSidebarWidget('../../')}
       </aside>
     </div>
   `;
