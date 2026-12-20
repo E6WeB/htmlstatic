@@ -28,11 +28,11 @@ if os.path.exists(logo_path):
 ARTICLES = [
     {
         'slug': '55-new-tools-3-new-categories-on-staticstack',
-        'category': 'Catalog Update',
-        'eyebrow': 'Now 265 Curated Static Tools',
-        'title': '55 New Tools &amp; 3 New Categories on <span class="accent-text">StaticStack</span>',
-        'desc': 'Introducing CDNs & Asset Libraries, Free DNS & SSL, and Privacy & Cookie Consent—plus 41 additions across existing categories.',
-        'pills': ['CDNs & Assets', 'Contact Forms', 'Headless CMS', 'Analytics', 'Free DNS']
+        'category': 'Milestone Update',
+        'eyebrow': 'Now 306 Curated Static Tools',
+        'title': 'From 210 to Over <span class="accent-text">300 Tools</span>',
+        'desc': 'Added 96 new static HTML tools and 7 new categories—CDNs, Icons, Favicons, Colors, Free DNS, Privacy, and Stock Illustrations.',
+        'pills': ['36 Categories', '306 Tools', 'CDNs & Icons', 'Headless CMS', 'Forms & Auth']
     },
     {
         'slug': 'a-blueprint-for-beginners-on-static-html-websites',

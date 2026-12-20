@@ -172,6 +172,24 @@ function renderToolPage({
   const initialLikes = (cachedLikesMap && cachedLikesMap[toolSlugPath] !== undefined)
     ? Number(cachedLikesMap[toolSlugPath])
     : 0;
+  let dateAddedFormatted = '';
+  try {
+    const manifestPath = path.join(rootDir, 'asset', 'json', 'tool-added-dates.json');
+    if (fs.existsSync(manifestPath)) {
+      const addedDates = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const normRel = String(tool.relPath || '').replace(/\\/g, '/');
+      const iso = addedDates[normRel];
+      if (iso) {
+        const dt = new Date(iso);
+        if (!Number.isNaN(dt.getTime())) {
+          const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+          const dd = String(dt.getUTCDate()).padStart(2, '0');
+          const yy = String(dt.getUTCFullYear()).slice(-2);
+          dateAddedFormatted = `${mm}.${dd}.${yy}`;
+        }
+      }
+    }
+  } catch (_) {}
   let cleanMd = tool.rawMd || `# ${tool.name}\n\n> ${tool.description}\n\n- **Website**: ${tool.websiteUrl}`;
   // Strip trailing markdown navigation links
   cleanMd = cleanMd.replace(/\n+---\s*\n+\[.*?Back to[\s\S]*$/i, '').trimEnd();
@@ -470,7 +488,7 @@ function renderToolPage({
           ${escapeHtml(tool.categoryTitle)}
         </a>
       `,
-      icon: getToolSiteIcon(tool, 26),
+      icon: getToolSiteIcon(tool, 36),
       title: escapeHtml(tool.name),
       subtext: escapeHtml(tool.tagline || tool.description),
       actions: `
@@ -495,6 +513,12 @@ function renderToolPage({
             <strong>Category:</strong>
             <a href="../../archive#${tool.categorySlug}">${escapeHtml(tool.categoryTitle)}</a>
           </div>
+          ${dateAddedFormatted ? `
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <span style="color:var(--text-subtle); display:inline-flex;">${ICONS.calendar || '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'}</span>
+            <strong>Date Added:</strong>
+            <span style="font-weight:600; color:var(--text-main); font-variant-numeric:tabular-nums;">${dateAddedFormatted}</span>
+          </div>` : ''}
           <div style="display:flex; align-items:center; gap:0.4rem;">
             <span style="color:var(--text-subtle); display:inline-flex;">${ICONS.eye}</span>
             <strong>Views:</strong>

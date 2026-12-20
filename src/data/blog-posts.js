@@ -14,9 +14,9 @@ const BLOG_CATEGORIES = [
 const BLOG_POSTS = [
   {
     slug: '55-new-tools-3-new-categories-on-staticstack',
-    title: '55 New Tools and 3 New Categories Added to StaticStack',
-    description: 'StaticStack just added 55 new tools and 3 new categories—CDNs & Asset Libraries, Free DNS & SSL, and Privacy & Cookie Consent—bringing the directory to 265 static HTML tools.',
-    excerpt: 'Our biggest catalog update yet: 55 new static web tools and 3 brand-new categories, bringing StaticStack from 210 to 265 curated tools across 32 active categories.',
+    title: 'From 210 to Over 300 Static HTML Tools (and 7 New Categories)',
+    description: 'StaticStack just passed 300 curated static HTML tools—adding 96 new tools and 7 brand-new categories including CDNs, Icons, Favicons, Colors, Free DNS, Privacy, and Stock Illustrations.',
+    excerpt: 'Our biggest expansion yet: 96 new tools and 7 new categories, bringing StaticStack from 210 to 306 curated static HTML tools across 36 active categories.',
     category: 'Updates & Community',
     categorySlug: 'tutorials',
     blogCategory: 'Updates & Community',
@@ -26,13 +26,15 @@ const BLOG_POSTS = [
     readTime: '4 min read',
     author: 'StaticStack',
     authorRole: 'Static Web Architecture',
-    coverAlt: 'StaticStack update adding 55 new static HTML tools and 3 new categories.',
+    coverAlt: 'StaticStack milestone update: over 300 static HTML tools across 36 categories.',
     tags: [
       'StaticStack',
       'update',
-      'new-tools',
+      '300-tools',
       'static-html-tools',
       'cdns',
+      'svg-icons',
+      'favicons',
       'contact-forms',
       'headless-cms',
       'analytics',
@@ -41,16 +43,16 @@ const BLOG_POSTS = [
     ],
     featuredToolSlugs: [
       'jsdelivr',
-      'cdnjs',
+      'tabler-icons',
       'formsubmit',
       'tinacms',
       'umami',
       'better-stack'
     ],
     toc: [
-      { id: '3-brand-new-categories', title: '3 Brand-New Categories' },
-      { id: 'highlights-across-existing-categories', title: 'Highlights Across Existing Categories' },
-      { id: 'why-this-matters-for-static-builders', title: 'Why This Matters for Static Builders' },
+      { id: '7-brand-new-categories', title: '7 Brand-New Categories' },
+      { id: 'big-additions-across-existing-categories', title: 'Big Additions Across Existing Categories' },
+      { id: 'better-organization-and-301-redirects', title: 'Better Organization (and 301 Redirects)' },
       { id: 'help-shape-what-comes-next', title: 'Help Shape What Comes Next' }
     ]
   },

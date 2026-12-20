@@ -22,32 +22,36 @@ Know a useful tool or site? **<a href="https://github.com/E6WeB/htmlstatic/issue
 5. [Booking & Scheduling](#booking--scheduling)
 6. [Browser Extensions](#browser-extensions)
 7. [CDNs & Asset Libraries](#cdns--asset-libraries)
-8. [Comments & Community](#comments--community)
-9. [Contact Forms](#contact-forms)
-10. [Content Management](#content-management)
-11. [CSS & UI Component Libraries](#css--ui-component-libraries)
-12. [Database & Backend-as-a-Service](#database--backend-as-a-service)
-13. [Development Tools](#development-tools)
-14. [Free DNS & SSL](#free-dns--ssl)
-15. [Hosting & Deployment](#hosting--deployment)
-16. [HTML Templates](#html-templates)
-17. [Images & Optimization](#images--optimization)
-18. [Interactive Maps & Geolocation](#interactive-maps--geolocation)
-19. [Interactive Scripts & Animation](#interactive-scripts--animation)
-20. [Live Chat & Support](#live-chat--support)
-21. [Media & Video Players](#media--video-players)
-22. [Monitoring & Error Tracking](#monitoring--error-tracking)
-23. [Newsletters & Email](#newsletters--email)
-24. [Payments & E-commerce](#payments--e-commerce)
-25. [Privacy & Cookie Consent](#privacy--cookie-consent)
-26. [Search](#search)
-27. [Security & Spam Protection](#security--spam-protection)
-28. [Site Builder](#site-builder)
-29. [Static Site Generators](#static-site-generators)
-30. [Surveys & Feedback](#surveys--feedback)
-31. [Tutorials](#tutorials)
-32. [Typography & Web Fonts](#typography--web-fonts)
-33. [Inactive](#inactive)
+8. [Colors & Accessibility](#colors--accessibility)
+9. [Comments & Community](#comments--community)
+10. [Contact Forms](#contact-forms)
+11. [Content Management](#content-management)
+12. [CSS & UI Component Libraries](#css--ui-component-libraries)
+13. [Database & Backend-as-a-Service](#database--backend-as-a-service)
+14. [Development Tools](#development-tools)
+15. [Favicons & App Icons](#favicons--app-icons)
+16. [Free DNS & SSL](#free-dns--ssl)
+17. [Hosting & Deployment](#hosting--deployment)
+18. [HTML Templates](#html-templates)
+19. [Icons & SVG Libraries](#icons--svg-libraries)
+20. [Images & Optimization](#images--optimization)
+21. [Interactive Maps & Geolocation](#interactive-maps--geolocation)
+22. [Interactive Scripts & Animation](#interactive-scripts--animation)
+23. [Live Chat & Support](#live-chat--support)
+24. [Media & Video Players](#media--video-players)
+25. [Monitoring & Error Tracking](#monitoring--error-tracking)
+26. [Newsletters & Email](#newsletters--email)
+27. [Payments & E-commerce](#payments--e-commerce)
+28. [Privacy & Cookie Consent](#privacy--cookie-consent)
+29. [Search](#search)
+30. [Security & Spam Protection](#security--spam-protection)
+31. [Site Builder](#site-builder)
+32. [Static Site Generators](#static-site-generators)
+33. [Stock Photos & Illustrations](#stock-photos--illustrations)
+34. [Surveys & Feedback](#surveys--feedback)
+35. [Tutorials](#tutorials)
+36. [Typography & Web Fonts](#typography--web-fonts)
+37. [Inactive](#inactive)
 
 ### Contributing & Community
 
@@ -494,6 +498,53 @@ Load JavaScript, CSS, and open-source packages directly from fast global CDNs wi
 </tbody>
 </table>
 
+## Colors & Accessibility
+
+Generate accessible color palettes, CSS gradients, and WCAG-compliant contrast ratios for static sites.
+
+<table width="100%">
+<thead>
+  <tr>
+    <th width="20%" align="left">Tool</th>
+    <th width="45%" align="left">Description</th>
+    <th width="20%" align="left">Pricing / License</th>
+    <th width="15%" align="left">Website</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><a href="tools/colors-accessibility/brivtools-contrast.md">BrivTools Color Contrast Checker</a></td>
+    <td>Free WCAG 2.1 color contrast ratio checker for accessible web design</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.brivtools.com/tools/color-contrast-checker" target="_blank" rel="noopener noreferrer">brivtools.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/colors-accessibility/colorbrewer2.md">ColorBrewer 2</a></td>
+    <td>Science-backed, colorblind-safe palette generator for charts, maps, and UIs</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://colorbrewer2.org/" target="_blank" rel="noopener noreferrer">colorbrewer2.org</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/colors-accessibility/colorgradient.md">ColorGradient</a></td>
+    <td>Free visual CSS gradient builder for clean linear, radial, and mesh backgrounds</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://colorgradient.dev/" target="_blank" rel="noopener noreferrer">colorgradient.dev</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/colors-accessibility/colormind.md">Colormind</a></td>
+    <td>Deep-learning color scheme generator trained on websites, art, and photography</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="http://colormind.io/" target="_blank" rel="noopener noreferrer">colormind.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/colors-accessibility/coolors.md">Coolors</a></td>
+    <td>Fast color palette generator with contrast checking and CSS export options</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://coolors.co/" target="_blank" rel="noopener noreferrer">coolors.co</a></td>
+  </tr>
+</tbody>
+</table>
+
 ## Comments & Community
 
 Let visitors comment on blog posts and interact with your content.
@@ -639,6 +690,30 @@ Add contact forms to static websites without building your own form-processing b
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://www.staticforms.dev/" target="_blank" rel="noopener noreferrer">staticforms.dev</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/contact-forms/form-taxi.md">Form.taxi</a></td>
+    <td>GDPR-compliant HTML form endpoint with email notifications, uploads, and archive</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://form.taxi/" target="_blank" rel="noopener noreferrer">form.taxi</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/formcake.md">Formcake</a></td>
+    <td>Developer-focused form backend with zero dependencies and unlimited forms</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://formcake.com/" target="_blank" rel="noopener noreferrer">formcake.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/formcarry.md">Formcarry</a></td>
+    <td>Hassle-free HTML form endpoints with spam blocking, uploads, and dashboard</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://formcarry.com/" target="_blank" rel="noopener noreferrer">formcarry.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/getform.md">Forminit (formerly Getform)</a></td>
+    <td>Hosted form backend platform with spam filtering, webhooks, and Zapier</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://forminit.com/" target="_blank" rel="noopener noreferrer">forminit.com</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -728,6 +803,42 @@ Manage content on static websites without adopting a traditional, full-featured 
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://tina.io/" target="_blank" rel="noopener noreferrer">tina.io</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/content-management/buttercms.md">ButterCMS</a></td>
+    <td>API-first headless CMS and blogging engine built for fast website integration</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://buttercms.com/" target="_blank" rel="noopener noreferrer">buttercms.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/cockpit.md">Cockpit</a></td>
+    <td>Self-hosted, open-source API-driven headless CMS with SQLite support</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://getcockpit.com/" target="_blank" rel="noopener noreferrer">getcockpit.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/cosmic.md">Cosmic</a></td>
+    <td>API-first headless CMS with REST and GraphQL APIs for modern static sites</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.cosmicjs.com/" target="_blank" rel="noopener noreferrer">cosmicjs.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/prose.md">Prose</a></td>
+    <td>Open-source, browser-based content editor designed for GitHub-hosted websites</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://prose.io/" target="_blank" rel="noopener noreferrer">prose.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/siteleaf.md">Siteleaf</a></td>
+    <td>Friendly, lightweight cloud CMS built specifically for static websites</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.siteleaf.com/" target="_blank" rel="noopener noreferrer">siteleaf.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/content-management/emdash-cms.md">EmDash CMS</a></td>
+    <td>Open-source, TypeScript-native CMS and site builder built on Astro for static and edge websites</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://emdashcms.com/" target="_blank" rel="noopener noreferrer">emdashcms.com</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -752,12 +863,6 @@ Build responsive, accessible user interfaces without complex build steps or heav
     <td><a href="https://bulma.io/" target="_blank" rel="noopener noreferrer">bulma.io</a></td>
   </tr>
   <tr>
-    <td><a href="tools/css-components/lucide-icons.md">Lucide Icons</a></td>
-    <td>Clean, customizable open-source icon set with vanilla JS & SVG support</td>
-    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
-    <td><a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer">lucide.dev</a></td>
-  </tr>
-  <tr>
     <td><a href="tools/css-components/lumos-framework.md">Lumos Framework</a></td>
     <td>Open-source component and styling framework for Astro built around design tokens &amp; accessibility</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
@@ -774,6 +879,36 @@ Build responsive, accessible user interfaces without complex build steps or heav
     <td>Professional library of framework-agnostic web components</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://shoelace.style/" target="_blank" rel="noopener noreferrer">shoelace.style</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/charts-css.md">Charts.css</a></td>
+    <td>Pure CSS data visualization framework with zero JavaScript required</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://chartscss.org/" target="_blank" rel="noopener noreferrer">chartscss.org</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/chota.md">Chota</a></td>
+    <td>Ultra-lightweight (~3 KB), responsive micro CSS framework with grid and utilities</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://jenil.github.io/chota/" target="_blank" rel="noopener noreferrer">jenil.github.io/chota</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/cirrus.md">Cirrus</a></td>
+    <td>Component-rich, responsive CSS framework built around simple semantic classes</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://spiderpig86.github.io/Cirrus/" target="_blank" rel="noopener noreferrer">spiderpig86.github.io/Cirrus</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/foundation.md">Foundation</a></td>
+    <td>Mature, accessible responsive frontend framework for HTML websites and emails</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://get.foundation/" target="_blank" rel="noopener noreferrer">get.foundation</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/halfmoon.md">Halfmoon</a></td>
+    <td>Responsive frontend CSS framework with a built-in dark mode toggle</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.gethalfmoon.com/" target="_blank" rel="noopener noreferrer">gethalfmoon.com</a></td>
   </tr>
 </tbody>
 </table>
@@ -982,6 +1117,59 @@ Tools that make building, testing, and maintaining static websites easier.
     <td>High-performance, GPU-accelerated code editor with built-in multiplayer and AI</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://zed.dev/" target="_blank" rel="noopener noreferrer">zed.dev</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/emdash.md">Emdash</a></td>
+    <td>Open-source agentic development environment for running coding agents in parallel, scheduling workflows, and reviewing changes</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://emdash.com/" target="_blank" rel="noopener noreferrer">emdash.com</a></td>
+  </tr>
+</tbody>
+</table>
+
+## Favicons & App Icons
+
+Generate multi-size favicons, Apple Touch Icons, and maskable PWA app icons for static websites.
+
+<table width="100%">
+<thead>
+  <tr>
+    <th width="20%" align="left">Tool</th>
+    <th width="45%" align="left">Description</th>
+    <th width="20%" align="left">Pricing / License</th>
+    <th width="15%" align="left">Website</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><a href="tools/favicons-app-icons/favicon-io.md">Favicon.io</a></td>
+    <td>Fast, free favicon generator from text, an image, or an emoji</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://favicon.io/" target="_blank" rel="noopener noreferrer">favicon.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/favicons-app-icons/favicomatic.md">Favicomatic</a></td>
+    <td>Free generator for multi-size favicons and ready-to-paste HTML meta tags</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://favicomatic.com/" target="_blank" rel="noopener noreferrer">favicomatic.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/favicons-app-icons/inbrowser-favicon.md">Favicon Generator (inbrowser.app)</a></td>
+    <td>Privacy-first, pure client-side SVG and PWA favicon generator</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://inbrowser.app/tools/favicon-assets-generator/" target="_blank" rel="noopener noreferrer">inbrowser.app</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/favicons-app-icons/maskable-app.md">Maskable.app Editor</a></td>
+    <td>Browser-based editor to preview, pad, and export maskable PWA app icons</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://maskable.app/editor/" target="_blank" rel="noopener noreferrer">maskable.app/editor</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/favicons-app-icons/realfavicongenerator.md">RealFaviconGenerator</a></td>
+    <td>Complete favicon and touch-icon generator with ready-to-paste HTML</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://realfavicongenerator.net/" target="_blank" rel="noopener noreferrer">realfavicongenerator.net</a></td>
   </tr>
 </tbody>
 </table>
@@ -1229,6 +1417,77 @@ Ready-to-use, responsive HTML5, CSS, and Bootstrap website templates to jumpstar
 </tbody>
 </table>
 
+## Icons & SVG Libraries
+
+Free, open-source SVG icon libraries and brand logos ready to drop straight into static HTML.
+
+<table width="100%">
+<thead>
+  <tr>
+    <th width="20%" align="left">Tool</th>
+    <th width="45%" align="left">Description</th>
+    <th width="20%" align="left">Pricing / License</th>
+    <th width="15%" align="left">Website</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/circum-icons.md">Circum Icons</a></td>
+    <td>Consistent, open-source SVG icon set built following strict design principles</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://circumicons.com/" target="_blank" rel="noopener noreferrer">circumicons.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/feather-icons.md">Feather Icons</a></td>
+    <td>Simply beautiful, ultra-lightweight open-source SVG icons</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://feathericons.com/" target="_blank" rel="noopener noreferrer">feathericons.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/iconoir.md">Iconoir</a></td>
+    <td>Clean open-source library of 1,500+ minimal SVG icons with zero bloat</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer">iconoir.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/iconstash.md">IconStash</a></td>
+    <td>Search and customize 134,000+ free SVG and PNG icons across 28 packs</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://iconstash.io/" target="_blank" rel="noopener noreferrer">iconstash.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/simple-icons.md">Simple Icons</a></td>
+    <td>Free SVG icons for thousands of popular brands and developer tools</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://simpleicons.org/" target="_blank" rel="noopener noreferrer">simpleicons.org</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/tabler-icons.md">Tabler Icons</a></td>
+    <td>Over 3,500 crisp, customizable open-source SVG icons on a 24x24 grid</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">tabler.io/icons</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/uxwing.md">UXWing</a></td>
+    <td>Well-optimized free SVG and PNG icons for commercial use (no attribution)</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://uxwing.com/" target="_blank" rel="noopener noreferrer">uxwing.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/lucide-icons.md">Lucide Icons</a></td>
+    <td>Clean, customizable open-source icon set with vanilla JS & SVG support</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer">lucide.dev</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/icons-svg-libraries/svg-repo.md">SVG Repo</a></td>
+    <td>Browse and download SVG icons and illustrations</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://svgrepo.com/" target="_blank" rel="noopener noreferrer">svgrepo.com</a></td>
+  </tr>
+</tbody>
+</table>
+
 ## Images & Optimization
 
 Optimize images and other assets to improve loading speed and user experience.
@@ -1268,22 +1527,10 @@ Optimize images and other assets to improve loading speed and user experience.
     <td><a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">squoosh.app</a></td>
   </tr>
   <tr>
-    <td><a href="tools/images-optimization/svg-repo.md">SVG Repo</a></td>
-    <td>Browse and download SVG icons and illustrations</td>
-    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
-    <td><a href="https://svgrepo.com/" target="_blank" rel="noopener noreferrer">svgrepo.com</a></td>
-  </tr>
-  <tr>
     <td><a href="tools/images-optimization/tinypng.md">TinyPNG</a></td>
     <td>Compress PNG, JPEG, WebP, and other supported image formats</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://tinypng.com/" target="_blank" rel="noopener noreferrer">tinypng.com</a></td>
-  </tr>
-  <tr>
-    <td><a href="tools/images-optimization/unsplash.md">Unsplash</a></td>
-    <td>High-resolution, royalty-free stock photography library for website assets</td>
-    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
-    <td><a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">unsplash.com</a></td>
   </tr>
   <tr>
     <td><a href="tools/images-optimization/cloudinary.md">Cloudinary</a></td>
@@ -1740,6 +1987,24 @@ Sell digital downloads, services, memberships, and other products from static we
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://surecart.com/" target="_blank" rel="noopener noreferrer">surecart.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/payments-ecommerce/cartql.md">CartQL</a></td>
+    <td>Lightweight GraphQL shopping cart and checkout API built for Jamstack sites</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://cartql.com/" target="_blank" rel="noopener noreferrer">cartql.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/payments-ecommerce/medusa.md">Medusa</a></td>
+    <td>Open-source, modular headless commerce engine for modern storefronts</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://medusajs.com/" target="_blank" rel="noopener noreferrer">medusajs.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/payments-ecommerce/saleor.md">Saleor</a></td>
+    <td>Open-source, GraphQL-first headless e-commerce platform</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://saleor.io/" target="_blank" rel="noopener noreferrer">saleor.io</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -1828,6 +2093,12 @@ Add search functionality to static websites, documentation, and blogs.
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://typesense.org/" target="_blank" rel="noopener noreferrer">typesense.org</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/search/lunr.md">Lunr</a></td>
+    <td>Lightweight, zero-server client-side full-text search library for static sites</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://lunrjs.com/" target="_blank" rel="noopener noreferrer">lunrjs.com</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -1881,12 +2152,6 @@ Visual website builders, desktop editors, and static-first frameworks for buildi
 </thead>
 <tbody>
   <tr>
-    <td><a href="tools/site-builder/astro.md">Astro</a></td>
-    <td>Content-driven static web framework that ships zero JS by default</td>
-    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
-    <td><a href="https://astro.build/" target="_blank" rel="noopener noreferrer">astro.build</a></td>
-  </tr>
-  <tr>
     <td><a href="tools/site-builder/blocs.md">Blocs</a></td>
     <td>Visual website builder for Mac, iPad, and iPhone that exports clean responsive static HTML</td>
     <td><img src="https://img.shields.io/badge/Paid-d97706?style=flat-square" alt="Paid"></td>
@@ -1909,18 +2174,6 @@ Visual website builders, desktop editors, and static-first frameworks for buildi
     <td>AI-powered no-code website builder for responsive landing pages and static marketing sites</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://dorik.com/" target="_blank" rel="noopener noreferrer">dorik.com</a></td>
-  </tr>
-  <tr>
-    <td><a href="tools/site-builder/emdash.md">Emdash</a></td>
-    <td>Open-source agentic development environment for running coding agents in parallel, scheduling workflows, and reviewing changes</td>
-    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
-    <td><a href="https://emdash.com/" target="_blank" rel="noopener noreferrer">emdash.com</a></td>
-  </tr>
-  <tr>
-    <td><a href="tools/site-builder/emdash-cms.md">EmDash CMS</a></td>
-    <td>Open-source, TypeScript-native CMS and site builder built on Astro for static and edge websites</td>
-    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
-    <td><a href="https://emdashcms.com/" target="_blank" rel="noopener noreferrer">emdashcms.com</a></td>
   </tr>
   <tr>
     <td><a href="tools/site-builder/grapesjs.md">GrapesJS</a></td>
@@ -2036,6 +2289,12 @@ Visual website builders, desktop editors, and static-first frameworks for buildi
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://webstudio.is/" target="_blank" rel="noopener noreferrer">webstudio.is</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/site-builder/plasmic.md">Plasmic</a></td>
+    <td>Visual page and component builder that integrates cleanly with Jamstack sites</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://www.plasmic.app/" target="_blank" rel="noopener noreferrer">plasmic.app</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -2094,6 +2353,65 @@ Build fast, pre-rendered static HTML websites from templates and Markdown.
     <td>Single-binary Rust static site generator with built-in Sass and search</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://www.getzola.org/" target="_blank" rel="noopener noreferrer">getzola.org</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/static-site-generators/astro.md">Astro</a></td>
+    <td>Content-driven static web framework that ships zero JS by default</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://astro.build/" target="_blank" rel="noopener noreferrer">astro.build</a></td>
+  </tr>
+</tbody>
+</table>
+
+## Stock Photos & Illustrations
+
+Free stock photography, customizable SVG illustrations, and seamless vector background patterns.
+
+<table width="100%">
+<thead>
+  <tr>
+    <th width="20%" align="left">Tool</th>
+    <th width="45%" align="left">Description</th>
+    <th width="20%" align="left">Pricing / License</th>
+    <th width="15%" align="left">Website</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><a href="tools/stock-photos-illustrations/humaaans.md">Humaaans</a></td>
+    <td>Mix-and-match flat illustrations of people for landing pages and websites</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.humaaans.com/" target="_blank" rel="noopener noreferrer">humaaans.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/stock-photos-illustrations/manypixels.md">ManyPixels</a></td>
+    <td>Free gallery of monochromatic and isometric SVG illustrations for web projects</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.manypixels.co/gallery/" target="_blank" rel="noopener noreferrer">manypixels.co</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/stock-photos-illustrations/paaatterns.md">Paaatterns</a></td>
+    <td>Free collection of seamless vector background patterns in SVG and PNG formats</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://products.ls.graphics/paaatterns/" target="_blank" rel="noopener noreferrer">products.ls.graphics/paaatterns</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/stock-photos-illustrations/pexels.md">Pexels</a></td>
+    <td>High-resolution, royalty-free stock photos and videos for websites</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">pexels.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/stock-photos-illustrations/undraw.md">unDraw</a></td>
+    <td>Open-source SVG illustrations with customizable primary brand colors</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://undraw.co/" target="_blank" rel="noopener noreferrer">undraw.co</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/stock-photos-illustrations/unsplash.md">Unsplash</a></td>
+    <td>High-resolution, royalty-free stock photography library for website assets</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">unsplash.com</a></td>
   </tr>
 </tbody>
 </table>

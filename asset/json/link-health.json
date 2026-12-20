@@ -5,7 +5,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "chatgpt": {
     "url": "https://chatgpt.com/",
@@ -13,7 +13,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "claude-anthropic": {
     "url": "https://anthropic.com/",
@@ -21,7 +21,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "cohere-command": {
     "url": "https://cohere.com/",
@@ -29,7 +29,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "claude": {
     "url": "https://claude.ai/",
@@ -37,7 +37,7 @@
     "code": 302,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "recraft": {
     "url": "https://www.recraft.ai/",
@@ -45,7 +45,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "imgmov": {
     "url": "https://imgmov.com/",
@@ -53,7 +53,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "chatgpt-openai": {
     "url": "https://openai.com/",
@@ -61,7 +61,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "google-gemini": {
     "url": "https://gemini.google.com/",
@@ -69,7 +69,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "meta-llama": {
     "url": "https://llama.meta.com/",
@@ -77,7 +77,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "qwen": {
     "url": "https://qwenlm.github.io/",
@@ -85,7 +85,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "google-gemini-model": {
     "url": "https://ai.google.dev/",
@@ -93,7 +93,7 @@
     "code": 302,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "mistral-ai": {
     "url": "https://mistral.ai/",
@@ -101,14 +101,15 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "goatcounter": {
     "url": "https://www.goatcounter.com/",
     "status": "offline",
     "code": 0,
     "error": "getaddrinfo ENOENT www.goatcounter.com",
-    "checked_at": "2026-11-11"
+    "consecutive_failures": 2,
+    "checked_at": "2026-12-20"
   },
   "plausible": {
     "url": "https://plausible.io/",
@@ -116,7 +117,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "deepseek": {
     "url": "https://deepseek.com/",
@@ -124,14 +125,15 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "umami": {
     "url": "https://umami.is/",
     "status": "offline",
     "code": 0,
     "error": "getaddrinfo ENOENT umami.is",
-    "checked_at": "2026-11-11"
+    "consecutive_failures": 2,
+    "checked_at": "2026-12-20"
   },
   "statcounter": {
     "url": "https://statcounter.com/",
@@ -139,7 +141,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "clerk": {
     "url": "https://clerk.com/",
@@ -147,15 +149,15 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "grok-xai": {
     "url": "https://x.ai/",
     "status": "online",
-    "code": 200,
+    "code": 308,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "supabase-auth": {
     "url": "https://supabase.com/auth",
@@ -163,7 +165,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "cal-com": {
     "url": "https://cal.com/",
@@ -171,7 +173,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "github-discussions": {
     "url": "https://docs.github.com/en/discussions",
@@ -179,7 +181,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "disqus": {
     "url": "https://disqus.com/",
@@ -187,7 +189,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "outseta": {
     "url": "https://outseta.com/",
@@ -195,7 +197,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "calendly": {
     "url": "https://calendly.com/",
@@ -203,7 +205,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "giscus": {
     "url": "https://giscus.app/",
@@ -211,7 +213,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "flarum": {
     "url": "https://flarum.org/",
@@ -219,7 +221,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "countapi": {
     "url": "https://countapi.mileshilliard.com/",
@@ -227,7 +229,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "utterances": {
     "url": "https://utteranc.es/",
@@ -235,7 +237,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "basin": {
     "url": "https://usebasin.com/",
@@ -243,7 +245,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "fireshot": {
     "url": "https://chromewebstore.google.com/detail/take-webpage-screenshots/mcbpblocgmgfnpjjppndjkmgjaogfceg",
@@ -251,7 +253,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "send-url": {
     "url": "https://chromewebstore.google.com/detail/send-url/fmanefafgomooabofffoidipbfdbjilh",
@@ -259,7 +261,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "iine": {
     "url": "https://iine.to/",
@@ -267,7 +269,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "formspree": {
     "url": "https://formspree.io/",
@@ -275,7 +277,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "craftforms": {
     "url": "https://craftforms.app/",
@@ -283,7 +285,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "splitform": {
     "url": "https://splitforms.com/",
@@ -291,7 +293,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "pages-cms": {
     "url": "https://pagescms.org/",
@@ -299,7 +301,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "craftpages": {
     "url": "https://craftpages.app/",
@@ -307,7 +309,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "decap-cms": {
     "url": "https://decapcms.org/",
@@ -315,7 +317,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "bulma": {
     "url": "https://bulma.io/",
@@ -323,7 +325,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "lucide-icons": {
     "url": "https://lucide.dev/",
@@ -331,7 +333,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "pico-css": {
     "url": "https://picocss.com/",
@@ -339,7 +341,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "supabase": {
     "url": "https://supabase.com/",
@@ -347,7 +349,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "firebase-firestore": {
     "url": "https://firebase.google.com/",
@@ -355,7 +357,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "bootstrap-studio": {
     "url": "https://bootstrapstudio.io/",
@@ -363,15 +365,15 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "antigravity-cli": {
     "url": "https://antigravity.google/docs/cli",
     "status": "online",
-    "code": 200,
+    "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "shoelace": {
     "url": "https://shoelace.style/",
@@ -379,7 +381,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "jsonbin": {
     "url": "https://jsonbin.io/",
@@ -387,7 +389,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "cursor": {
     "url": "https://cursor.com/",
@@ -395,7 +397,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "antigravity-ide": {
     "url": "https://antigravity.google/",
@@ -403,7 +405,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "designcraft": {
     "url": "https://getartcraft.com/apps/designcraft",
@@ -411,7 +413,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "github-desktop": {
     "url": "https://desktop.github.com/",
@@ -419,7 +421,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "eslint": {
     "url": "https://eslint.org/",
@@ -427,7 +429,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "brickstatic": {
     "url": "https://builtforbricks.com/brickstatic/",
@@ -435,7 +437,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "figcraft": {
     "url": "https://getartcraft.com/apps/figcraft",
@@ -443,7 +445,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "emdash": {
     "url": "https://emdash.com/",
@@ -451,7 +453,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "opencode": {
     "url": "https://opencode.ai/",
@@ -459,7 +461,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "pdfcraft": {
     "url": "https://getartcraft.com/apps/pdfcraft",
@@ -467,7 +469,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "photocraft": {
     "url": "https://getartcraft.com/apps/photocraft",
@@ -475,7 +477,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "effectcraft": {
     "url": "https://getartcraft.com/apps/effectcraft",
@@ -483,7 +485,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "google-lighthouse": {
     "url": "https://developer.chrome.com/docs/lighthouse/",
@@ -491,7 +493,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "sitereal": {
     "url": "https://sitereal.app/",
@@ -499,7 +501,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "wordcraft": {
     "url": "https://getartcraft.com/apps/wordcraft",
@@ -507,7 +509,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "prettier": {
     "url": "https://prettier.io/",
@@ -515,7 +517,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "cloudflare-pages": {
     "url": "https://pages.cloudflare.com/",
@@ -523,7 +525,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "staticseo": {
     "url": "https://staticseo.co/",
@@ -531,7 +533,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "fleek": {
     "url": "https://fleek.xyz/",
@@ -539,7 +541,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "codeberg-pages": {
     "url": "https://pages.codeberg.org/",
@@ -554,7 +556,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "deno-deploy": {
     "url": "https://deno.com/deploy",
@@ -562,7 +564,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "github-pages": {
     "url": "https://pages.github.com/",
@@ -570,7 +572,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "firebase-hosting": {
     "url": "https://firebase.google.com/docs/hosting",
@@ -578,7 +580,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "visual-studio-code": {
     "url": "https://code.visualstudio.com/",
@@ -586,7 +588,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "netlify": {
     "url": "https://www.netlify.com/",
@@ -594,7 +596,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "kinsta": {
     "url": "https://kinsta.com/static-site-hosting/",
@@ -602,7 +604,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "render": {
     "url": "https://render.com/",
@@ -610,7 +612,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "vercel": {
     "url": "https://vercel.com/",
@@ -618,7 +620,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "stormkit": {
     "url": "https://www.stormkit.io/",
@@ -626,7 +628,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "zed": {
     "url": "https://zed.dev/",
@@ -634,7 +636,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "wasmer": {
     "url": "https://wasmer.io/",
@@ -642,7 +644,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "surge": {
     "url": "https://surge.sh/",
@@ -650,7 +652,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "file-converter": {
     "url": "https://github.com/Tichau/FileConverter",
@@ -658,7 +660,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "pic2svg": {
     "url": "https://pic2svg.com/",
@@ -666,7 +668,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "squoosh": {
     "url": "https://squoosh.app/",
@@ -674,7 +676,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "svg-repo": {
     "url": "https://svgrepo.com/",
@@ -682,7 +684,7 @@
     "code": 429,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "site-shot": {
     "url": "https://www.site-shot.com/",
@@ -690,7 +692,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "unsplash": {
     "url": "https://unsplash.com/",
@@ -698,7 +700,7 @@
     "code": 307,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "tinypng": {
     "url": "https://tinypng.com/",
@@ -706,7 +708,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "mapbox-gl-js": {
     "url": "https://www.mapbox.com/mapbox-gl-js",
@@ -714,7 +716,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "leaflet": {
     "url": "https://leafletjs.com/",
@@ -722,7 +724,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "aos": {
     "url": "https://michalsnik.github.io/aos/",
@@ -730,7 +732,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "photoswipe": {
     "url": "https://photoswipe.com/",
@@ -738,7 +740,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "swiper": {
     "url": "https://swiperjs.com/",
@@ -746,7 +748,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "tawk-to": {
     "url": "https://www.tawk.to/",
@@ -754,7 +756,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "crisp": {
     "url": "https://crisp.chat/",
@@ -762,7 +764,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "mux-player": {
     "url": "https://mux.com/player",
@@ -770,7 +772,7 @@
     "code": 308,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "plyr": {
     "url": "https://plyr.io/",
@@ -778,7 +780,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "wavesurfer": {
     "url": "https://wavesurfer.xyz/",
@@ -786,7 +788,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "logrocket": {
     "url": "https://logrocket.com/",
@@ -794,7 +796,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "sentry": {
     "url": "https://sentry.io/",
@@ -802,7 +804,7 @@
     "code": 302,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "buttondown": {
     "url": "https://buttondown.com/",
@@ -810,7 +812,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "emailit": {
     "url": "https://emailit.com/",
@@ -818,7 +820,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "smtp2go": {
     "url": "https://www.smtp2go.com/",
@@ -826,7 +828,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "brevo": {
     "url": "https://www.brevo.com/",
@@ -834,7 +836,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "reflow": {
     "url": "https://reflowhq.com/",
@@ -842,7 +844,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "paymentform": {
     "url": "https://paymentform.io/",
@@ -850,7 +852,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "lemon-squeezy": {
     "url": "https://www.lemonsqueezy.com/",
@@ -865,14 +867,15 @@
     "code": 403,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "microsoft-phi": {
     "url": "https://azure.microsoft.com/en-us/products/phi/",
-    "status": "online",
-    "code": 200,
-    "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "status": "offline",
+    "code": 503,
+    "error": null,
+    "consecutive_failures": 1,
+    "checked_at": "2026-12-20"
   },
   "cloudflare-turnstile": {
     "url": "https://developers.cloudflare.com/turnstile/",
@@ -880,7 +883,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "pagefind": {
     "url": "https://pagefind.app/",
@@ -888,7 +891,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "hcaptcha": {
     "url": "https://www.hcaptcha.com/",
@@ -896,7 +899,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "google-recaptcha": {
     "url": "https://cloud.google.com/security/products/recaptcha",
@@ -904,7 +907,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "astro": {
     "url": "https://astro.build/",
@@ -912,7 +915,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "eleventy": {
     "url": "https://www.11ty.dev/",
@@ -920,7 +923,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "gatsby": {
     "url": "https://www.gatsbyjs.com/",
@@ -928,7 +931,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "jekyll": {
     "url": "https://jekyllrb.com/",
@@ -936,7 +939,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "hugo": {
     "url": "https://gohugo.io/",
@@ -944,15 +947,15 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "stripe-payment-links": {
     "url": "https://stripe.com/payments/payment-links",
     "status": "online",
-    "code": 200,
+    "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "nextjs": {
     "url": "https://nextjs.org/",
@@ -960,7 +963,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "zola": {
     "url": "https://www.getzola.org/",
@@ -968,7 +971,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "sleekplan": {
     "url": "https://sleekplan.com/",
@@ -976,7 +979,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "bunny-fonts": {
     "url": "https://fonts.bunny.net/",
@@ -984,7 +987,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "coldcompile": {
     "url": "https://coldcompile.dev/",
@@ -992,7 +995,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "tally": {
     "url": "https://tally.so/",
@@ -1000,7 +1003,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "fontsource": {
     "url": "https://fontsource.org/",
@@ -1008,7 +1011,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "pelican": {
     "url": "https://getpelican.com/",
@@ -1016,7 +1019,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "algolia": {
     "url": "https://www.algolia.com/",
@@ -1024,7 +1027,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "google-fonts": {
     "url": "https://fonts.google.com/",
@@ -1032,7 +1035,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "instatic": {
     "url": "https://instatic.com/",
@@ -1040,7 +1043,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "stacki": {
     "url": "https://stacki.build/",
@@ -1048,7 +1051,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "phantom-studio": {
     "url": "https://phantomstudio.app/",
@@ -1056,7 +1059,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "wptuts-wordpress-shift": {
     "url": "https://www.youtube.com/watch?v=RGvDeQcmKy0",
@@ -1064,7 +1067,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "free-css": {
     "url": "https://www.free-css.com/free-css-templates",
@@ -1079,7 +1082,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "start-bootstrap": {
     "url": "https://startbootstrap.com/",
@@ -1087,7 +1090,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "templatemo": {
     "url": "https://templatemo.com/",
@@ -1095,7 +1098,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "tooplate": {
     "url": "https://www.tooplate.com/",
@@ -1103,7 +1106,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "web3forms": {
     "url": "https://web3forms.com/",
@@ -1111,7 +1114,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "processwire": {
     "url": "https://processwire.com/",
@@ -1119,7 +1122,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "getboosh": {
     "url": "https://getboosh.com/",
@@ -1127,7 +1130,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "static-html-advantage-seo": {
     "url": "https://www.youtube.com/watch?v=XKntRFeaeKA",
@@ -1135,7 +1138,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "ai-built-static-sites-wp-easy": {
     "url": "https://www.youtube.com/watch?v=C3gS3o--bcI",
@@ -1143,7 +1146,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "muse-ai": {
     "url": "https://muse.ai/",
@@ -1151,7 +1154,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "phantomedit": {
     "url": "https://phantomedit.com/",
@@ -1159,7 +1162,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "lumos-framework": {
     "url": "https://lumosframework.com/",
@@ -1167,7 +1170,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "modern-web-guidance": {
     "url": "https://github.com/GoogleChrome/modern-web-guidance",
@@ -1175,7 +1178,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "colorlib-templates": {
     "url": "https://colorlib.com/wp/templates/",
@@ -1183,7 +1186,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "cruip": {
     "url": "https://cruip.com/",
@@ -1191,7 +1194,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "html-design": {
     "url": "https://html.design/",
@@ -1199,7 +1202,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "themewagon": {
     "url": "https://themewagon.com/",
@@ -1207,7 +1210,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "themevault": {
     "url": "https://www.themevault.net/",
@@ -1215,7 +1218,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "lottiefiles": {
     "url": "https://lottiefiles.com/",
@@ -1223,7 +1226,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "lordicon": {
     "url": "https://lordicon.com/",
@@ -1231,15 +1234,15 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "creattie": {
     "url": "https://creattie.com/",
     "status": "online",
-    "code": 200,
+    "code": 403,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "lottielab": {
     "url": "https://www.lottielab.com/",
@@ -1247,7 +1250,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "iconking": {
     "url": "https://www.iconking.net/",
@@ -1255,7 +1258,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "iconscout-lottie": {
     "url": "https://iconscout.com/lottie-animations",
@@ -1263,7 +1266,7 @@
     "code": 403,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "icons8-animated-icons": {
     "url": "https://icons8.com/animated-icons",
@@ -1271,7 +1274,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "jitter": {
     "url": "https://jitter.video/",
@@ -1279,7 +1282,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "motionelements": {
     "url": "https://www.motionelements.com/",
@@ -1287,7 +1290,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "useanimations": {
     "url": "https://useanimations.com/",
@@ -1295,7 +1298,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "gumroad": {
     "url": "https://gumroad.com/",
@@ -1303,7 +1306,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "paypal": {
     "url": "https://www.paypal.com/",
@@ -1311,7 +1314,7 @@
     "code": 302,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "polar": {
     "url": "https://polar.sh/",
@@ -1319,7 +1322,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "ko-fi": {
     "url": "https://ko-fi.com/",
@@ -1327,7 +1330,7 @@
     "code": 403,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "square": {
     "url": "https://squareup.com/",
@@ -1335,7 +1338,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "snipcart": {
     "url": "https://snipcart.com/",
@@ -1343,7 +1346,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "surecart": {
     "url": "https://surecart.com/",
@@ -1351,7 +1354,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "paddle": {
     "url": "https://www.paddle.com/",
@@ -1359,7 +1362,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "fluentcart": {
     "url": "https://fluentcart.com/",
@@ -1367,7 +1370,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "carrd": {
     "url": "https://carrd.co/",
@@ -1375,7 +1378,7 @@
     "code": 301,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "blocs": {
     "url": "https://blocsapp.com/",
@@ -1383,7 +1386,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "emdash-cms": {
     "url": "https://emdashcms.com/",
@@ -1391,7 +1394,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "grapesjs": {
     "url": "https://grapesjs.com/",
@@ -1399,7 +1402,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "dorik": {
     "url": "https://dorik.com/",
@@ -1407,7 +1410,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "mobirise": {
     "url": "https://mobirise.com/",
@@ -1415,7 +1418,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "pinegrow": {
     "url": "https://pinegrow.com/",
@@ -1423,7 +1426,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "primo": {
     "url": "https://primo.build/",
@@ -1431,7 +1434,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "nicepage": {
     "url": "https://nicepage.com/",
@@ -1439,7 +1442,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "rapidweaver": {
     "url": "https://www.realmacsoftware.com/rapidweaver/",
@@ -1447,7 +1450,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "publii": {
     "url": "https://getpublii.com/",
@@ -1455,7 +1458,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "sitely": {
     "url": "https://sitely.app/",
@@ -1463,7 +1466,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "siter-io": {
     "url": "https://siter.io/",
@@ -1471,7 +1474,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "vvveb": {
     "url": "https://www.vvveb.com/",
@@ -1479,7 +1482,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "webflow": {
     "url": "https://webflow.com/",
@@ -1487,7 +1490,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "tilda": {
     "url": "https://tilda.cc/",
@@ -1495,7 +1498,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "teleporthq": {
     "url": "https://teleporthq.io/",
@@ -1503,7 +1506,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "webstudio": {
     "url": "https://webstudio.is/",
@@ -1511,7 +1514,7 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
   },
   "silex": {
     "url": "https://www.silex.me/",
@@ -1519,6 +1522,950 @@
     "code": 200,
     "error": null,
     "consecutive_failures": 0,
-    "checked_at": "2026-11-20"
+    "checked_at": "2026-12-20"
+  },
+  "cloudflare-web-analytics": {
+    "url": "https://www.cloudflare.com/web-analytics/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "counter-dev": {
+    "url": "https://counter.dev/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "fathom-analytics": {
+    "url": "https://usefathom.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "simple-analytics": {
+    "url": "https://www.simpleanalytics.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "beampipe": {
+    "url": "https://beampipe.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "auth0": {
+    "url": "https://auth0.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "posthog": {
+    "url": "https://posthog.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "swetrix": {
+    "url": "https://swetrix.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "firebase-auth": {
+    "url": "https://firebase.google.com/products/auth",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "kinde": {
+    "url": "https://kinde.com/",
+    "status": "online",
+    "code": 302,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cdnjs": {
+    "url": "https://cdnjs.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "jsdelivr": {
+    "url": "https://www.jsdelivr.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "statically": {
+    "url": "https://statically.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "unpkg": {
+    "url": "https://unpkg.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "stytch": {
+    "url": "https://www.stytch.com/",
+    "status": "online",
+    "code": 301,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "raw-githack": {
+    "url": "https://raw.githack.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "skypack": {
+    "url": "https://www.skypack.dev/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "brivtools-contrast": {
+    "url": "https://www.brivtools.com/tools/color-contrast-checker",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "logto": {
+    "url": "https://logto.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "colorbrewer2": {
+    "url": "https://colorbrewer2.org/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "colormind": {
+    "url": "http://colormind.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "coolors": {
+    "url": "https://coolors.co/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "colorgradient": {
+    "url": "https://colorgradient.dev/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "graphcomment": {
+    "url": "https://graphcomment.com/",
+    "status": "online",
+    "code": 301,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "remarkbox": {
+    "url": "https://www.remarkbox.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "herotofu": {
+    "url": "https://herotofu.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "formspark": {
+    "url": "https://formspark.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "kwesforms": {
+    "url": "https://kwesforms.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "pageclip": {
+    "url": "https://pageclip.co/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "staticforms": {
+    "url": "https://www.staticforms.dev/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "formcake": {
+    "url": "https://formcake.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "formcarry": {
+    "url": "https://formcarry.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "getform": {
+    "url": "https://forminit.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "form-taxi": {
+    "url": "https://form.taxi/",
+    "status": "online",
+    "code": 302,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "datocms": {
+    "url": "https://www.datocms.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "contentful": {
+    "url": "https://www.contentful.com/",
+    "status": "online",
+    "code": 429,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "hygraph": {
+    "url": "https://hygraph.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "sanity": {
+    "url": "https://www.sanity.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "prismic": {
+    "url": "https://www.prismic.io/",
+    "status": "online",
+    "code": 301,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "storyblok": {
+    "url": "https://www.storyblok.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "buttercms": {
+    "url": "https://buttercms.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "tinacms": {
+    "url": "https://tina.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cosmic": {
+    "url": "https://www.cosmicjs.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cockpit": {
+    "url": "https://getcockpit.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "prose": {
+    "url": "https://prose.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "siteleaf": {
+    "url": "https://www.siteleaf.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "chota": {
+    "url": "https://jenil.github.io/chota/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cirrus": {
+    "url": "https://spiderpig86.github.io/Cirrus/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "charts-css": {
+    "url": "https://chartscss.org/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "halfmoon": {
+    "url": "https://www.gethalfmoon.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "foundation": {
+    "url": "https://get.foundation/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "appwrite": {
+    "url": "https://appwrite.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "convex": {
+    "url": "https://www.convex.dev/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "turso": {
+    "url": "https://turso.tech/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "neon": {
+    "url": "https://neon.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "upstash": {
+    "url": "https://upstash.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "pocketbase": {
+    "url": "https://pocketbase.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "inbrowser-favicon": {
+    "url": "https://inbrowser.app/tools/favicon-assets-generator/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "favicomatic": {
+    "url": "https://favicomatic.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "maskable-app": {
+    "url": "https://maskable.app/editor/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "favicon-io": {
+    "url": "https://favicon.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "realfavicongenerator": {
+    "url": "https://realfavicongenerator.net/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cloudns": {
+    "url": "https://www.cloudns.net/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "namecheap-freedns": {
+    "url": "https://www.namecheap.com/domains/freedns/",
+    "status": "online",
+    "code": 403,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "desec": {
+    "url": "https://desec.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "luadns": {
+    "url": "https://www.luadns.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "hurricane-electric": {
+    "url": "https://dns.he.net/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "formsubmit": {
+    "url": "https://formsubmit.co/",
+    "status": "offline",
+    "code": 0,
+    "error": "Timeout",
+    "consecutive_failures": 1,
+    "checked_at": "2026-12-20"
+  },
+  "digitalocean-app-platform": {
+    "url": "https://www.digitalocean.com/pricing",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "shipstatic": {
+    "url": "https://shipstatic.com/",
+    "status": "online",
+    "code": 301,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "neocities": {
+    "url": "https://neocities.org/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "astroblocks": {
+    "url": "https://astroblocks.co/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "harvis-dev": {
+    "url": "https://harvis.dev/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "circum-icons": {
+    "url": "https://circumicons.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "iconoir": {
+    "url": "https://iconoir.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "simple-icons": {
+    "url": "https://simpleicons.org/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "uxwing": {
+    "url": "https://uxwing.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "feather-icons": {
+    "url": "https://feathericons.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "tabler-icons": {
+    "url": "https://tabler.io/icons",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "iconstash": {
+    "url": "https://iconstash.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cloudinary": {
+    "url": "https://cloudinary.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "wsrv": {
+    "url": "https://wsrv.nl/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "microlink": {
+    "url": "https://microlink.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "imagekit": {
+    "url": "https://imagekit.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "openlayers": {
+    "url": "https://openlayers.org/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "maplibre-gl-js": {
+    "url": "https://maplibre.org/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "chatwoot": {
+    "url": "https://www.chatwoot.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "glitchtip": {
+    "url": "https://glitchtip.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "jivochat": {
+    "url": "https://www.jivochat.com/",
+    "status": "offline",
+    "code": 502,
+    "error": null,
+    "consecutive_failures": 1,
+    "checked_at": "2026-12-20"
+  },
+  "vidstack": {
+    "url": "https://vidstack.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "better-stack": {
+    "url": "https://betterstack.com/better-uptime",
+    "status": "online",
+    "code": 301,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "pulsetic": {
+    "url": "https://pulsetic.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "instatus": {
+    "url": "https://instatus.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "linkok": {
+    "url": "https://linkok.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "e6kart": {
+    "url": "https://www.e6web.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "resend": {
+    "url": "https://resend.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "ahasend": {
+    "url": "https://ahasend.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cartql": {
+    "url": "https://cartql.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "medusa": {
+    "url": "https://medusajs.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "concord": {
+    "url": "https://www.concord.tech/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "saleor": {
+    "url": "https://saleor.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "meilisearch": {
+    "url": "https://www.meilisearch.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "cookiefirst": {
+    "url": "https://cookiefirst.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "fuse-js": {
+    "url": "https://www.fusejs.io/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "flexsearch": {
+    "url": "https://github.com/nextapps-de/flexsearch",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "typesense": {
+    "url": "https://typesense.org/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "lunr": {
+    "url": "https://lunrjs.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "iubenda": {
+    "url": "https://www.iubenda.com/",
+    "status": "online",
+    "code": 301,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "plasmic": {
+    "url": "https://www.plasmic.app/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "humaaans": {
+    "url": "https://www.humaaans.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "manypixels": {
+    "url": "https://www.manypixels.co/gallery/",
+    "status": "online",
+    "code": 301,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "undraw": {
+    "url": "https://undraw.co/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "pexels": {
+    "url": "https://www.pexels.com/",
+    "status": "online",
+    "code": 403,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "paaatterns": {
+    "url": "https://products.ls.graphics/paaatterns/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "formbricks": {
+    "url": "https://formbricks.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "font-squirrel": {
+    "url": "https://www.fontsquirrel.com/",
+    "status": "online",
+    "code": 403,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "fonts-xz-style": {
+    "url": "https://fonts.xz.style/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
+  },
+  "fontshare": {
+    "url": "https://www.fontshare.com/",
+    "status": "online",
+    "code": 200,
+    "error": null,
+    "consecutive_failures": 0,
+    "checked_at": "2026-12-20"
   }
 }

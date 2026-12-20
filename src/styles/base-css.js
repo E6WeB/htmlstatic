@@ -952,7 +952,8 @@ const BASE_CSS = `
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    margin-bottom: 0.5rem;
+    padding: 0.75rem 0;
+    margin-bottom: 0.45rem;
   }
 
   .mini-hero-icon-box {
@@ -967,6 +968,16 @@ const BASE_CSS = `
     justify-content: center;
     flex-shrink: 0;
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+
+  .mini-hero-icon-box:has(.tool-siteicon) {
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
   }
 
   .tool-siteicon {
