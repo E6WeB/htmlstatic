@@ -1,5 +1,5 @@
 {
-  "totalPages": 240,
+  "totalPages": 370,
   "missingTitle": [],
   "duplicateTitles": {},
   "shortTitles": [],
@@ -25,6 +25,16 @@
       "len": 76
     },
     {
+      "page": "category/cdns-asset-libraries.html",
+      "title": "CDNs &amp; Asset Libraries Tools &amp; Services for Static Sites | StaticStack",
+      "len": 78
+    },
+    {
+      "page": "category/colors-accessibility.html",
+      "title": "Colors &amp; Accessibility Tools &amp; Services for Static Sites | StaticStack",
+      "len": 78
+    },
+    {
       "page": "category/comments-community.html",
       "title": "Comments &amp; Community Tools &amp; Services for Static Sites | StaticStack",
       "len": 76
@@ -40,9 +50,19 @@
       "len": 76
     },
     {
+      "page": "category/favicons-app-icons.html",
+      "title": "Favicons &amp; App Icons Tools &amp; Services for Static Sites | StaticStack",
+      "len": 76
+    },
+    {
       "page": "category/hosting-deployment.html",
       "title": "Hosting &amp; Deployment Tools &amp; Services for Static Sites | StaticStack",
       "len": 76
+    },
+    {
+      "page": "category/icons-svg-libraries.html",
+      "title": "Icons &amp; SVG Libraries Tools &amp; Services for Static Sites | StaticStack",
+      "len": 77
     },
     {
       "page": "category/images-optimization.html",
@@ -85,6 +105,11 @@
       "len": 77
     },
     {
+      "page": "category/privacy-cookie-consent.html",
+      "title": "Privacy &amp; Cookie Consent Tools &amp; Services for Static Sites |...",
+      "len": 71
+    },
+    {
       "page": "category/security-spam-protection.html",
       "title": "Security &amp; Spam Protection Tools &amp; Services for Static Sites |...",
       "len": 73
@@ -93,6 +118,11 @@
       "page": "category/static-site-generators.html",
       "title": "Static Site Generators Tools &amp; Services for Static Sites | StaticStack",
       "len": 74
+    },
+    {
+      "page": "category/stock-photos-illustrations.html",
+      "title": "Stock Photos &amp; Illustrations Tools &amp; Services for Static Sites |...",
+      "len": 75
     },
     {
       "page": "category/surveys-feedback.html",
@@ -106,13 +136,23 @@
     }
   ],
   "missingDesc": [],
-  "shortDesc": [],
+  "shortDesc": [
+    {
+      "page": "thank-you.html",
+      "desc": "Thank you for contacting StaticStack.",
+      "len": 37
+    }
+  ],
   "longDesc": [],
-  "missingCanonical": [],
+  "missingCanonical": [
+    "thank-you.html"
+  ],
   "missingH1": [],
   "multipleH1": [],
   "missingViewport": [],
-  "missingOgImage": [],
+  "missingOgImage": [
+    "thank-you.html"
+  ],
   "imagesWithoutAlt": [],
   "jsonLdErrors": [],
   "sitemapIssues": [],
