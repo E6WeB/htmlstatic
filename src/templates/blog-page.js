@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { ICONS, CATEGORY_ICONS, escapeHtml } = require('../data/icons');
 const { renderSidebarDonationWidget } = require('./sidebar-donation');
-const { renderEmbedBadgeWidget, renderKnowGreatToolWidget, renderFacebookCommunityWidget, renderResourcesSidebarWidget } = require('./components/sidebar-shared');
+const { renderEmbedBadgeWidget, renderKnowGreatToolWidget, renderFacebookCommunityWidget, renderResourcesSidebarWidget, renderBlogPostsSidebarWidget } = require('./components/sidebar-shared');
 
 function loadBlogViewsMap() {
   try {
@@ -69,16 +69,6 @@ function renderBlogArticlePage({
       </a>
     `;
   }).join('');
-
-  // Table of Contents HTML
-  const tocHtml = (post.toc || []).map(item => `
-    <li>
-      <a href="#${item.id}" class="blog-toc-link">
-        <span>${escapeHtml(item.title)}</span>
-        <span style="color:var(--text-subtle);">${ICONS.chevronRight}</span>
-      </a>
-    </li>
-  `).join('');
 
   // Article Tags HTML
   let tagsHtml = '';
@@ -312,22 +302,9 @@ function renderBlogArticlePage({
         </script>
       </div>
 
-      <!-- Right Sidebar (Table of Contents + Related Tools + Tips + Support) -->
+      <!-- Right Sidebar (Recent Blog Posts + Related Tools + Tips + Support) -->
       <aside class="blog-sidebar">
-        <!-- Table of Contents Widget -->
-        ${post.toc && post.toc.length > 0 ? `
-        <div class="sidebar-widget">
-          <div class="sidebar-widget-header">
-            <span style="color:var(--accent); display:inline-flex; align-items:center;">${ICONS.book}</span>
-            <h4 class="sidebar-widget-title">Blog Post</h4>
-          </div>
-          <div class="sidebar-widget-body">
-            <ul class="blog-toc-list">
-              ${tocHtml}
-            </ul>
-          </div>
-        </div>
-        ` : ''}
+        ${renderBlogPostsSidebarWidget({ title: 'Blog Post', rootPath })}
 
         <!-- Related Catalog Tools Widget -->
         ${featuredTools.length > 0 ? `

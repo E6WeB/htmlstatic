@@ -143,6 +143,15 @@
     var app = document.getElementById('stack-page-app');
     if (!app) return;
 
+    var printDateEl = document.getElementById('stack-print-date');
+    if (printDateEl) {
+      try {
+        printDateEl.textContent = 'Printed ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      } catch (e) {
+        printDateEl.textContent = '';
+      }
+    }
+
     if (!currentUser) {
       var loginHref = '/community/oauth?action=login&redirect=' + encodeURIComponent('/stack/');
       app.innerHTML =
@@ -218,6 +227,13 @@
             ? '<img src="' + escapeHtml(iconSrc) + '" data-fallback="' + escapeHtml(fallbackFavicon) + '" alt="" width="20" height="20" style="border-radius:4px; object-fit:contain; flex-shrink:0;" loading="lazy" onerror="var fb=this.getAttribute(\'data-fallback\'); if(fb && this.src!==fb){this.src=fb; this.removeAttribute(\'data-fallback\');} else {this.style.display=\'none\'; if(this.nextElementSibling) this.nextElementSibling.style.display=\'inline-flex\';}">' + fallbackBadge
             : fallbackBadge.replace('display:none;', 'display:inline-flex;');
 
+          var pricingLabel = tool.primaryBadge || (tool.badges && tool.badges[0]) || 'Tool';
+          var pricingLower = pricingLabel.toLowerCase();
+          var pricingClass = 'badge-freemium';
+          if (pricingLower.indexOf('open') !== -1) pricingClass = 'badge-open-source';
+          else if (pricingLower.indexOf('free') !== -1 && pricingLower.indexOf('freemium') === -1) pricingClass = 'badge-free';
+          else if (pricingLower.indexOf('paid') !== -1) pricingClass = 'badge-paid';
+
           return (
             '<tr data-stack-row="' + escapeHtml(tool.slug) + '">' +
               '<td><a href="' + catUrl + '" style="color:var(--text-muted); text-decoration:none; font-weight:500;">' + escapeHtml(tool.category) + '</a></td>' +
@@ -228,6 +244,7 @@
                 '</a>' +
                 '<span class="stack-print-url">' + escapeHtml(shareUrl) + '</span>' +
               '</td>' +
+              '<td class="stack-col-print-pricing"><span class="badge ' + pricingClass + '" style="font-size:0.72rem; padding:0.15rem 0.5rem;">' + escapeHtml(pricingLabel) + '</span></td>' +
               '<td class="stack-col-actions">' +
                 '<button type="button" class="btn btn-secondary btn-sm" data-stack-delete="' + escapeHtml(tool.slug) + '">Delete</button>' +
               '</td>' +
@@ -247,6 +264,7 @@
                   '<tr>' +
                     '<th>Category</th>' +
                     '<th>Tool</th>' +
+                    '<th class="stack-col-print-pricing">Pricing</th>' +
                     '<th class="stack-col-actions">Delete</th>' +
                     '<th class="stack-col-actions" style="text-align:right;">Share</th>' +
                   '</tr>' +

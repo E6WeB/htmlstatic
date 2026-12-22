@@ -4652,6 +4652,12 @@ const BASE_CSS = `
     }
   }
 
+  .stack-print-brand-header,
+  .stack-print-footer,
+  .stack-col-print-pricing {
+    display: none;
+  }
+
   @media print {
     @page {
       size: portrait;
@@ -4667,8 +4673,111 @@ const BASE_CSS = `
     #stackbot-wrap,
     .stack-header-actions,
     .stack-col-actions,
-    .mini-hero-breadcrumbs {
+    .mini-hero-breadcrumbs,
+    .mini-hero-actions,
+    .tool-page-sidebar,
+    .blog-sidebar {
       display: none !important;
+    }
+
+    .tool-page-layout,
+    .blog-layout {
+      display: block !important;
+      padding-bottom: 0 !important;
+    }
+
+    .mini-hero {
+      padding: 0 0 0.85rem !important;
+      margin-bottom: 0.85rem !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+
+    .mini-hero-icon-box {
+      background: #eff6ff !important;
+      color: #2563eb !important;
+      border-color: #bfdbfe !important;
+      box-shadow: none !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .stack-print-brand-header {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .stack-print-brand-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stack-print-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      color: #2563eb;
+    }
+
+    .stack-print-brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .stack-print-date {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .stack-howto-callout {
+      background: #eff6ff !important;
+      border: 1px solid #bfdbfe !important;
+      border-radius: 8px !important;
+      padding: 0.75rem 1rem !important;
+      color: #1e3a8a !important;
+      margin-bottom: 1rem !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      break-inside: avoid;
+    }
+
+    .stack-col-print-pricing {
+      display: table-cell !important;
+      text-align: right;
+      white-space: nowrap;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .stack-retention-notice {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      break-inside: avoid;
+    }
+
+    .stack-print-footer {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .stack-print-footer a {
+      color: #2563eb !important;
+      text-decoration: underline !important;
+      font-weight: 500;
     }
 
     body,
@@ -4683,6 +4792,10 @@ const BASE_CSS = `
       border: none !important;
       box-shadow: none !important;
       padding: 0 !important;
+    }
+
+    .stack-table tr {
+      break-inside: avoid;
     }
 
     .stack-print-url {

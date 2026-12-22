@@ -128,14 +128,72 @@ function renderRecentToolsRows(tools, { getToolSiteIcon, escapeHtml, discovery, 
   }).join('');
 }
 
+function getPricingBadgeClass(primaryBadge) {
+  const pBadge = (primaryBadge || '').toLowerCase();
+  if (pBadge.includes('open source')) return 'badge-open-source';
+  if (pBadge.includes('freemium')) return 'badge-freemium';
+  if (pBadge.includes('free')) return 'badge-free';
+  if (pBadge.includes('paid')) return 'badge-paid';
+  return 'badge-freemium';
+}
+
+function renderHomeToolCard(t, { getToolSiteIcon, escapeHtml, discovery, renderStackSaveBtn, ICONS, footerLeftHtml, dataKey }) {
+  const badgeClass = getPricingBadgeClass(t.primaryBadge);
+  const coverUrl = `tools/${t.categorySlug}/${t.slug}-cover.webp`;
+  const toolPageUrl = `tools/${t.categorySlug}/${t.slug}`;
+  const toolSlugPath = `/tools/${t.categorySlug}/${t.slug}`;
+  const keyAttr = dataKey ? ` data-key="${escapeHtml(dataKey)}"` : '';
+
+  return `
+    <a href="${toolPageUrl}" class="home-top-tool-card" data-slug="${toolSlugPath}"${keyAttr} title="Explore ${escapeHtml(t.name)}">
+      <div class="home-top-tool-cover-wrap">
+        <img src="${coverUrl}" alt="${escapeHtml(t.name)} preview screenshot" width="640" height="360" loading="lazy" decoding="async">
+        <span class="home-top-tool-cat-pill">${escapeHtml(t.categoryTitle)}</span>
+      </div>
+      <div class="home-top-tool-body">
+        <div class="home-top-tool-header">
+          <div class="home-top-tool-title-wrap">
+            <span class="home-top-tool-icon">${getToolSiteIcon(t, 22)}</span>
+            <h3 class="home-top-tool-title">${escapeHtml(t.name)}</h3>
+            ${discovery.renderVerifiedDot(t)}
+          </div>
+          <div style="display:flex; gap:0.25rem; flex-wrap:wrap; justify-content:flex-end;">
+            ${discovery.renderDiscoveryPills(t, { compact: true })}
+            <span class="badge ${badgeClass}" style="font-size:0.675rem; padding:0.12rem 0.45rem;">${escapeHtml(t.primaryBadge)}</span>
+          </div>
+        </div>
+        <p class="home-top-tool-desc">${escapeHtml(t.tagline || t.description)}</p>
+        <div class="home-top-tool-footer">
+          ${footerLeftHtml}
+          ${renderStackSaveBtn(t.slug, t.name)}
+          <span class="home-top-tool-arrow">${ICONS.arrowRight}</span>
+        </div>
+      </div>
+    </a>
+  `;
+}
+
 function getHomeHtml(ctx) {
   const {
     ROOT_DIR, fs, path, marked, ICONS, CATEGORY_ICONS, escapeHtml, renderStackSaveBtn,
     renderSidebarDonationWidget, categories, allTools, uniqueToolsCount, getToolSiteIcon,
     getRandomTools, renderLayout, cachedViewsMap, cachedLikesMap, initialTotalLikes, discovery, blogPosts
   } = ctx;
-const recentToolsList = getSortedToolsByAddedDate(ROOT_DIR, fs, path, allTools).slice(0, 5);
-const recentToolsRowsHtml = renderRecentToolsRows(recentToolsList, { getToolSiteIcon, escapeHtml, discovery });
+const recentToolsList = getSortedToolsByAddedDate(ROOT_DIR, fs, path, allTools).slice(0, 4);
+const homeRecentToolsHtml = recentToolsList.map(t => {
+  const addedLabel = escapeHtml(formatAddedDate(t.addedAtMs));
+  const footerLeftHtml = `
+          <div class="home-top-tool-stats">
+            <span class="home-stat-pill" style="color:#059669; background:rgba(16, 185, 129, 0.1); border-color:rgba(16, 185, 129, 0.25);" title="Date Added">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Added ${addedLabel}
+            </span>
+          </div>`;
+  return renderHomeToolCard(t, { getToolSiteIcon, escapeHtml, discovery, renderStackSaveBtn, ICONS, footerLeftHtml });
+}).join('');
 const latestGuidesHtml = [...blogPosts]
   .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
   .slice(0, 3)
@@ -163,42 +221,8 @@ const topToolsList = allTools.map(tool => {
 }).sort((a, b) => b.views - a.views).slice(0, 4);
 
 const homeTopToolsHtml = topToolsList.map(t => {
-  let badgeClass = 'badge-freemium';
-  const pBadge = (t.primaryBadge || '').toLowerCase();
-  if (pBadge.includes('open source')) {
-    badgeClass = 'badge-open-source';
-  } else if (pBadge.includes('freemium')) {
-    badgeClass = 'badge-freemium';
-  } else if (pBadge.includes('free')) {
-    badgeClass = 'badge-free';
-  } else if (pBadge.includes('paid')) {
-    badgeClass = 'badge-paid';
-  }
-
-  const coverUrl = `tools/${t.categorySlug}/${t.slug}-cover.webp`;
-  const toolPageUrl = `tools/${t.categorySlug}/${t.slug}`;
   const toolSlugPath = `/tools/${t.categorySlug}/${t.slug}`;
-
-  return `
-    <a href="${toolPageUrl}" class="home-top-tool-card" data-slug="${toolSlugPath}" data-key="${t.key}" title="Explore ${escapeHtml(t.name)}">
-      <div class="home-top-tool-cover-wrap">
-        <img src="${coverUrl}" alt="${escapeHtml(t.name)} preview screenshot" width="640" height="360" loading="lazy" decoding="async">
-        <span class="home-top-tool-cat-pill">${escapeHtml(t.categoryTitle)}</span>
-      </div>
-      <div class="home-top-tool-body">
-        <div class="home-top-tool-header">
-          <div class="home-top-tool-title-wrap">
-            <span class="home-top-tool-icon">${getToolSiteIcon(t, 22)}</span>
-            <h3 class="home-top-tool-title">${escapeHtml(t.name)}</h3>
-            ${discovery.renderVerifiedDot(t)}
-          </div>
-          <div style="display:flex; gap:0.25rem; flex-wrap:wrap; justify-content:flex-end;">
-            ${discovery.renderDiscoveryPills(t, { compact: true })}
-            <span class="badge ${badgeClass}" style="font-size:0.675rem; padding:0.12rem 0.45rem;">${escapeHtml(t.primaryBadge)}</span>
-          </div>
-        </div>
-        <p class="home-top-tool-desc">${escapeHtml(t.tagline || t.description)}</p>
-        <div class="home-top-tool-footer">
+  const footerLeftHtml = `
           <div class="home-top-tool-stats">
             <span class="home-stat-pill" title="Total Views">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -213,13 +237,8 @@ const homeTopToolsHtml = topToolsList.map(t => {
               </svg>
               <span class="home-top-tool-likes-val" data-likes-slug="${toolSlugPath}">${t.likes}</span> likes
             </span>
-          </div>
-          ${renderStackSaveBtn(t.slug, t.name)}
-          <span class="home-top-tool-arrow">${ICONS.arrowRight}</span>
-        </div>
-      </div>
-    </a>
-  `;
+          </div>`;
+  return renderHomeToolCard(t, { getToolSiteIcon, escapeHtml, discovery, renderStackSaveBtn, ICONS, footerLeftHtml, dataKey: t.key });
 }).join('');
 
 const homeContent = `
@@ -313,9 +332,9 @@ const homeContent = `
     </div>
   </section>
 
-  <!-- Recently Added Tools List View -->
-  <section id="new-tools" style="padding: 2rem 0 1.25rem;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.35rem; gap:1rem; flex-wrap:wrap;">
+  <!-- Recently Added Tools Card Grid -->
+  <section id="new-tools" style="padding: 2.5rem 0 1.25rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.75rem; gap:1rem; flex-wrap:wrap;">
       <div>
         <div style="display:inline-flex; align-items:center; gap:0.45rem; padding:0.25rem 0.75rem; background:rgba(16, 185, 129, 0.1); color:#059669; border:1px solid rgba(16, 185, 129, 0.25); border-radius:var(--radius-full); font-size:0.775rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -324,7 +343,7 @@ const homeContent = `
           </svg>
           <span>Freshly Added</span>
         </div>
-        <h2 style="font-size:clamp(1.5rem, 2.75vw, 1.95rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.35rem; color:var(--text-main);">
+        <h2 style="font-size:clamp(1.65rem, 3vw, 2.15rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:0.35rem; color:var(--text-main);">
           Recently Added Tools
         </h2>
         <p style="color:var(--text-muted); font-size:0.975rem; margin:0;">
@@ -336,19 +355,8 @@ const homeContent = `
       </a>
     </div>
 
-    <div class="new-tools-list-wrap">
-      <table class="new-tools-table">
-        <thead>
-          <tr>
-            <th scope="col">Date Added</th>
-            <th scope="col">Category</th>
-            <th scope="col">Tool</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${recentToolsRowsHtml}
-        </tbody>
-      </table>
+    <div class="home-top-tools-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.35rem;">
+      ${homeRecentToolsHtml}
     </div>
   </section>
 
