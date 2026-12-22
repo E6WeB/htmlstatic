@@ -267,6 +267,13 @@ async function getStatsSummary(req) {
     });
   });
 
+  const SITE_ICON_DATA_URI = 'data:image/svg+xml;base64,' + Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+  ).toString('base64');
+  const TOPIC_ICON_DATA_URI = 'data:image/svg+xml;base64,' + Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+  ).toString('base64');
+
   // 2. Community Forum Hub
   const communityKey = 'htmlstatic-community-hub';
   itemMap.set(communityKey, {
@@ -275,7 +282,7 @@ async function getStatsSummary(req) {
     categorySlug: 'community-forum',
     categoryTitle: 'Community Forum',
     url: '/community/',
-    iconUrl: '/asset/img/favicon.svg',
+    iconUrl: SITE_ICON_DATA_URI,
     key: communityKey,
     type: 'community'
   });
@@ -303,7 +310,7 @@ async function getStatsSummary(req) {
       categorySlug: 'community-topics',
       categoryTitle: 'Discussion Topic',
       url: `/community/topic?id=${top.id}`,
-      iconUrl: '/asset/img/favicon.svg',
+      iconUrl: TOPIC_ICON_DATA_URI,
       key: topicKey,
       type: 'topic'
     });
@@ -319,7 +326,7 @@ async function getStatsSummary(req) {
         categorySlug: 'community-topics',
         categoryTitle: 'Discussion Topic',
         url: `/community/topic?id=${tid}`,
-        iconUrl: '/asset/img/favicon.svg',
+        iconUrl: TOPIC_ICON_DATA_URI,
         key: k,
         type: 'topic'
       });
@@ -493,7 +500,7 @@ function renderLoginHtml(errorMsg = '') {
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow">
   <title>Admin Login • StaticStack Stats</title>
-  <link rel="icon" type="image/svg+xml" href="/asset/img/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
   <link rel="stylesheet" href="/asset/css/style.css">
   <style>
     body {
@@ -746,19 +753,33 @@ function renderAreaLineChartSvg(series) {
     `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="#ffffff" stroke="#2563eb" stroke-width="2"><title>${escapeHtml(c.label)}: ${c.count} hits</title></circle>`
   ).join('');
 
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="14-Day Views Trend">
-    <defs>
-      <linearGradient id="area-blue-grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2563eb" stop-opacity="0.24"/>
-        <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
-      </linearGradient>
-    </defs>
-    ${gridLines}
-    <path d="${areaPath}" fill="url(#area-blue-grad)"/>
-    <path d="${linePath}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    ${dots}
-    ${xLabels}
-  </svg>`;
+  const stepW = pts.length > 1 ? innerW / (pts.length - 1) : innerW;
+  const hitZones = coords.map((c, i) => {
+    const xStart = i === 0 ? padL : c.x - stepW / 2;
+    const xEnd = i === coords.length - 1 ? W - padR : c.x + stepW / 2;
+    const rectW = Math.max(1, xEnd - xStart);
+    return `<rect class="area-chart-hit" x="${xStart.toFixed(1)}" y="${padT}" width="${rectW.toFixed(1)}" height="${innerH}" fill="transparent" data-label="${escapeHtml(c.label)}" data-count="${c.count}" data-x="${c.x.toFixed(1)}" data-y="${c.y.toFixed(1)}" style="cursor:crosshair;"/>`;
+  }).join('');
+
+  return `<div class="area-chart-wrap" style="position:relative;">
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="14-Day Views Trend">
+      <defs>
+        <linearGradient id="area-blue-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+      ${gridLines}
+      <path d="${areaPath}" fill="url(#area-blue-grad)"/>
+      <line id="area-chart-crosshair" x1="0" y1="${padT}" x2="0" y2="${(padT + innerH).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.2" style="display:none; pointer-events:none;"/>
+      <path d="${linePath}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      ${dots}
+      <circle id="area-chart-active-dot" cx="0" cy="0" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.2" style="display:none; pointer-events:none;"/>
+      ${xLabels}
+      ${hitZones}
+    </svg>
+    <div id="area-chart-tooltip" hidden style="position:absolute; top:0; left:0; transform:translate(-50%, -100%); background:#0f172a; color:#ffffff; padding:0.35rem 0.65rem; border-radius:6px; font-size:0.78rem; line-height:1.3; white-space:nowrap; pointer-events:none; box-shadow:0 4px 12px rgba(15,23,42,0.18); z-index:10;"></div>
+  </div>`;
 }
 
 function renderHeatmapHtml(heatmap) {
@@ -872,7 +893,7 @@ function renderDashboardHtml(data, user) {
     }
     return `
       <tr class="stats-item-row" data-type="${t.type}" data-search="${escapeHtml((t.name + ' ' + t.categoryTitle + ' ' + t.key).toLowerCase())}">
-        <td style="font-weight:700; color:var(--text-muted); width:40px;">#${idx + 1}</td>
+        <td class="stats-rank-cell" style="font-weight:700; color:var(--text-muted); width:40px;">#${idx + 1}</td>
         <td>
           <div style="display:flex; align-items:center; gap:0.75rem;">
             <img src="${t.iconUrl}" width="24" height="24" style="border-radius:5px; background:#f8fafc; border:1px solid #e2e8f0; flex-shrink:0; object-fit:contain;" alt="">
@@ -918,7 +939,7 @@ function renderDashboardHtml(data, user) {
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow">
   <title>Analytics & Traffic • StaticStack</title>
-  <link rel="icon" type="image/svg+xml" href="/asset/img/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
   <link rel="stylesheet" href="/asset/css/style.css">
   <style>
     :root {
@@ -1581,6 +1602,8 @@ function renderDashboardHtml(data, user) {
         if (matchesType && matchesSearch) {
           r.style.display = '';
           visibleCount++;
+          const rankEl = r.querySelector('.stats-rank-cell');
+          if (rankEl) rankEl.textContent = '#' + visibleCount;
         } else {
           r.style.display = 'none';
         }
@@ -1616,6 +1639,49 @@ function renderDashboardHtml(data, user) {
       })
       .catch(err => alert('Network error: ' + err.message));
     }
+
+    (function initAreaChartHover() {
+      const wrap = document.querySelector('.area-chart-wrap');
+      if (!wrap) return;
+      const svg = wrap.querySelector('svg');
+      const tooltip = document.getElementById('area-chart-tooltip');
+      const crosshair = document.getElementById('area-chart-crosshair');
+      const activeDot = document.getElementById('area-chart-active-dot');
+      if (!svg || !tooltip || !crosshair || !activeDot) return;
+
+      const showHit = (hit) => {
+        const label = hit.getAttribute('data-label') || '';
+        const count = Number(hit.getAttribute('data-count') || 0);
+        const cx = parseFloat(hit.getAttribute('data-x') || '0');
+        const cy = parseFloat(hit.getAttribute('data-y') || '0');
+
+        crosshair.setAttribute('x1', cx);
+        crosshair.setAttribute('x2', cx);
+        crosshair.style.display = '';
+
+        activeDot.setAttribute('cx', cx);
+        activeDot.setAttribute('cy', cy);
+        activeDot.style.display = '';
+
+        const leftPct = (cx / 680) * 100;
+        const topPct = (cy / 190) * 100;
+        tooltip.innerHTML = '<strong>' + label + '</strong>: ' + count.toLocaleString() + (count === 1 ? ' hit' : ' hits');
+        tooltip.style.left = Math.min(92, Math.max(8, leftPct)) + '%';
+        tooltip.style.top = 'calc(' + topPct + '% - 10px)';
+        tooltip.hidden = false;
+      };
+
+      wrap.addEventListener('mousemove', (e) => {
+        const hit = e.target && e.target.closest ? e.target.closest('.area-chart-hit') : null;
+        if (hit) showHit(hit);
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        crosshair.style.display = 'none';
+        activeDot.style.display = 'none';
+        tooltip.hidden = true;
+      });
+    })();
   </script>
 </body>
 </html>`;
