@@ -1262,12 +1262,6 @@ Tools that make building, testing, and maintaining static websites easier.
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer" target="_blank" rel="noopener noreferrer">github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer</a></td>
   </tr>
-  <tr>
-    <td><a href="tools/development-tools/swavent-guides.md">Swavent Guides</a></td>
-    <td>Free Shopify, ecommerce, SEO and web development guides.</td>
-    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
-    <td><a href="https://swavent.com/en/guides" target="_blank" rel="noopener noreferrer">swavent.com/en/guides</a></td>
-  </tr>
 </tbody>
 </table>
 

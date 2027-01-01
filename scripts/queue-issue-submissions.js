@@ -82,7 +82,7 @@ async function fetchSiteCheck(url) {
 }
 
 const SCOPE_KEYWORDS = /\b(static|html|css|javascript|typescript|jamstack|ssg|astro|hugo|jekyll|eleventy|11ty|next\.?js|nuxt|web|website|frontend|ui|component|tailwind|svg|icon|favicon|font|typography|image|webp|compress|seo|sitemap|analytics|form|cms|headless|markdown|mdx|hosting|deploy|cdn|dns|ssl|api|dev|developer|code|cli|accessibility|contrast|search|auth|payment|ecommerce|newsletter|email|chat|map|video|monitor|security|captcha|template|builder|preview|har|clamp|color)\b/i;
-const OFF_TOPIC_KEYWORDS = /\b(casino|gambling|betting|crypto\s*trading|forex|porn|adult|dating\s*app|weight\s*loss|steroids)\b/i;
+const OFF_TOPIC_KEYWORDS = /\b(casino|gambling|betting|crypto\s*trading|forex|porn|adult|dating\s*app|weight\s*loss|steroids|development\s*agency|web\s*agency|shopify\s*agency|get\s*a\s*quote|free\s*audit|fiverr|upwork|hire\s*us|book\s*a\s*call)\b/i;
 
 function isWithinScope(rawName, body, siteText, rawCategory, categories) {
   const combined = `${rawName} ${body} ${siteText}`;
@@ -159,7 +159,7 @@ async function main() {
 
     if (!url) {
       await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
-        body: `Thanks for submitting **${rawName}**! We couldn't find a valid \`https://\` website URL in your issue. Please update the issue with the official URL so we can check and queue it.\n\n— Static Stack`,
+        body: `Thanks for submitting **${rawName}**! We couldn't find a valid \`https://\` website URL in your issue. Please update the issue with the official URL so we can check and queue it.\n\nIf you feel you have not broken any submission rules, please reach out via our contact form: https://www.staticstack.app/contact\n\n— Static-Bot`,
       });
       console.log(`Notified #${iss.number} (${rawName}) that URL was missing.`);
       continue;
@@ -169,7 +169,7 @@ async function main() {
     const normUrl = normalizeUrl(url);
     if (!slug || existingSlugs.has(slug) || existingNames.has(rawName.toLowerCase()) || existingUrls.has(normUrl)) {
       await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
-        body: `Thanks for submitting **${rawName}**! This tool is already listed in StaticStack or already in our publishing queue.\n\n— Static Stack`,
+        body: `Thanks for submitting **${rawName}**! This tool is already listed in StaticStack or already in our publishing queue.\n\nIf you feel you have not broken any submission rules, please reach out via our contact form: https://www.staticstack.app/contact\n\n— Static-Bot`,
       });
       console.log(`Notified #${iss.number} (${rawName}) that it is already listed/queued.`);
       continue;
@@ -178,7 +178,7 @@ async function main() {
     const siteCheck = await fetchSiteCheck(url);
     if (!siteCheck.alive) {
       await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
-        body: `Thanks for submitting **${rawName}**! We tried checking \`${url}\`, but the URL wasn't reachable. Please reply with an updated link if it moves or comes back online.\n\n— Static Stack`,
+        body: `Thanks for submitting **${rawName}**! We tried checking \`${url}\`, but the URL wasn't reachable. Please reply with an updated link if it moves or comes back online.\n\nIf you feel you have not broken any submission rules, please reach out via our contact form: https://www.staticstack.app/contact\n\n— Static-Bot`,
       });
       console.log(`Notified #${iss.number} (${rawName}) that URL was unreachable.`);
       continue;
@@ -187,7 +187,7 @@ async function main() {
     const rawCategory = extractSection(iss.body, ['Category']);
     if (!isWithinScope(rawName, iss.body, siteCheck.text, rawCategory, categories)) {
       await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
-        body: `Thanks for submitting **${rawName}**! StaticStack focuses specifically on tools, APIs, and resources for building, designing, hosting, and maintaining static websites (HTML/CSS/JS/Jamstack). Based on the description and site, this doesn't appear to fit our catalog scope, so it wasn't added to the queue.\n\n— Static Stack`,
+        body: `Thanks for submitting **${rawName}**! StaticStack focuses specifically on tools, APIs, and resources for building, designing, hosting, and maintaining static websites (HTML/CSS/JS/Jamstack). Based on the description and site, this doesn't appear to fit our catalog scope, so it wasn't added to the queue.\n\nIf you feel you have not broken any submission rules, please reach out via our contact form: https://www.staticstack.app/contact\n\n— Static-Bot`,
       });
       console.log(`Notified #${iss.number} (${rawName}) that submission is outside StaticStack scope.`);
       continue;
