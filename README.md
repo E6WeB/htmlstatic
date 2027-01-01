@@ -1047,6 +1047,12 @@ Tools that make building, testing, and maintaining static websites easier.
     <td><a href="https://getartcraft.com/apps/figcraft" target="_blank" rel="noopener noreferrer">getartcraft.com/apps/figcraft</a></td>
   </tr>
   <tr>
+    <td><a href="tools/development-tools/firstrun.md">FirstRun</a></td>
+    <td>Open-source GitHub setup checker for Node.js and Python README guides without running code</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Beta-d97706?style=flat-square" alt="Beta"></td>
+    <td><a href="https://mr-zeek112.github.io/firstRun/" target="_blank" rel="noopener noreferrer">mr-zeek112.github.io/firstRun</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/development-tools/getboosh.md">GetBoosh</a></td>
     <td>Desktop app suite for token-bound web design, real CSS generation, and local-first SEO audits</td>
     <td><img src="https://img.shields.io/badge/Paid-d97706?style=flat-square" alt="Paid"></td>
