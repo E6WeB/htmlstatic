@@ -643,6 +643,12 @@ Add contact forms to static websites without building your own form-processing b
     <td><a href="https://formspree.io/" target="_blank" rel="noopener noreferrer">formspree.io</a></td>
   </tr>
   <tr>
+    <td><a href="tools/contact-forms/formslist.md">FormsList</a></td>
+    <td>Lightweight static form backend with spam filtering, dashboard, and webhooks</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://formslist.com/" target="_blank" rel="noopener noreferrer">formslist.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/contact-forms/splitform.md">Splitform</a></td>
     <td>Contact forms and form handling for websites</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
@@ -839,6 +845,12 @@ Manage content on static websites without adopting a traditional, full-featured 
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://emdashcms.com/" target="_blank" rel="noopener noreferrer">emdashcms.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/content-management/payload-cms.md">Payload CMS</a></td>
+    <td>Open-source, code-first TypeScript headless CMS with REST and GraphQL APIs</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://payloadcms.com/" target="_blank" rel="noopener noreferrer">payloadcms.com</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -909,6 +921,18 @@ Build responsive, accessible user interfaces without complex build steps or heav
     <td>Responsive frontend CSS framework with a built-in dark mode toggle</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
     <td><a href="https://www.gethalfmoon.com/" target="_blank" rel="noopener noreferrer">gethalfmoon.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/shadcn-ui.md">shadcn/ui</a></td>
+    <td>Open-source copy-paste UI components built with Tailwind CSS and accessible primitives</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://ui.shadcn.com/" target="_blank" rel="noopener noreferrer">ui.shadcn.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/simple-css.md">Simple.css</a></td>
+    <td>Ultra-lightweight (~4 KB), classless CSS stylesheet for semantic HTML with dark mode</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://simplecss.org/" target="_blank" rel="noopener noreferrer">simplecss.org</a></td>
   </tr>
 </tbody>
 </table>
@@ -1099,6 +1123,12 @@ Tools that make building, testing, and maintaining static websites easier.
     <td>Code formatter for HTML, CSS, JavaScript, and more</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://prettier.io/" target="_blank" rel="noopener noreferrer">prettier.io</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/rosey.md">Rosey</a></td>
+    <td>Open-source post-build static site localization CLI that works with any generator</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://rosey.app/" target="_blank" rel="noopener noreferrer">rosey.app</a></td>
   </tr>
   <tr>
     <td><a href="tools/development-tools/staticseo.md">StaticSEO</a></td>
@@ -2371,6 +2401,12 @@ Build fast, pre-rendered static HTML websites from templates and Markdown.
     <td>Content-driven static web framework that ships zero JS by default</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://astro.build/" target="_blank" rel="noopener noreferrer">astro.build</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/static-site-generators/starlight.md">Starlight</a></td>
+    <td>Official Astro documentation framework with built-in search, i18n, and MDX support</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://starlight.astro.build/" target="_blank" rel="noopener noreferrer">starlight.astro.build</a></td>
   </tr>
 </tbody>
 </table>
