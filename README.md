@@ -2438,6 +2438,12 @@ Build fast, pre-rendered static HTML websites from templates and Markdown.
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://starlight.astro.build/" target="_blank" rel="noopener noreferrer">starlight.astro.build</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/static-site-generators/quarkdown.md">quarkdown</a></td>
+    <td>Quarkdown is a modern, open-source, Markdown-based typesetting system for creating papers, presentations, knowledge b...</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://quarkdown.com" target="_blank" rel="noopener noreferrer">quarkdown.com</a></td>
+  </tr>
 </tbody>
 </table>
 
