@@ -43,7 +43,9 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain tools README.md)" ]; then
             npm run build
+            cp dist/asset/json/tools-data.json asset/json/tools-data.json
             python scripts/capture_tool_covers.py
+            python scripts/download_tool_icons.py
             npm run build
           fi
 
