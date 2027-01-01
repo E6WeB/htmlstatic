@@ -16,3 +16,6 @@ Thumbs.db
 # Astro build output
 dist/
 .astro/
+
+# Generated PDF volumes (stored in Google Drive)
+*.pdf

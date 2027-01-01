@@ -135,6 +135,7 @@ function createLayoutRenderer({ allTools, categories }) {
       else if (currentNav === 'submit') pageUrl = 'https://www.staticstack.app/submit';
       else if (currentNav === 'contribute') pageUrl = 'https://www.staticstack.app/contribute';
       else if (currentNav === 'thankyou') pageUrl = 'https://www.staticstack.app/thankyou';
+      else if (currentNav === 'library') pageUrl = 'https://www.staticstack.app/library';
       else if (currentNav === 'contact') pageUrl = 'https://www.staticstack.app/contact';
       else if (currentNav === 'community') pageUrl = 'https://www.staticstack.app/community/';
       else pageUrl = 'https://www.staticstack.app/';

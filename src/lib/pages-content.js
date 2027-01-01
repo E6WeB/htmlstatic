@@ -2789,6 +2789,99 @@ function getTosHtml(ctx) {
   });
 }
 
+function getLibraryHtml(ctx) {
+  const { ICONS, renderLayout } = ctx;
+
+  const volumes = [
+    {
+      num: 1,
+      title: 'StaticStack — Volume #1',
+      range: 'Tools 1–100',
+      pages: '211 pages',
+      size: '36.3 MB',
+      summary: 'AI & Content Creation, AI Models, Analytics, Auth, Booking, Browser Extensions, CDNs, Colors, Comments, Contact Forms, Content Management, CSS & UI, and Database tools.',
+      fileId: '1ut-ydYrWpgSwqjOajPJW_e2jXLP9wLzu'
+    },
+    {
+      num: 2,
+      title: 'StaticStack — Volume #2',
+      range: 'Tools 101–200',
+      pages: '200+ pages',
+      size: '39.1 MB',
+      summary: 'Development Tools, Favicons & App Icons, Free DNS & SSL, Hosting & Deployment, HTML Templates, Icons & SVG Libraries, Images & Optimization, and Maps.',
+      fileId: '1kvbP5QKrTrzJiRg8_KdnSOztBXgDKm5R'
+    },
+    {
+      num: 3,
+      title: 'StaticStack — Volume #3',
+      range: 'Tools 201–300',
+      pages: '200+ pages',
+      size: '38.8 MB',
+      summary: 'Interactive Scripts & Animation, Live Chat, Media Players, Monitoring, Newsletters, Payments & E-commerce, Privacy, Search, Security, Site Builders, and Static Site Generators.',
+      fileId: '1-OUAQBbK9hFadiMl8JgSOqS_YzGzZ2bo'
+    }
+  ];
+
+  const cardsHtml = volumes
+    .map(
+      (v) => `
+      <article class="card" style="display:flex; flex-direction:column; justify-content:space-between; padding:1.5rem; gap:1rem;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+            <span class="badge badge-primary">${v.range}</span>
+            <span class="badge" style="background:var(--bg-muted); color:var(--text-muted);">${v.size} · PDF</span>
+          </div>
+          <h2 style="margin:0 0 0.5rem; font-size:1.25rem;">${v.title}</h2>
+          <p style="margin:0; color:var(--text-muted); font-size:0.95rem; line-height:1.55;">${v.summary}</p>
+        </div>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap; padding-top:0.5rem; border-top:1px solid var(--border-color);">
+          <a href="https://drive.google.com/file/d/${v.fileId}/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            View PDF ${ICONS.external}
+          </a>
+          <a href="https://drive.google.com/uc?export=download&id=${v.fileId}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Download PDF
+          </a>
+        </div>
+      </article>`
+    )
+    .join('\n');
+
+  const libraryContent = `
+    <section style="margin-bottom:2rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
+        ${cardsHtml}
+      </div>
+    </section>
+
+    <section class="card" style="padding:1.5rem;">
+      <h2 style="margin:0 0 0.5rem; font-size:1.15rem;">About the PDF Volumes</h2>
+      <p style="margin:0; color:var(--text-muted); line-height:1.6;">
+        Each StaticStack PDF volume includes a cover page, a clickable Table of Contents grouped by category,
+        live website screenshots, integration snippets, and a <strong>↑ Cover (p.1)</strong> / <strong>TOC</strong> navigation bar on every page.
+        All volumes are released under <strong>CC0-1.0</strong> (view or download freely).
+      </p>
+    </section>
+  `;
+
+  return renderLayout({
+    title: 'PDF Library - StaticStack Offline Handbooks',
+    description: 'View or download curated StaticStack PDF volumes (Tools 1–300) with clickable tables of contents, screenshots, and guides.',
+    currentNav: 'library',
+    rootPath: '/',
+    canonicalUrl: 'https://www.staticstack.app/library',
+    miniHero: {
+      breadcrumbs: [
+        { label: 'Home', url: '/' },
+        { label: 'PDF Library', url: '/library' }
+      ],
+      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+      title: 'StaticStack PDF Library',
+      subtext: 'View or download curated 100-tool PDF volumes with clickable tables of contents, cover screenshots, and offline-ready guides.'
+    },
+    content: libraryContent
+  });
+}
+
 module.exports = {
   getHomeHtml,
   getNewToolsHtml,
@@ -2799,6 +2892,7 @@ module.exports = {
   getSubmitHtml,
   getContributeHtml,
   getThankyouHtml,
+  getLibraryHtml,
   getContactHtml,
   get404Html,
   getStackHtml,
