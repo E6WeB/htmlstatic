@@ -643,6 +643,12 @@ Add contact forms to static websites without building your own form-processing b
     <td><a href="https://formspree.io/" target="_blank" rel="noopener noreferrer">formspree.io</a></td>
   </tr>
   <tr>
+    <td><a href="tools/contact-forms/form-plume.md">Form Plume</a></td>
+    <td>Lightweight static form backend with email relays, spam filtering, and webhooks</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://formplume.com/" target="_blank" rel="noopener noreferrer">formplume.com</a></td>
+  </tr>
+  <tr>
     <td><a href="tools/contact-forms/formslist.md">FormsList</a></td>
     <td>Lightweight static form backend with spam filtering, dashboard, and webhooks</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
@@ -851,6 +857,12 @@ Manage content on static websites without adopting a traditional, full-featured 
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://payloadcms.com/" target="_blank" rel="noopener noreferrer">payloadcms.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/content-management/sveltia-cms.md">Sveltia CMS</a></td>
+    <td>Lightweight, open-source Git-based headless CMS and modern Decap CMS replacement</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://github.com/sveltia/sveltia-cms" target="_blank" rel="noopener noreferrer">github.com/sveltia/sveltia-cms</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -879,6 +891,12 @@ Build responsive, accessible user interfaces without complex build steps or heav
     <td>Open-source component and styling framework for Astro built around design tokens &amp; accessibility</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://lumosframework.com/" target="_blank" rel="noopener noreferrer">lumosframework.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/css-components/mvp-css.md">MVP.css</a></td>
+    <td>Minimalist classless CSS stylesheet that styles semantic HTML with zero classes</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://andybrewer.github.io/mvp/" target="_blank" rel="noopener noreferrer">andybrewer.github.io/mvp</a></td>
   </tr>
   <tr>
     <td><a href="tools/css-components/pico-css.md">Pico CSS</a></td>
@@ -2176,6 +2194,12 @@ Protect forms and websites against automated spam and abuse.
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://www.hcaptcha.com/" target="_blank" rel="noopener noreferrer">hcaptcha.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/security-spam-protection/staticrypt.md">StatiCrypt</a></td>
+    <td>Open-source client-side AES-256 encryption to password-protect static HTML pages</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://robinmoisson.github.io/staticrypt/" target="_blank" rel="noopener noreferrer">robinmoisson.github.io/staticrypt</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -2377,6 +2401,12 @@ Build fast, pre-rendered static HTML websites from templates and Markdown.
     <td>Ruby static site generator transforming Markdown and Liquid into HTML</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">jekyllrb.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/static-site-generators/lume.md">Lume</a></td>
+    <td>Fast, flexible open-source static site generator built on Deno</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://lume.land/" target="_blank" rel="noopener noreferrer">lume.land</a></td>
   </tr>
   <tr>
     <td><a href="tools/static-site-generators/nextjs.md">Next.js</a></td>
