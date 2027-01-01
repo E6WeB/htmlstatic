@@ -539,22 +539,26 @@ function buildHtml(tools, volume, limit) {
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
-      max-height: 78mm;
+      background: #f8fafc;
     }
 
     .vol-cover-img {
       width: 100%;
       height: auto;
-      max-height: 78mm;
-      object-fit: cover;
-      object-position: top;
+      max-height: 82mm;
+      object-fit: contain;
       display: block;
     }
 
-    .vol-tool-body {
+    .vol-tool-body.markdown-body {
       font-size: 11.5px;
       line-height: 1.55;
       color: #1e293b;
+      padding: 0 !important;
+      margin-bottom: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
     }
 
     .vol-tool-body h2 {
@@ -563,22 +567,48 @@ function buildHtml(tools, volume, limit) {
       color: #0f172a;
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 3px;
+      break-after: avoid;
     }
 
     .vol-tool-body h3 {
       font-size: 12.5px;
       margin: 10px 0 4px;
+      break-after: avoid;
     }
 
-    .vol-tool-body pre {
+    .vol-tool-body.markdown-body table {
+      display: table !important;
+      width: 100% !important;
+      table-layout: fixed !important;
+      overflow: visible !important;
+      font-size: 10.5px;
+      margin-bottom: 12px;
+    }
+
+    .vol-tool-body.markdown-body th,
+    .vol-tool-body.markdown-body td {
+      padding: 5px 7px !important;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .vol-tool-body.markdown-body pre {
       background: #0f172a;
       color: #e2e8f0;
       padding: 8px 10px;
       border-radius: 6px;
       font-size: 10px;
-      overflow-x: hidden;
-      white-space: pre-wrap;
+      overflow: visible !important;
+      white-space: pre-wrap !important;
       word-break: break-word;
+      overflow-wrap: anywhere;
+      break-inside: avoid;
+    }
+
+    .vol-tool-body.markdown-body pre code {
+      white-space: pre-wrap !important;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>

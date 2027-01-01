@@ -726,6 +726,36 @@ Add contact forms to static websites without building your own form-processing b
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://forminit.com/" target="_blank" rel="noopener noreferrer">forminit.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/contact-forms/formward.md">Formward</a></td>
+    <td>Formward is a hosted form backend with spam filtering, an inbox and email notifications. The free plan includes 50 submissions...</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://formward.eu/" target="_blank" rel="noopener noreferrer">formward.eu</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/kioform.md">Kioform</a></td>
+    <td>Hosted form endpoints and a visual form builder for collecting submissions from websites.</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://kioform.com/" target="_blank" rel="noopener noreferrer">kioform.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/inboxforms.md">InboxForms</a></td>
+    <td>Form backend that emails each HTML form submission to you and keeps it in a dashboard, with 300 free submissions a month.</td>
+    <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
+    <td><a href="https://inboxforms.com/" target="_blank" rel="noopener noreferrer">inboxforms.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/formpip.md">FormPip</a></td>
+    <td>FormPip collects contact forms from static websites in a shared inbox and tracks email notification delivery without requiring...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://formpip.com/" target="_blank" rel="noopener noreferrer">formpip.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/contact-forms/formvoxo.md">FormVoxo</a></td>
+    <td>Hosted HTTPS endpoint for HTML forms that saves submissions in a dashboard and sends a notification to the configured inbox.</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://www.formvoxo.com/" target="_blank" rel="noopener noreferrer">formvoxo.com</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -952,6 +982,12 @@ Build responsive, accessible user interfaces without complex build steps or heav
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
     <td><a href="https://simplecss.org/" target="_blank" rel="noopener noreferrer">simplecss.org</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/css-components/css-post-processor.md">CSS Post Processor</a></td>
+    <td>Dependency-free JavaScript library that extends CSS in the browser with live state selectors, per-element values, mixins, and n...</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://csspp.dev/" target="_blank" rel="noopener noreferrer">csspp.dev</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -1177,6 +1213,60 @@ Tools that make building, testing, and maintaining static websites easier.
     <td>Open-source agentic development environment for running coding agents in parallel, scheduling workflows, and reviewing changes</td>
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
     <td><a href="https://emdash.com/" target="_blank" rel="noopener noreferrer">emdash.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/zipline.md">Zipline</a></td>
+    <td>Hosted Linux runners for GitHub Actions that build and test a static site or frontend project on every push. Hey, I'm the CTO o...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://zipline.fast/" target="_blank" rel="noopener noreferrer">zipline.fast</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/qdcto-html-preview.md">Qdcto HTML Preview</a></td>
+    <td>Preview a local HTML file or pasted markup at desktop and mobile widths in a Chinese-language browser editor.</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://qdcto.com/pages/html_preview.html" target="_blank" rel="noopener noreferrer">qdcto.com/pages/html_preview.html</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/peelcss.md">PeelCSS</a></td>
+    <td>Reduces static HTML and CSS to a smaller test case while checking that a layout issue still occurs at one viewport width and st...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://anthony-pan.github.io/peelcss/" target="_blank" rel="noopener noreferrer">anthony-pan.github.io/peelcss</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/har-file-viewer.md">HAR File Viewer</a></td>
+    <td>HAR File Viewer opens browser network captures locally so developers can inspect request waterfalls, redirects, cache headers,...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://harfileviewer.com/" target="_blank" rel="noopener noreferrer">harfileviewer.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/convertanything.md">ConvertAnything</a></td>
+    <td>Client-side static web app for converting Markdown to PDF/DOCX, JSONL/NDJSON to CSV, XML to JSON, and vector/document formats d...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://convertanything.org/" target="_blank" rel="noopener noreferrer">convertanything.org</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/pxunits.md">PxUnits</a></td>
+    <td>Pure client-side unit converter for pixels to inches, cm, mm, rem, and print DPI sizing—instant, lightweight, and 100% free.</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://pxunits.com/" target="_blank" rel="noopener noreferrer">pxunits.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/prism.md">Prism</a></td>
+    <td>Test static HTML pages locally for clipped translations, keyboard focus changes and accessibility issues.</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://github.com/ThamaraiselvanS2005/prism" target="_blank" rel="noopener noreferrer">github.com/ThamaraiselvanS2005/prism</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/akii-seo-ai-search-optimizer.md">Akii: SEO &amp; AI Search Optimizer</a></td>
+    <td>MIT-licensed Claude Code plugin for checking crawlability, metadata, broken links, and structured data on static pages.</td>
+    <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"></td>
+    <td><a href="https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer" target="_blank" rel="noopener noreferrer">github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/development-tools/swavent-guides.md">Swavent Guides</a></td>
+    <td>Free Shopify, ecommerce, SEO and web development guides.</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://swavent.com/en/guides" target="_blank" rel="noopener noreferrer">swavent.com/en/guides</a></td>
   </tr>
 </tbody>
 </table>
@@ -1616,6 +1706,18 @@ Optimize images and other assets to improve loading speed and user experience.
     <td><img src="https://img.shields.io/badge/Open_Source-238636?style=flat-square" alt="Open Source"> <img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
     <td><a href="https://wsrv.nl/" target="_blank" rel="noopener noreferrer">wsrv.nl</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/images-optimization/ionlinetools-image-compressor.md">iOnlineTools Image Compressor</a></td>
+    <td>A browser-based image compressor that lets static site authors compare file sizes and export JPEG, PNG or WebP assets before co...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://ionlinetools.com/image-compressor" target="_blank" rel="noopener noreferrer">ionlinetools.com/image-compressor</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/images-optimization/qilivo-favicon-generator.md">Qilivo Favicon Generator</a></td>
+    <td>Generate PNG icons and an ICO favicon from a single local image in your browser.</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://qilivo.com/en/design/favicon/" target="_blank" rel="noopener noreferrer">qilivo.com/en/design/favicon</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -1751,6 +1853,18 @@ Add carousels, image lightboxes, and scroll animations to static pages with vani
     <td>Stock marketplace offering Lottie JSON animations, motion graphics, and media</td>
     <td><img src="https://img.shields.io/badge/Freemium-0969da?style=flat-square" alt="Freemium"></td>
     <td><a href="https://www.motionelements.com/" target="_blank" rel="noopener noreferrer">motionelements.com</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/interactive-scripts/webgpu-storm-clouds.md">WebGPU storm clouds</a></td>
+    <td>A standalone JavaScript module draws moving clouds and lightning on an HTML canvas using WebGPU.</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://anriku-ventures.github.io/webgpu-storm-clouds/" target="_blank" rel="noopener noreferrer">anriku-ventures.github.io/webgpu-storm-clouds</a></td>
+  </tr>
+  <tr>
+    <td><a href="tools/interactive-scripts/ui-skills-ui-effects-dictionary.md">UI Skills – UI Effects Dictionary</a></td>
+    <td>UI Skills (our project) provides live web-animation demos with standalone HTML, CSS, and JavaScript examples that developers ca...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://uiskills.design/effects" target="_blank" rel="noopener noreferrer">uiskills.design/effects</a></td>
   </tr>
 </tbody>
 </table>
@@ -2626,6 +2740,12 @@ Self-host open-source web fonts or use privacy-first, GDPR-compliant CDN font se
     <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
     <td><a href="https://www.fontshare.com/" target="_blank" rel="noopener noreferrer">fontshare.com</a></td>
   </tr>
+  <tr>
+    <td><a href="tools/typography-fonts/toolsdock-css-clamp-generator.md">ToolsDock CSS Clamp Generator</a></td>
+    <td>Generate a CSS clamp() value for fluid typography or spacing from two viewport widths, two target sizes, and a reference root f...</td>
+    <td><img src="https://img.shields.io/badge/Free-1a7f37?style=flat-square" alt="Free"></td>
+    <td><a href="https://toolsdock.online/en/tools/css-clamp-generator" target="_blank" rel="noopener noreferrer">toolsdock.online/en/tools/css-clamp-generator</a></td>
+  </tr>
 </tbody>
 </table>
 
@@ -2645,6 +2765,12 @@ Site is not accessible or site is down
   </tr>
 </thead>
 <tbody>
+  <tr>
+    <td><a href="tools/inactive/openbrowsertools-color-blindness-simulator.md">OpenBrowserTools Color Blindness Simulator</a></td>
+    <td>Preview a screenshot under three types of color vision deficiency and in grayscale, with local processing and PNG export.</td>
+    <td><img src="https://img.shields.io/badge/Inactive-6e7781?style=flat-square" alt="Inactive"></td>
+    <td><a href="https://openbrowsertools.com/tools/image-color-blindness" target="_blank" rel="noopener noreferrer">openbrowsertools.com/tools/image-color-blindness</a></td>
+  </tr>
 </tbody>
 </table>
 
