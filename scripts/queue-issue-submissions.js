@@ -126,7 +126,7 @@ async function main() {
     ['Official URL', 'Tool Title', 'Tool Category', 'Category Slug', 'Slug', 'Status', 'Queued Date'],
     token
   );
-  const queueRows = await getValues('Queue!A2:G1000', token);
+  const queueRows = await getValues('Queue!A5:G1000', token);
   for (const row of queueRows) {
     if (row[0]) existingUrls.add(normalizeUrl(row[0]));
     if (row[1]) existingNames.add(String(row[1]).toLowerCase());
@@ -207,7 +207,7 @@ async function main() {
   }
 
   if (toAppend.length > 0) {
-    await appendValues('Queue!A1', toAppend, token);
+    await appendValues('Queue!A4', toAppend, token);
     console.log(`Appended ${toAppend.length} issue submission(s) to Queue.`);
   } else {
     console.log('No new issue submissions to queue.');

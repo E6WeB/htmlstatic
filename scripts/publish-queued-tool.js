@@ -102,7 +102,7 @@ function insertIntoReadme(readmePath, { categoryTitle, categorySlug, slug, title
 
 async function main() {
   const token = await getAccessToken();
-  const rows = await getValues('Queue!A2:G1000', token);
+  const rows = await getValues('Queue!A5:G1000', token);
   const idx = rows.findIndex((r) => {
     const status = String(r[5] || '').trim().toLowerCase();
     return status === 'pending' || status === 'draft';
@@ -113,7 +113,7 @@ async function main() {
     return;
   }
 
-  const rowNum = idx + 2;
+  const rowNum = idx + 5;
   const [url, title, categoryTitle, categorySlug, slug] = rows[idx];
   if (!url || !title || !categoryTitle || !categorySlug || !slug) {
     throw new Error(`Incomplete Queue row ${rowNum}: ${JSON.stringify(rows[idx])}`);
@@ -142,7 +142,7 @@ async function main() {
 
   await ensureSheet(tabName, ['URL', 'Publish Date', 'Tool Category', 'Status', 'Tool Title'], token);
   await appendValues(
-    `${tabName}!A1`,
+    `${tabName}!A4`,
     [[`https://www.staticstack.app/tools/${categorySlug}/${slug}`, today, categoryTitle, 'live', title]],
     token
   );
