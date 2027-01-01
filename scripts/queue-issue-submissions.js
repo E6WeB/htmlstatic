@@ -57,7 +57,7 @@ function resolveCategory(raw, categories) {
   return catByTitle.get('development tools');
 }
 
-async function checkUrlAlive(url) {
+async function fetchSiteCheck(url) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
@@ -68,10 +68,27 @@ async function checkUrlAlive(url) {
       headers: { 'User-Agent': 'StaticStack-Bot/1.0' },
     });
     clearTimeout(timer);
-    return res.status >= 200 && res.status < 400;
+    if (res.status < 200 || res.status >= 400) return { alive: false, text: '' };
+    const html = await res.text();
+    const title = (html.match(/<title[^>]*>([^<]+)<\/title>/i) || [])[1] || '';
+    const desc =
+      (html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) ||
+        html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i) ||
+        [])[1] || '';
+    return { alive: true, text: `${title} ${desc}`.replace(/\s+/g, ' ').trim() };
   } catch {
-    return false;
+    return { alive: false, text: '' };
   }
+}
+
+const SCOPE_KEYWORDS = /\b(static|html|css|javascript|typescript|jamstack|ssg|astro|hugo|jekyll|eleventy|11ty|next\.?js|nuxt|web|website|frontend|ui|component|tailwind|svg|icon|favicon|font|typography|image|webp|compress|seo|sitemap|analytics|form|cms|headless|markdown|mdx|hosting|deploy|cdn|dns|ssl|api|dev|developer|code|cli|accessibility|contrast|search|auth|payment|ecommerce|newsletter|email|chat|map|video|monitor|security|captcha|template|builder|preview|har|clamp|color)\b/i;
+const OFF_TOPIC_KEYWORDS = /\b(casino|gambling|betting|crypto\s*trading|forex|porn|adult|dating\s*app|weight\s*loss|steroids)\b/i;
+
+function isWithinScope(rawName, body, siteText, rawCategory, categories) {
+  const combined = `${rawName} ${body} ${siteText}`;
+  if (OFF_TOPIC_KEYWORDS.test(combined)) return false;
+  const catMatches = categories.some((c) => c.title.toLowerCase() === String(rawCategory || '').trim().toLowerCase());
+  return SCOPE_KEYWORDS.test(combined) || (catMatches && String(body || '').trim().length > 20);
 }
 
 async function githubApi(method, endpoint, body = null) {
@@ -94,7 +111,7 @@ async function githubApi(method, endpoint, body = null) {
 
 async function hasBotComment(issueNumber) {
   const comments = await githubApi('GET', `/repos/${REPO}/issues/${issueNumber}/comments?per_page=100`);
-  return comments.some((c) => /placed in our queue|added to StaticStack|wasn't reachable/i.test(c.body || ''));
+  return comments.some((c) => /placed in our queue|added to StaticStack|wasn't reachable|already listed in StaticStack|valid `https:\/\/` website URL|fit our catalog scope/i.test(c.body || ''));
 }
 
 async function main() {
@@ -137,18 +154,29 @@ async function main() {
       .trim()
       .replace(/[.,;]+$/, '');
 
-    if (!url || !rawName || /^demo$/i.test(rawName)) continue;
+    if (!rawName || /^demo$/i.test(rawName)) continue;
+    if (await hasBotComment(iss.number)) continue;
+
+    if (!url) {
+      await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
+        body: `Thanks for submitting **${rawName}**! We couldn't find a valid \`https://\` website URL in your issue. Please update the issue with the official URL so we can check and queue it.\n\n— Static Stack`,
+      });
+      console.log(`Notified #${iss.number} (${rawName}) that URL was missing.`);
+      continue;
+    }
 
     const slug = slugify(rawName);
     const normUrl = normalizeUrl(url);
     if (!slug || existingSlugs.has(slug) || existingNames.has(rawName.toLowerCase()) || existingUrls.has(normUrl)) {
+      await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
+        body: `Thanks for submitting **${rawName}**! This tool is already listed in StaticStack or already in our publishing queue.\n\n— Static Stack`,
+      });
+      console.log(`Notified #${iss.number} (${rawName}) that it is already listed/queued.`);
       continue;
     }
 
-    if (await hasBotComment(iss.number)) continue;
-
-    const alive = await checkUrlAlive(url);
-    if (!alive) {
+    const siteCheck = await fetchSiteCheck(url);
+    if (!siteCheck.alive) {
       await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
         body: `Thanks for submitting **${rawName}**! We tried checking \`${url}\`, but the URL wasn't reachable. Please reply with an updated link if it moves or comes back online.\n\n— Static Stack`,
       });
@@ -156,7 +184,16 @@ async function main() {
       continue;
     }
 
-    const cat = resolveCategory(extractSection(iss.body, ['Category']), categories);
+    const rawCategory = extractSection(iss.body, ['Category']);
+    if (!isWithinScope(rawName, iss.body, siteCheck.text, rawCategory, categories)) {
+      await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
+        body: `Thanks for submitting **${rawName}**! StaticStack focuses specifically on tools, APIs, and resources for building, designing, hosting, and maintaining static websites (HTML/CSS/JS/Jamstack). Based on the description and site, this doesn't appear to fit our catalog scope, so it wasn't added to the queue.\n\n— Static Stack`,
+      });
+      console.log(`Notified #${iss.number} (${rawName}) that submission is outside StaticStack scope.`);
+      continue;
+    }
+
+    const cat = resolveCategory(rawCategory, categories);
     existingSlugs.add(slug);
     existingNames.add(rawName.toLowerCase());
     existingUrls.add(normUrl);
