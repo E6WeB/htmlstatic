@@ -203,7 +203,11 @@ async function main() {
     await githubApi('POST', `/repos/${REPO}/issues/${iss.number}/comments`, {
       body: `Thanks for submitting **${rawName}**! Your tool has been placed in our queue and will be added to StaticStack soon.\n\n— Static Stack`,
     });
-    console.log(`Queued #${iss.number} (${rawName}) -> ${cat.title}`);
+    await githubApi('PATCH', `/repos/${REPO}/issues/${iss.number}`, {
+      state: 'closed',
+      state_reason: 'completed',
+    });
+    console.log(`Queued and closed #${iss.number} (${rawName}) -> ${cat.title}`);
   }
 
   if (toAppend.length > 0) {
