@@ -84,6 +84,9 @@ def capture_tool(tool):
         f"--screenshot={temp_png}",
         url
     ]
+    if sys.platform.startswith('linux'):
+        cmd.insert(2, "--no-sandbox")
+        cmd.insert(3, "--disable-dev-shm-usage")
 
     try:
         res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20)
